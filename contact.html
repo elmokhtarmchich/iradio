@@ -14,6 +14,9 @@
     <link href="./style.css" rel="stylesheet">
     <link href="./topnav.css" rel="stylesheet">
     <link href="./contact.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
 
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <script src="header.js?v=2" defer></script>
@@ -26,9 +29,11 @@
         <img alt="iRadio.ma" class="logo" src="./icon/logotext.png">
       </a>
       <nav class="topnav-actions" aria-label="Primary navigation">
-        <a class="topnav-btn is-current" href="./contact.html" aria-current="page" title="Contact" aria-label="Contact">
-          <img alt="" class="img" src="./icon/contact.svg">
-          <span class="topnav-label">Contact</span>
+        <a class="topnav-btn topnav-support-btn" href="./donate.html" title="Support iRadio.ma" aria-label="Support iRadio.ma">
+          <svg class="topnav-heart-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span class="topnav-label">Support</span>
         </a>
         <button class="topnav-btn" type="button" id="notify-btn" onclick="notifyMe()" title="Notifications" aria-label="Enable notifications">
           <img alt="" class="img" src="./icon/bell.svg">
@@ -100,9 +105,9 @@
         <h1>تابعنا على وسائل التواصل الاجتماعي</h1>
         <p class="info">يمكنك متابعة آخر الأخبار والتحديثات من خلال وسائل التواصل الاجتماعي الخاصة بنا.</p>
         <div class="social-icons">
-            <a href="https://www.facebook.com/iradio.maroc" target="_blank"><img src="./icon/facebook.svg" alt="Facebook" width="32" height="32"></a>
-            <a href="https://www.instagram.com/iradio.ma/" target="_blank"><img src="./icon/instagram.svg" alt="Instagram" width="32" height="32"></a>
-            <a href="https://www.youtube.com/channel/UCV8b4k5f3Z9c7g6v8e5d2wQ" target="_blank"><img src="./icon/youtube.svg" alt="YouTube" width="32" height="32"></a>
+            <a href="https://www.facebook.com/iradio.maroc" target="_blank" rel="noopener noreferrer"><img src="./icon/facebook.svg" alt="Facebook" width="32" height="32"></a>
+            <a href="https://www.instagram.com/iradio.ma/" target="_blank" rel="noopener noreferrer"><img src="./icon/instagram.svg" alt="Instagram" width="32" height="32"></a>
+            <a href="https://www.youtube.com/channel/UCV8b4k5f3Z9c7g6v8e5d2wQ" target="_blank" rel="noopener noreferrer"><img src="./icon/youtube.svg" alt="YouTube" width="32" height="32"></a>
         </div>
       </div>
          <!-- socialmedia buttons	-->
@@ -112,9 +117,6 @@
         </div>
         <div class="footer-container">
             <div class="footer-section">
-                <div class="footer-logo-title">
-                    <h3 class="footer-title"><span class="iradio-font">iRadio.ma</span></h3>
-                </div>
                 <p class="footer-description">وجهتك الوحيدة لكل ما يتعلق بالراديو.</p>
             </div>
             <div class="footer-links-grid">
@@ -123,6 +125,7 @@
                     <ul class="footer-list">
                         <li><a href="index.html" class="footer-link">الرئيسية</a></li>
                         <li><a href="about.html" class="footer-link">من نحن</a></li>
+                        <li><a href="contact.html" class="footer-link">اتصل بنا</a></li>
                     </ul>
                 </div>
                 <div class="footer-support">
@@ -136,7 +139,7 @@
         </div>
         <div class="footer-bottom">
             <p class="footer-copyright">
-                © 2020-2025 <span class="iradio-font">iRadio.ma</span>. جميع الحقوق محفوظة.
+                © 2020-2026 <span class="iradio-font">iRadio.ma</span>. جميع الحقوق محفوظة.
             </p>
         </div>
     </footer>
@@ -147,12 +150,13 @@
 
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
-            statusDiv.innerHTML = 'الرجاء الانتظار...';
+            statusDiv.textContent = 'الرجاء الانتظار...';
+            statusDiv.className = '';
             statusDiv.style.display = 'block';
 
             const formData = new FormData(form);
             const data = Object.fromEntries(formData.entries());
-            data['g-recaptcha-response'] = grecaptcha.getResponse();
+            data['g-recaptcha-response'] = typeof grecaptcha !== 'undefined' ? grecaptcha.getResponse() : '';
 
             try {
                 const response = await fetch('https://iradio.ma/api/contact', {
@@ -163,19 +167,20 @@
                     body: JSON.stringify(data)
                 });
 
-                const result = await response.json();
+                const result = await response.json().catch(() => null);
 
-                if (result.success) {
-                    statusDiv.innerHTML = 'تم إرسال رسالتك بنجاح!';
+                if (response.ok && result && result.success) {
+                    statusDiv.textContent = 'تم إرسال رسالتك بنجاح!';
                     statusDiv.className = 'success';
                     form.reset();
-                    grecaptcha.reset();
+                    if (typeof grecaptcha !== 'undefined') grecaptcha.reset();
                 } else {
-                    statusDiv.innerHTML = `فشل الإرسال: ${result.message}`;
+                    const errText = result && typeof result.message === 'string' ? result.message : 'تعذر إرسال الرسالة.';
+                    statusDiv.textContent = `فشل الإرسال: ${errText}`;
                     statusDiv.className = 'error';
                 }
             } catch (error) {
-                statusDiv.innerHTML = 'حدث خطأ أثناء إرسال النموذج.';
+                statusDiv.textContent = 'حدث خطأ أثناء إرسال النموذج.';
                 statusDiv.className = 'error';
             }
         });

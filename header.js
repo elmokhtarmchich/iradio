@@ -22,6 +22,8 @@
         }, 3200);
     }
 
+    window.showHeaderToast = showHeaderToast;
+
     window.notifyMe = async function notifyMe() {
         if (!('Notification' in window)) {
             showHeaderToast('Browser notifications are not supported on this device.', 'warn');

@@ -36,7 +36,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 14px;
+  padding: 0 10px;
+  height: 100%;
   min-width: 0;
   flex: 1 1 auto;
   text-decoration: none;
@@ -54,17 +55,17 @@
 }
 
 .logoimg {
-  height: 30px;
-  width: 30px;
-  border-radius: 7px;
-  object-fit: cover;
+  height: 100%;
+  width: auto;
+  margin-left: 10px;
+  border-radius: 0;
+  object-fit: contain;
   flex-shrink: 0;
 }
 
 .logo {
-  height: 24px;
-  width: auto;
-  max-width: 108px;
+  height: auto;
+  width: 100px;
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -142,6 +143,25 @@
 .topnav button.topnav-btn:hover .img,
 .topnav button.search-toggle-btn:hover .search-icon {
   filter: brightness(0) invert(1);
+}
+
+.topnav .topnav-btn .topnav-heart-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+  flex-shrink: 0;
+  color: #ff3b5c;
+  filter: drop-shadow(0 0 5px rgba(255, 59, 92, 0.35));
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+
+.topnav .topnav-btn.topnav-support-btn:hover {
+  background-color: rgba(255, 59, 92, 0.16);
+}
+
+.topnav .topnav-btn.topnav-support-btn:hover .topnav-heart-icon {
+  color: #ff5270;
+  transform: scale(1.1);
 }
 
 .topnav-label {
@@ -267,13 +287,13 @@
   }
 
   .logoimg {
-    height: 26px;
-    width: 26px;
+    display: none;
   }
 
   .logo {
-    height: 21px;
-    max-width: 92px;
+    height: auto;
+    width: 100px;
+    margin-left: 4px;
   }
 
   .topnav .topnav-btn,
@@ -365,11 +385,7 @@
   }
 }
 
-@media (max-width: 390px) {
-  .logoimg {
-    display: none;
-  }
-}
+
 
 @keyframes topnavSearchReveal {
   from {

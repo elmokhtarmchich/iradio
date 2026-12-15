@@ -14,12 +14,13 @@
 
 
 <meta property="fb:app_id" content="105132261724927">
+<link rel="canonical" href="https://iradio.ma/">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:url" content="https://www.iradio.ma/">
+<meta property="og:url" content="https://iradio.ma/">
 <meta property="og:title" content="Radio Maroc FM/AM. Écouter radio Marocaine en ligne">
 <meta property="og:site_name" content="iRadio.ma">
 <meta property="og:description" content="Écoutez les stations de radio Marocaine à iRadio.ma. Facile à utiliser et 100% gratuit.">
-<meta property="og:image" content="https://cdn.webrad.io/images/brand/logo_1200x630.png">
+<meta property="og:image" content="https://iradio.ma/icon/logotm.png">
 <meta property="og:type" content="website">
 <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
@@ -38,6 +39,8 @@
 <script src="indicator.js?v=2" defer></script>
 <script src="webbtn.js?v=2" defer></script>
 <script src="header.js?v=2" defer></script>
+<script src="scrollhint.js?v=2" defer></script>
+<script async src="https://js.stripe.com/v3/buy-button.js"></script>
 
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css?v=2">
@@ -45,93 +48,32 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-[
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Hit Radio",
-    "description": "Listen to Hit Radio for free on iRadio.ma.",
-    "image": "https://www.iradio.ma/image/hit.png",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "MAD"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "iRadio.ma",
+      "url": "https://iradio.ma/",
+      "description": "Écoutez les stations de radio marocaines en direct et gratuitement sur iRadio.ma.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://iradio.ma/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5",
-      "reviewCount": "1337"
+    {
+      "@type": "Organization",
+      "name": "iRadio.ma",
+      "url": "https://iradio.ma/",
+      "logo": "https://iradio.ma/icon/logotm.png",
+      "sameAs": [
+        "https://www.facebook.com/iradio.maroc",
+        "https://www.instagram.com/iradio.ma/"
+      ]
     }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Urban Radio",
-    "description": "Listen to Urban Radio for free on iRadio.ma.",
-    "image": "https://www.iradio.ma/image/uradio.png",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "MAD"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5",
-      "reviewCount": "1337"
-    }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Medi 1 Radio",
-    "description": "Listen to Medi 1 Radio for free on iRadio.ma.",
-    "image": "https://www.iradio.ma/image/medi.png",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "MAD"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5",
-      "reviewCount": "1337"
-    }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Al-Jazeera",
-    "description": "Listen to Al-Jazeera for free on iRadio.ma.",
-    "image": "https://www.iradio.ma/image/aljazeera.png",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "MAD"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5",
-      "reviewCount": "1337"
-    }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "RT Radio",
-    "description": "Listen to RT Radio for free on iRadio.ma.",
-    "image": "https://www.iradio.ma/image/rtradio.png",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "MAD"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5",
-      "reviewCount": "1337"
-    }
-  }
-]
+  ]
+}
 </script>
 </head>
 <!-- Google tag (gtag.js) -->
@@ -143,7 +85,7 @@
 
   gtag('config', 'G-XBCQ2RX72H');
 </script>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js" crossorigin="anonymous"></script>
 
 
 <style>
@@ -161,13 +103,15 @@
     	<!-- / TOPNAV -->
 <header class="topnav" id="myTopnav">
   <a class="topnav-brand" href="index.html" aria-label="iRadio.ma Home">
-    <img alt="iRadio.ma" src="favicon_io/android-chrome-192x192.png" class="logoimg">
+    <img alt="iRadio.ma" src="./favicon_io/android-chrome-192x192.png" class="logoimg">
     <img alt="iRadio.ma" src="./icon/logotext.png" class="logo">
   </a>
   <nav class="topnav-actions" aria-label="Primary navigation">
-    <a class="topnav-btn" href="./contact.html" title="Contact" aria-label="Contact">
-      <img alt="" class="img" src="./icon/contact.svg">
-      <span class="topnav-label">Contact</span>
+    <a class="topnav-btn topnav-support-btn" href="#support" title="Support iRadio.ma" aria-label="Support iRadio.ma">
+      <svg class="topnav-heart-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+      <span class="topnav-label">Support</span>
     </a>
     <button class="topnav-btn" type="button" id="notify-btn" onclick="notifyMe()" title="Notifications" aria-label="Enable notifications">
       <img alt="" class="img" src="./icon/bell.svg">
@@ -247,21 +191,38 @@
               <h1>تابعنا على وسائل التواصل الاجتماعي</h1>
               <p class="info">يمكنك متابعة آخر الأخبار والتحديثات من خلال وسائل التواصل الاجتماعي الخاصة بنا.</p>
               <div class="social-icons">
-                  <a href="https://www.facebook.com/iradio.maroc" target="_blank"><img src="./icon/facebook.svg" alt="Facebook" width="32" height="32"></a>
-                  <a href="https://www.instagram.com/iradio.ma/" target="_blank"><img src="./icon/instagram.svg" alt="Instagram" width="32" height="32"></a>
-                  <a href="https://www.youtube.com/channel/UCV8b4k5f3Z9c7g6v8e5d2wQ" target="_blank"><img src="./icon/youtube.svg" alt="YouTube" width="32" height="32"></a>
+                  <a href="https://www.facebook.com/iradio.maroc" target="_blank" rel="noopener noreferrer"><img src="./icon/facebook.svg" alt="Facebook" width="32" height="32"></a>
+                  <a href="https://www.instagram.com/iradio.ma/" target="_blank" rel="noopener noreferrer"><img src="./icon/instagram.svg" alt="Instagram" width="32" height="32"></a>
+                  <a href="https://www.youtube.com/channel/UCV8b4k5f3Z9c7g6v8e5d2wQ" target="_blank" rel="noopener noreferrer"><img src="./icon/youtube.svg" alt="YouTube" width="32" height="32"></a>
               </div>
             </div>
                <!-- socialmedia buttons	-->
+          <div class="container" id="support">
+            <h1>ادعم iRadio.ma</h1>
+            <p class="info">iRadio.ma خدمة مجانية 100%. مساهمتك تساعدنا في تغطية تكاليف الخوادم والاستمرار في تطوير الخدمة.</p>
+            <div class="support-actions">
+              <div class="support-stripe-wrap">
+                <stripe-buy-button
+                  buy-button-id="buy_btn_1Umx1lGfR7JgjXGZO0ip1FvN"
+                  publishable-key="pk_live_51UOoCYGfR7JgjXGZI097cCfBUrqPJeJ8TKAnpXBslBGTQDzgXEdGk81SJWgbYRz2zyD6TEdUKpPkvX4B5JQkKEmU00oZMjRfTw"
+                >
+                </stripe-buy-button>
+              </div>
+              <div class="support-divider"><span>أو عبر PayPal</span></div>
+              <form class="paypal-donate-form" action="https://www.paypal.com/ncp/payment/SSCZH8QMXFZPL" method="post" target="_blank" rel="noopener noreferrer">
+                <input class="pp-SSCZH8QMXFZPL" type="submit" value="Donate" />
+                <img src="https://www.paypalobjects.com/images/Debit_Credit.svg" alt="Debit or Credit Card" />
+                <section class="paypal-powered-by">Powered by <img src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-wordmark-color.svg" alt="PayPal" /></section>
+              </form>
+              <a class="support-page-link" href="donate.html">صفحة الدعم والتفاصيل</a>
+            </div>
+          </div>
           <footer>
         <div class="footer-logo-container">
             <img src="./icon/logotm.png" alt="iRadio Logo" class="footer-logo">
         </div>
         <div class="footer-container">
             <div class="footer-section">
-                <div class="footer-logo-title">
-                    <h3 class="footer-title"><span class="iradio-font"> ..... </span></h3>
-                </div>
                 <p class="footer-description">وجهتك الوحيدة لكل ما يتعلق بالراديو.</p>
             </div>
             <div class="footer-links-grid">
@@ -270,6 +231,7 @@
                     <ul class="footer-list">
                         <li><a href="index.html" class="footer-link">الرئيسية</a></li>
                         <li><a href="about.html" class="footer-link">من نحن</a></li>
+                        <li><a href="contact.html" class="footer-link">اتصل بنا</a></li>
                     </ul>
                 </div>
                 <div class="footer-support">
@@ -283,11 +245,23 @@
         </div>
         <div class="footer-bottom">
             <p class="footer-copyright">
-                © 2020-2025 <span class="iradio-font">iRadio.ma</span>. جميع الحقوق محفوظة.
+                © 2020-2026 <span class="iradio-font">iRadio.ma</span>. جميع الحقوق محفوظة.
             </p>
         </div>
     </footer>
         </div>
+        <button id="sidebar-scroll-hint" class="sidebar-scroll-hint" type="button" aria-label="Scroll down for more" aria-hidden="true" tabindex="-1">
+          <span class="scroll-wheel-track" aria-hidden="true"><span class="scroll-wheel-dot"></span></span>
+          <span>More</span>
+          <svg class="scroll-hint-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button id="sidebar-scroll-top" class="sidebar-scroll-top" type="button" aria-label="Scroll back to top" title="Back to top" aria-hidden="true" tabindex="-1">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.5 10L8 5.5L12.5 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
       </div>
       <div class="right-column">
         <div class="container" id="main">
@@ -304,47 +278,7 @@
 
 
    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-   <!-- <script src="C:\Users\acer\Desktop\BetterAudio\audioPlayer.js"></script>
-
-	<script src="https://cdn.jsdelivr.net/npm/@davland7/rplayer/dist/rplayer.min.js"></script>
-	
-	-->
    <script src="./audioPlayer.js?v=2"></script>
-   <script>
-        // Check Cache Status
-        async function checkCacheStatus() {
-            if ('caches' in window) {
-                caches.keys().then(keys => {
-                    if (keys.length > 0) {
-                        console.log('Cache is active');
-                    } else {
-                        console.log('Cache is empty');
-                    }
-                });
-            } else {
-                console.log('Cache API not supported');
-            }
-        }
-
-        // Check Service Worker Status
-        async function checkServiceWorkerStatus() {
-            if ('serviceWorker' in navigator) {
-                navigator.serviceWorker.getRegistrations().then(registrations => {
-                    if (registrations.length > 0) {
-                        console.log('Service Worker is active');
-                    } else {
-                        console.log('Service Worker is not active');
-                    }
-                });
-            } else {
-                console.log('Service Worker not supported');
-            }
-        }
-
-        // Initialize
-        checkCacheStatus();
-        checkServiceWorkerStatus();
-    </script>
     <script>
     // Register the service worker for PWA/offline caching
     // DISABLED FOR TESTING - uncomment for production

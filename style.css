@@ -80,7 +80,7 @@ background-color: #1a1a1a70	;
   row-gap: 20px;
   width: 100%;
   margin: 0 auto;
-  padding: 30px 0 24px;
+  padding: 10px 0 24px;
 }
 
 #playlist li {
@@ -182,7 +182,7 @@ background-color: #ffcc00;
   display: flex;
   overflow-x: auto;
   white-space: nowrap;
-  margin-bottom: 20px;
+  margin-bottom: 4px;
   scrollbar-width: none; /* For Firefox */
   -ms-overflow-style: none;  /* IE and Edge */
 }
@@ -225,6 +225,11 @@ display: none;
 box-sizing: border-box;
 }
 
+.sidebar-scroll-hint,
+.sidebar-scroll-top {
+  display: none;
+}
+
 /* Landscape phones / compact horizontal viewports */
 @media (min-width: 600px) and (max-width: 900px) and (orientation: landscape) {
   .right-column {
@@ -239,7 +244,7 @@ box-sizing: border-box;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     column-gap: 4px;
     row-gap: 20px;
-    padding: 30px 0 24px;
+    padding: 10px 0 24px;
   }
 }
 
@@ -260,10 +265,9 @@ box-sizing: border-box;
     left: 50%;
     -webkit-transform: translateX(-50%);
     transform: translateX(-50%);
-    margin-left: auto;
-    margin-right: auto;
+    margin: -8px auto 0;
     width: 100%;
-    padding: 10px 0 24px;
+    padding: 0 0 24px;
   }
 
   #playlist li {
@@ -300,8 +304,12 @@ box-sizing: border-box;
     font-size: 0.75em;
   }
 
+  .desktop-layout {
+    --sidebar-width: 456px;
+  }
+
   .left-column {
-    width: 456px; /* Increased width for music widget */
+    width: var(--sidebar-width); /* Increased width for music widget */
     height: 100vh; /* Full viewport height */
     overflow-y: auto; /* Make left column scrollable */
     position: fixed; /* Keep left column fixed */
@@ -317,23 +325,159 @@ box-sizing: border-box;
     display: none;
   }
 
-  .left-column::after {
-    content: '';
+  button.sidebar-scroll-hint {
     position: fixed;
-    bottom: 60px;
-    left: 204px; /* (456px / 2) - (48px / 2) */
-    width: 48px;
-    height: 48px;
-    background-image: url('./icon/mouse-cursor.png');
-    background-size: contain;
-    background-repeat: no-repeat;
-    filter: invert(1);
-    pointer-events: none; /* Make sure it doesn't interfere with mouse events */
+    bottom: 18px;
+    left: calc(var(--sidebar-width) / 2);
+    transform: translate(-50%, 10px);
+    z-index: 1002;
+    height: 34px;
+    padding: 0 12px 0 10px;
+    margin: 0;
+    border-radius: 10px;
+    border: 1px solid rgba(67, 163, 140, 0.5);
+    background: rgba(14, 34, 24, 0.88);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    color: #d7f5e8;
+    font-family: "Roboto", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+
+  button.sidebar-scroll-hint.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    pointer-events: auto;
+  }
+
+  button.sidebar-scroll-hint:hover {
+    background: rgba(24, 58, 42, 0.94);
+    border-color: rgba(110, 224, 184, 0.78);
+    color: #ffffff;
+  }
+
+  button.sidebar-scroll-hint:active {
+    transform: translate(-50%, 1px) scale(0.97);
+  }
+
+  button.sidebar-scroll-hint:focus-visible,
+  button.sidebar-scroll-top:focus-visible {
+    outline: 2px solid #43a38c;
+    outline-offset: 2px;
+  }
+
+  .scroll-wheel-track {
+    position: relative;
+    width: 12px;
+    height: 18px;
+    border-radius: 6px;
+    border: 1.5px solid currentColor;
+    flex-shrink: 0;
+    opacity: 0.9;
+  }
+
+  .scroll-wheel-dot {
+    position: absolute;
+    top: 3px;
+    left: 50%;
+    width: 2px;
+    height: 4px;
+    border-radius: 1px;
+    background-color: #6ee0b8;
+    transform: translateX(-50%);
+  }
+
+  button.sidebar-scroll-hint.is-visible .scroll-wheel-dot {
+    animation: sidebarScrollWheel 1.5s ease-in-out infinite;
+  }
+
+  .scroll-hint-chevron {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    opacity: 0.85;
+  }
+
+  button.sidebar-scroll-top {
+    position: fixed;
+    bottom: 16px;
+    left: 16px;
+    z-index: 1002;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    margin: 0;
+    border-radius: 10px;
+    border: 1px solid rgba(67, 163, 140, 0.45);
+    background: rgba(14, 34, 24, 0.86);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    color: #d7f5e8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+
+  button.sidebar-scroll-top.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  button.sidebar-scroll-top:hover {
+    background: rgba(24, 58, 42, 0.94);
+    border-color: rgba(110, 224, 184, 0.78);
+    color: #ffffff;
+  }
+
+  button.sidebar-scroll-top svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  @keyframes sidebarScrollWheel {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, 0);
+    }
+    30% {
+      opacity: 1;
+    }
+    75% {
+      opacity: 1;
+      transform: translate(-50%, 6px);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, 7px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button.sidebar-scroll-hint.is-visible .scroll-wheel-dot {
+      animation: none;
+    }
   }
 
   .right-column {
-    width: calc(100% - 456px); /* Remaining width */
-    margin-left: 456px; /* Offset for fixed left column */
+    width: calc(100% - var(--sidebar-width)); /* Remaining width */
+    margin-left: var(--sidebar-width); /* Offset for fixed left column */
     height: 100vh; /* Full viewport height */
     overflow-y: auto; /* Make right column scrollable */
     padding: 0;
@@ -373,17 +517,8 @@ box-sizing: border-box;
 
 /* Narrow vertical tablets (600px–959px): keep desktop layout with proportional sidebar */
 @media (min-width: 600px) and (max-width: 959px) and (orientation: portrait) {
-  .left-column {
-    width: 356px;
-  }
-
-  .left-column::after {
-    left: 154px;
-  }
-
-  .right-column {
-    width: calc(100% - 356px);
-    margin-left: 356px;
+  .desktop-layout {
+    --sidebar-width: 356px;
   }
 }
 
@@ -463,6 +598,7 @@ footer::after {
 .footer-description {
     color: #aaa;
     max-width: 450px;
+    margin: 0 auto;
 }
 
 .footer-links-grid {
@@ -470,11 +606,13 @@ footer::after {
     grid-template-columns: 1fr 1fr;
     gap: 30px;
     width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
 }
 
 @media (min-width: 768px) {
     .footer-links-grid {
-        grid-template-columns: 1fr 1fr 1fr; /* Adjust for 3 columns on larger screens if needed */
+        grid-template-columns: 1fr 1fr;
     }
 }
 

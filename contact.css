@@ -131,10 +131,134 @@ body.subpage .container.content-card {
     background-size: cover;
     width: 95%;
     margin: auto;
-    margin-bottom: 80px;
+    margin-bottom: 40px;
     margin-top: 30px;
     border-radius: 20px;
     padding: 20PX;
+}
+
+#support {
+    font-family: 'Amiri', serif;
+    font-weight: bold;
+    color: #181414;
+    background: linear-gradient(135deg, rgba(255, 245, 224, 0.94), rgba(220, 248, 236, 0.94));
+    width: 95%;
+    margin: 30px auto 60px;
+    border-radius: 20px;
+    padding: 22px 18px;
+    direction: rtl;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+#support h1 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+#support .info {
+    margin-bottom: 16px;
+    line-height: 1.7;
+}
+
+.support-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 14px;
+    direction: ltr;
+}
+
+.support-stripe-wrap {
+    width: 100%;
+    max-width: 320px;
+    display: flex;
+    justify-content: center;
+}
+
+.support-stripe-wrap stripe-buy-button {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+
+.support-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 240px;
+    font-family: "Roboto", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: rgba(24, 20, 20, 0.6);
+}
+
+.support-divider::before,
+.support-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: rgba(24, 20, 20, 0.2);
+}
+
+.paypal-donate-form {
+    display: inline-grid;
+    justify-items: center;
+    align-content: start;
+    gap: 0.45rem;
+}
+
+.pp-SSCZH8QMXFZPL {
+    text-align: center;
+    border: none;
+    border-radius: 0.35rem;
+    min-width: 11.625rem;
+    padding: 0 2rem;
+    height: 2.625rem;
+    font-weight: bold;
+    background-color: #FFD140;
+    color: #000000;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.25rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.pp-SSCZH8QMXFZPL:hover {
+    background-color: #f4c430;
+    transform: translateY(-1px);
+}
+
+.paypal-powered-by {
+    font-family: "Roboto", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: #333;
+}
+
+.paypal-powered-by img {
+    height: 0.875rem;
+    vertical-align: middle;
+}
+
+.support-page-link {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(24, 20, 20, 0.25);
+    color: #181414;
+    text-decoration: none;
+    font-family: 'Amiri', 'Roboto', sans-serif;
+    font-size: 0.95rem;
+    transition: background-color 0.2s ease;
+}
+
+.support-page-link:hover {
+    background-color: rgba(24, 20, 20, 0.08);
 }
 
 .social-icons {
@@ -158,3 +282,48 @@ body.subpage .container.content-card {
 .social-icons a:hover {
     background-color: #131516a1;
 }
+
+body.subpage .container.content-card.privacy-card {
+    max-width: 760px;
+    text-align: right;
+    line-height: 1.85;
+}
+
+.privacy-card h1 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    color: #1f242c;
+}
+
+.privacy-updated {
+    font-size: 0.9rem;
+    color: #5c6370;
+    margin-bottom: 1.5rem;
+}
+
+.privacy-section {
+    margin-top: 1.5rem;
+}
+
+.privacy-section h2 {
+    font-size: 1.15rem;
+    color: #1f242c;
+    margin-bottom: 0.5rem;
+}
+
+.privacy-section p,
+.privacy-section li {
+    font-size: 0.98rem;
+    color: #2f3540;
+}
+
+.privacy-section ul {
+    padding-right: 1.25rem;
+    margin: 0.5rem 0;
+}
+
+.privacy-section a {
+    color: #1d5fbf;
+    text-decoration: underline;
+}
+

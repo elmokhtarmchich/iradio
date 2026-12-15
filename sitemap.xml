@@ -1,172 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">
-   <!-- Home Page -->
    <url>
       <loc>https://iradio.ma/</loc>
-      <lastmod>2024-05-21</lastmod>
+      <lastmod>2026-12-15</lastmod>
       <changefreq>weekly</changefreq>
       <priority>1.0</priority>
    </url>
-   
-   <!-- About Us -->
    <url>
-      <loc>https://iradio.ma/about</loc>
-      <lastmod>2024-05-21</lastmod>
+      <loc>https://iradio.ma/about.html</loc>
+      <lastmod>2026-12-15</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.8</priority>
    </url>
    <url>
-      <loc>https://iradio.ma/about/history</loc>
-      <lastmod>2024-05-21</lastmod>
+      <loc>https://iradio.ma/contact.html</loc>
+      <lastmod>2026-12-15</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+   </url>
+   <url>
+      <loc>https://iradio.ma/donate.html</loc>
+      <lastmod>2026-12-15</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+   </url>
+   <url>
+      <loc>https://iradio.ma/privacy.html</loc>
+      <lastmod>2026-12-15</lastmod>
       <changefreq>yearly</changefreq>
-      <priority>0.6</priority>
-   </url>
-   <url>
-      <loc>https://iradio.ma/about/mission</loc>
-      <lastmod>2024-05-21</lastmod>
-      <changefreq>yearly</changefreq>
-      <priority>0.6</priority>
-   </url>
-   <url>
-      <loc>https://iradio.ma/about/team</loc>
-      <lastmod>2024-05-21</lastmod>
-      <changefreq>yearly</changefreq>
-      <priority>0.6</priority>
-   </url>
-   <url>
-      <loc>https://iradio.ma/about/careers</loc>
-      <lastmod>2024-05-21</lastmod>
-      <changefreq>monthly</changefreq>
-      <priority>0.6</priority>
-   </url>
-   
-   <!-- Services -->
-   <url>
-      <loc>https://iradio.ma/services</loc>
-      <lastmod>2024-05-21</lastmod>
-      <changefreq>monthly</changefreq>
-      <priority>0.8</priority>
-   </url>
-   <url>
-      <loc>https://iradio.ma/services/service1</loc>
-      <lastmod>2024-05-21</lastmod>
-      <changefreq>monthly</changefreq>
-      <priority>0.7</priority>
-   </url>
-   <url>
-      <loc>https://iradio.ma/services/service2</loc>
-      <lastmod>2024-05-21</lastmod>
-      <changefreq>monthly</changefreq>
-      <priority>0.7</priority>
-   </url>
-   <url>
-      <loc>https://iradio.ma/services/service3</loc>
-      <lastmod>2024-05-21</lastmod>
-      <changefreq>monthly</changefreq>
-      <priority>0.7</priority>
-   </url>
-   
-   <!-- Products -->
-   <url>
-      <loc>https://iradio.ma/products</loc>
-      <lastmod>2024-05-21</lastmod>
-      <changefreq>weekly</changefreq>
-      <priority>0.8</priority>
-   </url>
-   <url>
-      <loc>https://iradio.ma/products/category1/product1</loc>
-      <lastmod>2024-05-21</lastmod>
-      <changefreq>weekly</changefreq>
-      <priority>0.7</priority>
-   </url>
-   <url>
-      <loc>https://iradio.ma/products/category1/product2</loc>
-      <lastmod>2024-05-21</lastmod>
-      <changefreq>weekly</changefreq>
-      <priority>0.7</priority>
-   </url>
-   <url>
-      <loc>https://iradio.ma/products/category2/product3</loc>
-      <lastmod>2024-05-21</lastmod>
-      <changefreq>weekly</changefreq>
-      <priority>0.7</priority>
-   </url>
-   <url>
-      <loc>https://iradio.ma/products/category2/product4</loc>
-      <lastmod>2024-05-21</lastmod>
-      <changefreq>weekly</changefreq>
-      <priority>0.7</priority>
-   </url>
-   
-   <!-- Blog -->
-   <url>
-      <loc>https://iradio.ma/blog</loc>
-      <lastmod>2024-05-21</lastmod>
-      <changefreq>daily</changefreq>
-      <priority>0.8</priority>
-   </url>
-   <url>
-      <loc>https://iradio.ma/blog/category1/post1</loc>
-      <lastmod>2024-05-21</lastmod>
-      <changefreq>daily</changefreq>
-      <priority>0.6</priority>
-   </url>
-   <url>
-      <loc>https://iradio.ma/blog/category1/post2</loc>
-      <lastmod>2024-05-21</lastmod>
-      <changefreq>daily</changefreq>
-      <priority>0.6</priority>
-   </url>
-   <url>
-      <loc>https://iradio.ma/blog/category2/post3</loc>
-      <lastmod>2024-05-21</lastmod>
-      <changefreq>daily</changefreq>
-      <priority>0.6</priority>
-   </url>
-   <url>
-      <loc>https://iradio.ma/blog/category2/post4</loc>
-      <lastmod>2024-05-21</lastmod>
-      <changefreq>daily</changefreq>
-      <priority>0.6</priority>
-   </url>
-   
-   <!-- Contact Us -->
-   <url>
-      <loc>https://iradio.ma/contact</loc>
-      <lastmod>2024-05-21</lastmod>
-      <changefreq>monthly</changefreq>
       <priority>0.5</priority>
-   </url>
-   
-   <!-- FAQ -->
-   <url>
-      <loc>https://iradio.ma/faq</loc>
-      <lastmod>2024-05-21</lastmod>
-      <changefreq>monthly</changefreq>
-      <priority>0.5</priority>
-   </url>
-   
-   <!-- Privacy Policy -->
-   <url>
-      <loc>https://iradio.ma/privacy-policy</loc>
-      <lastmod>2024-05-21</lastmod>
-      <changefreq>yearly</changefreq>
-      <priority>0.3</priority>
-   </url>
-   
-   <!-- Terms of Service -->
-   <url>
-      <loc>https://iradio.ma/terms-of-service</loc>
-      <lastmod>2024-05-21</lastmod>
-      <changefreq>yearly</changefreq>
-      <priority>0.3</priority>
-   </url>
-   
-   <!-- Sitemap -->
-   <url>
-      <loc>https://iradio.ma/sitemap</loc>
-      <lastmod>2024-05-21</lastmod>
-      <changefreq>yearly</changefreq>
-      <priority>0.2</priority>
    </url>
 </urlset>

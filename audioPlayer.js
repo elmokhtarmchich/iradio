@@ -78,9 +78,36 @@ document.addEventListener('DOMContentLoaded', function () {
         } catch (error) {
             console.error('Failed to initialize player:', error);
             const mainElement = document.getElementById('main');
-            if(mainElement) {
-                mainElement.innerHTML = '<p style="color: red; text-align: center;">Could not load radio stations. Please try again later.</p>';
+            if (mainElement) {
+                const errMsg = document.createElement('p');
+                errMsg.style.color = 'red';
+                errMsg.style.textAlign = 'center';
+                errMsg.textContent = 'Could not load radio stations. Please try again later.';
+                mainElement.replaceChildren(errMsg);
             }
+        }
+    }
+
+    function normalizeSafeAssetOrStreamUrl(rawUrl, fallback = '') {
+        if (!rawUrl || typeof rawUrl !== 'string') return fallback;
+        const trimmed = rawUrl.trim();
+        if (!trimmed) return fallback;
+        try {
+            const parsed = new URL(trimmed, window.location.origin);
+            if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+                return trimmed;
+            }
+        } catch (_) {
+            return fallback;
+        }
+        return fallback;
+    }
+
+    function notifyPlayerWarning(message) {
+        if (typeof window.showHeaderToast === 'function') {
+            window.showHeaderToast(message, 'warn');
+        } else {
+            console.warn(message);
         }
     }
 
@@ -89,22 +116,23 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!categoryButtonsElement) return;
 
         const categories = ['All', ...new Set(stations.flatMap(s => s.category))];
-        
-        const buttonsHTML = categories.map(category => 
-            `<button class="category-button ${category === 'All' ? 'active' : ''}" data-category="${category}">${category}</button>`
-        ).join('');
+        const fragment = document.createDocumentFragment();
 
-        categoryButtonsElement.innerHTML = buttonsHTML;
-
-        document.querySelectorAll('.category-button').forEach(button => {
-            button.addEventListener('click', function() {
-                const category = this.dataset.category;
-                renderPlaylist(category);
-                
+        categories.forEach(category => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = `category-button${category === 'All' ? ' active' : ''}`;
+            button.dataset.category = category;
+            button.textContent = category;
+            button.addEventListener('click', function () {
+                renderPlaylist(this.dataset.category);
                 document.querySelectorAll('.category-button').forEach(btn => btn.classList.remove('active'));
                 this.classList.add('active');
             });
+            fragment.appendChild(button);
         });
+
+        categoryButtonsElement.replaceChildren(fragment);
     }
 
     function identifyBundles(stations) {
@@ -153,85 +181,108 @@ document.addEventListener('DOMContentLoaded', function () {
         const bundles = identifyBundles(filteredStations);
         const renderedMainStations = new Set();
         
-        let playlistHTML = '';
+        const fragment = document.createDocumentFragment();
         let isFirstOverall = true;
+
+        function createStationCard(station, liClass, bundleOptions = null) {
+            const li = document.createElement('li');
+            if (liClass) li.className = liClass;
+            if (bundleOptions?.bundleMainId) {
+                li.setAttribute('data-bundle-main', String(bundleOptions.bundleMainId));
+            }
+
+            const link = document.createElement('a');
+            link.dataset.id = String(station.id);
+            link.href = normalizeSafeAssetOrStreamUrl(station.streamUrl, '#');
+
+            const isComingSoon = station.status === 'coming soon';
+            const container = document.createElement('div');
+            container.className = [
+                'radio-container',
+                isComingSoon ? 'coming-soon' : '',
+                bundleOptions?.isMainBundle ? 'bundle-main' : ''
+            ].filter(Boolean).join(' ');
+
+            const img = document.createElement('img');
+            img.className = 'oui-image-cover';
+            img.title = station.title || '';
+            img.alt = station.title || 'Radio station';
+            img.src = normalizeSafeAssetOrStreamUrl(station.imageUrl, './image/defaultplayerimg.webp');
+
+            const titleSpan = document.createElement('span');
+            titleSpan.className = 'radiotitle';
+            titleSpan.textContent = station.title || '';
+
+            container.appendChild(img);
+            container.appendChild(titleSpan);
+
+            if (bundleOptions?.isMainBundle) {
+                const indicatorDiv = document.createElement('div');
+                indicatorDiv.className = 'bundle-indicator';
+                indicatorDiv.addEventListener('click', (event) => {
+                    toggleInlineBundle(station.id, event);
+                });
+
+                const bundleNameDiv = document.createElement('div');
+                bundleNameDiv.className = 'bundle-name';
+                bundleNameDiv.textContent = `${station.title} Bundle`;
+
+                const bundleCountDiv = document.createElement('div');
+                bundleCountDiv.className = 'bundle-count';
+                bundleCountDiv.textContent = `${bundleOptions.stationCount} stations`;
+
+                const arrowSpan = document.createElement('span');
+                arrowSpan.className = bundleOptions.isExpandedByDefault ? 'bundle-arrow expanded' : 'bundle-arrow';
+                arrowSpan.id = `bundle-arrow-${station.id}`;
+                arrowSpan.textContent = '▶';
+
+                indicatorDiv.appendChild(bundleNameDiv);
+                indicatorDiv.appendChild(bundleCountDiv);
+                indicatorDiv.appendChild(arrowSpan);
+                container.appendChild(indicatorDiv);
+            }
+
+            link.appendChild(container);
+            li.appendChild(link);
+            return li;
+        }
 
         // Render stations in original order
         filteredStations.forEach(station => {
-            // Skip if this station is already rendered as part of a bundle
             if (renderedMainStations.has(station.id)) return;
-            
-            // Check if this is a main bundle station
+
             const isMainBundle = station.bundle === 'main';
             const bundle = isMainBundle ? bundles[station.id] : null;
-            
-            if (isMainBundle && bundle && bundle.subStations.length > 0) {
-                // Render main bundle station with indicator
-                const liClass = isFirstOverall ? 'current-video' : '';
-                const isComingSoon = station.status === 'coming soon';
-                const containerClass = isComingSoon ? 'radio-container coming-soon bundle-main' : 'radio-container bundle-main';
-                
-                const bundleName = `${station.title} Bundle`;
-                const stationCount = bundle.subStations.length + 1; // +1 for main station
-                const isExpandedByDefault = bundlePreferences.defaultExpanded;
-                
-                playlistHTML += `
-                    <li class="${liClass}">
-                        <a data-id="${station.id}" href="${station.streamUrl}">
-                            <div class="${containerClass}">
-                                <img class="oui-image-cover" title="${station.title}" src="${station.imageUrl}">
-                                <span class="radiotitle">${station.title}</span>
-                                <div class="bundle-indicator" onclick="toggleInlineBundle(${station.id}, event); return false;">
-                                    <div class="bundle-name">${bundleName}</div>
-                                    <div class="bundle-count">${stationCount} stations</div>
-                                    <span class="bundle-arrow" id="bundle-arrow-${station.id}" ${isExpandedByDefault ? 'class="expanded"' : ''}>▶</span>
-                                </div>
-                            </div>
-                        </a>
-                    </li>
-                `;
 
-                // Add sub-stations (respect default expanded preference)
+            if (isMainBundle && bundle && bundle.subStations.length > 0) {
+                const liClass = isFirstOverall ? 'current-video' : '';
+                const stationCount = bundle.subStations.length + 1;
+                const isExpandedByDefault = bundlePreferences.defaultExpanded;
+
+                fragment.appendChild(createStationCard(station, liClass, {
+                    isMainBundle: true,
+                    stationCount,
+                    isExpandedByDefault
+                }));
+
                 bundle.subStations.forEach(subStation => {
-                    const isComingSoon = subStation.status === 'coming soon';
-                    const containerClass = isComingSoon ? 'radio-container coming-soon' : 'radio-container';
                     const subStationClass = isExpandedByDefault ? 'bundle-station' : 'hidden';
-                    playlistHTML += `
-                        <li class="${subStationClass}" data-bundle-main="${station.id}">
-                            <a data-id="${subStation.id}" href="${subStation.streamUrl}">
-                                <div class="${containerClass}">
-                                    <img class="oui-image-cover" title="${subStation.title}" src="${subStation.imageUrl}">
-                                    <span class="radiotitle">${subStation.title}</span>
-                                </div>
-                            </a>
-                        </li>
-                    `;
+                    fragment.appendChild(createStationCard(subStation, subStationClass, {
+                        bundleMainId: station.id
+                    }));
                     renderedMainStations.add(subStation.id);
                 });
-                
+
                 renderedMainStations.add(station.id);
             } else {
-                // Render regular stations and bundled children whose parent is filtered out.
                 const liClass = isFirstOverall ? 'current-video' : '';
-                const isComingSoon = station.status === 'coming soon';
-                const containerClass = isComingSoon ? 'radio-container coming-soon' : 'radio-container';
-                playlistHTML += `
-                    <li class="${liClass}">
-                        <a data-id="${station.id}" href="${station.streamUrl}">
-                            <div class="${containerClass}">
-                                <img class="oui-image-cover" title="${station.title}" src="${station.imageUrl}">
-                                <span class="radiotitle">${station.title}</span>
-                            </div>
-                        </a>
-                    </li>
-                `;
+                fragment.appendChild(createStationCard(station, liClass));
             }
-            // Skip sub-stations (they're rendered with their main station)
-            
+
             isFirstOverall = false;
         });
 
-        playlistElement.innerHTML = playlistHTML;
+        playlistElement.replaceChildren(fragment);
 
         // Re-initialize the player logic for the new playlist
         initializePlaylistManager();
@@ -392,7 +443,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const artistElement = document.getElementById('artist');
             if (artistElement) {
-                artistElement.innerHTML = station.title || 'Now Playing ...';
+                artistElement.textContent = station.title || 'Now Playing ...';
             }
 
             const stationTitle = station.title || 'iRadio station';
@@ -656,7 +707,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                         if (!res.ok) {
                             this.player.dispatchEvent(new CustomEvent('streamerror'));
-                            alert('Proxy/worker endpoint error: ' + res.status);
+                            notifyPlayerWarning('Unable to connect to this station right now.');
                             return;
                         }
 
@@ -669,8 +720,8 @@ document.addEventListener('DOMContentLoaded', function () {
                         const bodyLooksLikePlaylist = typeof text === 'string' && text.trim().startsWith('#EXTM3U');
                         const contentTypeLooksLikePlaylist = normalizedContentType.includes('mpegurl') || normalizedContentType.includes('x-mpegurl') || normalizedContentType.includes('application/vnd.apple.mpegurl');
 
-                        if (text.startsWith('http')) {
-                            streamUrl = text.trim();
+                        if (text.startsWith('http://') || text.startsWith('https://')) {
+                            streamUrl = normalizeSafeAssetOrStreamUrl(text.trim(), streamUrl);
                         } else if (bodyLooksLikePlaylist || contentTypeLooksLikePlaylist) {
                             proxyPlaylistDetected = true;
                             console.info('[HLS proxy playlist] preserving direct HLS source URL instead of wrapping proxy body as a blob source.', {
@@ -681,7 +732,6 @@ document.addEventListener('DOMContentLoaded', function () {
                                 bodyLength: text.length,
                                 bodyPreview: text.slice(0, 80)
                             });
-                            streamUrl = streamUrl;
                         } else if (contentType && (normalizedContentType.includes('audio') || normalizedContentType.includes('video') || normalizedContentType.includes('application/octet-stream'))) {
                             console.warn('[Direct media response] binary audio branch is safe to hand off as a direct source object only.', {
                                 stationId: station.id,
@@ -694,7 +744,8 @@ document.addEventListener('DOMContentLoaded', function () {
                             this.lastObjectUrl = blobUrl;
                             streamUrl = blobUrl;
                         } else {
-                            alert('This proxy/worker endpoint did not return a playable audio stream or a tokenized URL. Content-Type: ' + contentType);
+                            this.player.dispatchEvent(new CustomEvent('streamerror'));
+                            notifyPlayerWarning('This station stream format is currently unavailable.');
                             return;
                         }
                     } catch (err) {
@@ -871,7 +922,10 @@ document.addEventListener('DOMContentLoaded', function () {
             const stationImage = currentImage.src;
 
             document.title = stationTitle;
-            document.getElementById("artist").innerHTML = stationTitle;
+            const artistNode = document.getElementById("artist");
+            if (artistNode) {
+                artistNode.textContent = stationTitle;
+            }
             coverimg.src = stationImage;
 
             if (station) {
@@ -929,17 +983,26 @@ document.addEventListener('DOMContentLoaded', function () {
                 emptyState = document.createElement('div');
                 emptyState.id = 'playlist-empty-state';
                 emptyState.className = 'playlist-empty-state';
-                emptyState.innerHTML = `
-                    <p>No radio stations matched "<span id="playlist-empty-query"></span>".</p>
-                    <button type="button" class="playlist-empty-reset">Clear search</button>
-                `;
-                emptyState.querySelector('.playlist-empty-reset').addEventListener('click', () => {
+                const emptyText = document.createElement('p');
+                emptyText.appendChild(document.createTextNode('No radio stations matched "'));
+                const queryHighlight = document.createElement('span');
+                queryHighlight.id = 'playlist-empty-query';
+                emptyText.appendChild(queryHighlight);
+                emptyText.appendChild(document.createTextNode('".'));
+
+                const resetButton = document.createElement('button');
+                resetButton.type = 'button';
+                resetButton.className = 'playlist-empty-reset';
+                resetButton.textContent = 'Clear search';
+                resetButton.addEventListener('click', () => {
                     if (searchInput) {
                         searchInput.value = '';
                         searchInput.dispatchEvent(new Event('input', { bubbles: true }));
                         searchInput.focus();
                     }
                 });
+
+                emptyState.replaceChildren(emptyText, resetButton);
                 mainElement.appendChild(emptyState);
             }
             const querySpan = emptyState.querySelector('#playlist-empty-query');

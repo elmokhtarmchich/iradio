@@ -2,15 +2,17 @@ const http = require('http');
 const https = require('https');
 const fs = require('fs');
 const path = require('path');
+const net = require('net');
+const dns = require('dns').promises;
 
 const port = Number(process.env.PORT) || 3000;
 
 const mimeTypes = {
-  '.html': 'text/html',
-  '.js': 'text/javascript',
-  '.css': 'text/css',
-  '.json': 'application/json',
-  '.webmanifest': 'application/manifest+json',
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
@@ -27,13 +29,47 @@ const mimeTypes = {
   '.wasm': 'application/wasm',
   '.m3u8': 'application/x-mpegURL',
   '.mp3': 'audio/mpeg',
-  '.xml': 'application/xml',
-  '.txt': 'text/plain'
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8'
 };
+
+const ALLOWED_ROOT_FILES = new Set([
+  'index.html',
+  'about.html',
+  'contact.html',
+  'donate.html',
+  'privacy.html',
+  'style.css',
+  'topnav.css',
+  'contact.css',
+  'playerstyle.css',
+  'audioPlayer.js',
+  'header.js',
+  'indicator.js',
+  'webbtn.js',
+  'scrollhint.js',
+  'offline.js',
+  'script.js',
+  'index.js',
+  'sw.js',
+  'structured-data.js',
+  'stations.json',
+  'manifest.webmanifest',
+  'sitemap.xml',
+  'robots.txt',
+  'ads.txt',
+  'BingSiteAuth.xml',
+  '2a72c72b-55a7-4b7e-909d-03b9f47e3a98.txt',
+  'Amiri-Bold.ttf',
+  'full-leadgen-light.png'
+]);
+
+const ALLOWED_PUBLIC_DIRS = new Set(['favicon_io', 'icon', 'image']);
 
 let stationsCache = null;
 const nowPlayingCache = new Map();
 const NOW_PLAYING_TTL_MS = 15000;
+const NOW_PLAYING_MAX_CACHE = 200;
 
 function loadStations() {
   if (stationsCache) return stationsCache;
@@ -46,6 +82,90 @@ function loadStations() {
     stationsCache = new Map();
   }
   return stationsCache;
+}
+
+function isPrivateOrReservedIpv4(ip) {
+  const parts = ip.split('.').map(Number);
+  if (parts.length !== 4 || parts.some(n => !Number.isInteger(n) || n < 0 || n > 255)) {
+    return true;
+  }
+  const [a, b] = parts;
+  if (a === 0) return true; // 0.0.0.0/8
+  if (a === 10) return true; // 10.0.0.0/8
+  if (a === 100 && b >= 64 && b <= 127) return true; // 100.64.0.0/10
+  if (a === 127) return true; // 127.0.0.0/8 loopback
+  if (a === 169 && b === 254) return true; // 169.254.0.0/16 link-local & cloud metadata
+  if (a === 172 && b >= 16 && b <= 31) return true; // 172.16.0.0/12
+  if (a === 192 && b === 0 && (parts[2] === 0 || parts[2] === 2)) return true;
+  if (a === 192 && b === 168) return true; // 192.168.0.0/16
+  if (a === 198 && (b === 18 || b === 19)) return true; // 198.18.0.0/15
+  if (a >= 224) return true; // Multicast & reserved
+  return false;
+}
+
+function isPrivateOrReservedIp(ip) {
+  if (!ip || typeof ip !== 'string') return true;
+  const normalized = ip.split('%')[0].toLowerCase();
+  const family = net.isIP(normalized);
+  if (family === 4) {
+    return isPrivateOrReservedIpv4(normalized);
+  }
+  if (family === 6) {
+    if (normalized === '::' || normalized === '::1') return true;
+    if (normalized.startsWith('::ffff:')) {
+      return isPrivateOrReservedIp(normalized.slice('::ffff:'.length));
+    }
+    if (normalized.startsWith('fe8') || normalized.startsWith('fe9') || normalized.startsWith('fea') || normalized.startsWith('feb')) {
+      return true;
+    }
+    if (normalized.startsWith('fc') || normalized.startsWith('fd') || normalized.startsWith('ff')) {
+      return true;
+    }
+    return false;
+  }
+  return true;
+}
+
+async function resolveSafePublicUrl(rawUrl) {
+  let parsedUrl;
+  try {
+    parsedUrl = new URL(String(rawUrl || '').split('#')[0]);
+  } catch (_) {
+    return null;
+  }
+
+  if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
+    return null;
+  }
+  if (parsedUrl.username || parsedUrl.password) {
+    return null;
+  }
+
+  const hostname = parsedUrl.hostname.toLowerCase();
+  if (
+    !hostname ||
+    hostname === 'localhost' ||
+    hostname.endsWith('.localhost') ||
+    hostname.endsWith('.local') ||
+    hostname.endsWith('.internal')
+  ) {
+    return null;
+  }
+
+  if (net.isIP(hostname)) {
+    return isPrivateOrReservedIp(hostname) ? null : parsedUrl;
+  }
+
+  try {
+    const records = await dns.lookup(hostname, { all: true });
+    if (!records || records.length === 0) return null;
+    if (records.some(r => isPrivateOrReservedIp(r.address))) {
+      return null;
+    }
+    return parsedUrl;
+  } catch (_) {
+    return null;
+  }
 }
 
 function fixLatin1Utf8(str) {
@@ -88,14 +208,26 @@ function cleanMetadataString(raw, stationTitle) {
   return cleaned;
 }
 
-async function fetchJsonWithTimeout(url, timeoutMs = 2800) {
+async function fetchJsonWithTimeout(url, timeoutMs = 2800, redirects = 0) {
+  const safeUrl = await resolveSafePublicUrl(url);
+  if (!safeUrl) return null;
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetch(url, {
+    const res = await fetch(safeUrl.href, {
       signal: controller.signal,
+      redirect: 'manual',
       headers: { 'User-Agent': 'iRadio-NowPlaying/1.0' }
     });
+    if (res.status >= 300 && res.status < 400) {
+      const location = res.headers.get('location');
+      if (location && redirects < 2) {
+        const nextUrl = new URL(location, safeUrl.href).href;
+        return await fetchJsonWithTimeout(nextUrl, timeoutMs, redirects + 1);
+      }
+      return null;
+    }
     if (!res.ok) return null;
     return await res.json();
   } catch (_) {
@@ -106,12 +238,8 @@ async function fetchJsonWithTimeout(url, timeoutMs = 2800) {
 }
 
 async function tryCompanionJsonMetadata(streamUrl, stationTitle) {
-  let parsedUrl;
-  try {
-    parsedUrl = new URL(streamUrl.split('#')[0]);
-  } catch (_) {
-    return null;
-  }
+  const parsedUrl = await resolveSafePublicUrl(streamUrl);
+  if (!parsedUrl) return null;
 
   const origin = parsedUrl.origin;
   const pathname = parsedUrl.pathname || '';
@@ -185,15 +313,11 @@ async function tryCompanionJsonMetadata(streamUrl, stationTitle) {
   return null;
 }
 
-function probeIcyMetadata(rawUrl, stationTitle, redirects = 0) {
-  return new Promise((resolve) => {
-    let parsedUrl;
-    try {
-      parsedUrl = new URL(rawUrl.split('#')[0]);
-    } catch (_) {
-      return resolve(null);
-    }
+async function probeIcyMetadata(rawUrl, stationTitle, redirects = 0) {
+  const parsedUrl = await resolveSafePublicUrl(rawUrl);
+  if (!parsedUrl) return null;
 
+  return new Promise((resolve) => {
     const lib = parsedUrl.protocol === 'https:' ? https : http;
     let settled = false;
     const finish = (val) => {
@@ -324,68 +448,156 @@ async function resolveStationNowPlaying(station) {
     cached: false
   };
 
+  if (nowPlayingCache.size >= NOW_PLAYING_MAX_CACHE) {
+    const oldestKey = nowPlayingCache.keys().next().value;
+    if (oldestKey !== undefined) nowPlayingCache.delete(oldestKey);
+  }
   nowPlayingCache.set(station.id, { timestamp: Date.now(), data: payload });
   return payload;
 }
 
+function applySecurityHeaders(res) {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=()');
+  res.setHeader('X-Permitted-Cross-Domain-Policies', 'none');
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+  res.setHeader('Content-Security-Policy', "base-uri 'self'; object-src 'none'");
+}
+
+function resolvePublicAssetPath(pathname) {
+  if (!pathname || pathname.includes('\0') || pathname.includes('\\')) {
+    return { status: 400, filePath: null };
+  }
+
+  let decoded;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch (_) {
+    return { status: 400, filePath: null };
+  }
+
+  if (decoded.includes('\0') || decoded.includes('\\')) {
+    return { status: 400, filePath: null };
+  }
+
+  const relativePath = decoded === '/' ? 'index.html' : decoded.replace(/^\/+/, '');
+  if (!relativePath) {
+    return { status: 200, filePath: path.join(__dirname, 'index.html') };
+  }
+
+  const segments = relativePath.split('/');
+  if (segments.some(seg => !seg || seg === '.' || seg === '..' || seg.startsWith('.'))) {
+    return { status: 403, filePath: null };
+  }
+
+  const resolvedPath = path.resolve(__dirname, relativePath);
+  if (!resolvedPath.startsWith(__dirname + path.sep)) {
+    return { status: 403, filePath: null };
+  }
+
+  if (segments.length === 1) {
+    if (!ALLOWED_ROOT_FILES.has(segments[0])) {
+      return { status: 404, filePath: null };
+    }
+    return { status: 200, filePath: resolvedPath };
+  }
+
+  if (!ALLOWED_PUBLIC_DIRS.has(segments[0])) {
+    return { status: 404, filePath: null };
+  }
+
+  const dirRoot = path.resolve(__dirname, segments[0]) + path.sep;
+  if (!resolvedPath.startsWith(dirRoot)) {
+    return { status: 403, filePath: null };
+  }
+
+  return { status: 200, filePath: resolvedPath };
+}
+
 const server = http.createServer(async (req, res) => {
-  console.log(`${req.method} ${req.url}`);
+  applySecurityHeaders(res);
 
-  // Handle CORS headers
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  let parsedReqUrl;
+  try {
+    parsedReqUrl = new URL(req.url || '/', `http://localhost:${port}`);
+  } catch (_) {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Bad Request');
+    return;
+  }
 
-  const parsedReqUrl = new URL(req.url || '/', `http://localhost:${port}`);
   const urlWithoutQuery = parsedReqUrl.pathname;
 
-  if (req.method === 'GET' && urlWithoutQuery === '/api/now-playing') {
-    const stationId = Number(parsedReqUrl.searchParams.get('stationId') || parsedReqUrl.searchParams.get('id'));
+  if (req.method === 'OPTIONS') {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.writeHead(204);
+    res.end();
+    return;
+  }
+
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8', Allow: 'GET, HEAD, OPTIONS' });
+    res.end('Method Not Allowed');
+    return;
+  }
+
+  if (urlWithoutQuery === '/api/now-playing') {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
+
+    const rawId = parsedReqUrl.searchParams.get('stationId') || parsedReqUrl.searchParams.get('id');
+    const stationId = Number(rawId);
+    if (!Number.isInteger(stationId) || stationId <= 0) {
+      res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ error: 'Invalid stationId' }));
+      return;
+    }
+
     const stations = loadStations();
     const station = stations.get(stationId);
 
     if (!station) {
-      res.writeHead(404, { 'Content-Type': 'application/json' });
+      res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify({ error: 'Station not found' }));
       return;
     }
 
     try {
       const metadata = await resolveStationNowPlaying(station);
-      res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-      res.end(JSON.stringify(metadata));
-    } catch (err) {
-      res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ stationId: station.id, nowPlaying: null, description: null, genre: null, source: 'error' }));
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(req.method === 'HEAD' ? undefined : JSON.stringify(metadata));
+    } catch (_) {
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(req.method === 'HEAD' ? undefined : JSON.stringify({ stationId: station.id, nowPlaying: null, description: null, genre: null, source: 'error' }));
     }
     return;
   }
 
-  // Default to index.html for root
-  const relativePath = urlWithoutQuery === '/' ? 'index.html' : urlWithoutQuery.replace(/^\/+/, '');
-  const filePath = path.resolve(__dirname, relativePath);
-
-  if (!filePath.startsWith(__dirname + path.sep)) {
-    res.writeHead(403, { 'Content-Type': 'text/html' });
-    res.end('<h1>403 Forbidden</h1>');
+  const assetCheck = resolvePublicAssetPath(urlWithoutQuery);
+  if (!assetCheck.filePath) {
+    res.writeHead(assetCheck.status, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(assetCheck.status === 403 ? '<h1>403 Forbidden</h1>' : assetCheck.status === 400 ? '<h1>400 Bad Request</h1>' : '<h1>404 Not Found</h1>');
     return;
   }
 
-  const extname = String(path.extname(filePath)).toLowerCase();
+  const extname = String(path.extname(assetCheck.filePath)).toLowerCase();
   const mimeType = mimeTypes[extname] || 'application/octet-stream';
 
-  fs.readFile(filePath, (error, content) => {
+  fs.readFile(assetCheck.filePath, (error, content) => {
     if (error) {
       if (error.code === 'ENOENT' || error.code === 'EISDIR') {
-        res.writeHead(404, { 'Content-Type': 'text/html' });
+        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
         res.end('<h1>404 Not Found</h1>');
       } else {
-        res.writeHead(500);
-        res.end(`Server Error: ${error.code}`);
+        res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('Internal Server Error');
       }
     } else {
       res.writeHead(200, { 'Content-Type': mimeType });
-      res.end(content);
+      res.end(req.method === 'HEAD' ? undefined : content);
     }
   });
 });

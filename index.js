@@ -19,8 +19,11 @@ if ('serviceWorker' in navigator) {
   function handleAddBtnClick() {
     console.log('Add button clicked, deferredPrompt:', deferredPrompt);
     if (!deferredPrompt) {
-      console.error('No deferredPrompt available');
-      alert('PWA installation not available. Please refresh the page and try again.');
+      if (typeof window.showHeaderToast === 'function') {
+        window.showHeaderToast('App install prompt is not ready yet. Please refresh and try again.', 'warn');
+      } else {
+        console.warn('No deferredPrompt available for PWA install.');
+      }
       return;
     }
     addBtn.style.display = 'none';

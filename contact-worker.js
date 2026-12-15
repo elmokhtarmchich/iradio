@@ -24,10 +24,17 @@ export default {
       } else {
         try {
           const formData = await request.json();
-          const { name, email, message, 'g-recaptcha-response': recaptchaResponse } = formData;
+          const name = typeof formData?.name === 'string' ? formData.name.replace(/[\r\n]+/g, ' ').trim().slice(0, 120) : '';
+          const email = typeof formData?.email === 'string' ? formData.email.replace(/[\r\n]+/g, '').trim().slice(0, 254) : '';
+          const message = typeof formData?.message === 'string' ? formData.message.trim().slice(0, 4000) : '';
+          const recaptchaResponse = formData?.['g-recaptcha-response'];
 
-          // 1. Validate reCAPTCHA
-          if (!await this.isRecaptchaValid(recaptchaResponse, env.RECAPTCHA_SECRET_KEY)) {
+          if (!name || !email || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            response = new Response(JSON.stringify({ success: false, message: 'Invalid form input.' }), {
+              status: 400,
+              headers: { 'Content-Type': 'application/json' },
+            });
+          } else if (!await this.isRecaptchaValid(recaptchaResponse, env.RECAPTCHA_SECRET_KEY)) {
             response = new Response(JSON.stringify({ success: false, message: 'reCAPTCHA validation failed.' }), {
               status: 400,
               headers: { 'Content-Type': 'application/json' },
@@ -55,16 +62,14 @@ export default {
                 headers: { 'Content-Type': 'application/json' },
               });
             } else {
-              // Forward the error from Resend for easier debugging
-              const errorData = await resendResponse.json();
-              response = new Response(JSON.stringify({ success: false, message: 'Failed to send email.', error: errorData }), {
-                status: resendResponse.status,
+              response = new Response(JSON.stringify({ success: false, message: 'Failed to send email. Please try again later.' }), {
+                status: 502,
                 headers: { 'Content-Type': 'application/json' },
               });
             }
           }
-        } catch (error) {
-          response = new Response(JSON.stringify({ success: false, message: 'An error occurred.', error: error.message }), {
+        } catch (_) {
+          response = new Response(JSON.stringify({ success: false, message: 'An error occurred processing your request.' }), {
             status: 500,
             headers: { 'Content-Type': 'application/json' },
           });
