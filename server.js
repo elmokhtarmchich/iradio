@@ -422,7 +422,9 @@ async function resolveStationNowPlaying(station) {
   const cleanStreamUrl = (station.streamUrl || '').split('#')[0];
   let result = null;
 
-  if (!cleanStreamUrl.match(/\.m3u8(\?|$)/i) && !cleanStreamUrl.includes('proxy.iradio.ma')) {
+  if (!cleanStreamUrl) {
+    result = { nowPlaying: null, description: null, genre: null, source: 'none' };
+  } else if (!cleanStreamUrl.match(/\.m3u8(\?|$)/i) && !cleanStreamUrl.includes('proxy.iradio.ma')) {
     result = await tryCompanionJsonMetadata(cleanStreamUrl, station.title);
     if (!result || !result.nowPlaying) {
       const icyResult = await probeIcyMetadata(cleanStreamUrl, station.title);

@@ -64,7 +64,7 @@
   {"id":83,"title":"Nayda Urban","streamUrl":"https://radio.yabiladi.com:9102/;stream.mp3","imageUrl":"./image/yabiladi-nayda.svg","category":["Arabic","Music"],"website":"https://www.yabiladi.com/radio/","bundle":63},
   {"id":64,"title":"Achkid FM","streamUrl":"https://stream.zeno.fm/7nqu31p6xg0uv#aud","imageUrl":"./image/achkidfm.png","category":"Community","website":"https://radioenlignefrance.com/yan-plus-radio"},
   {"id":65,"title":"Izlanzik Radio","streamUrl":"https://izlan.fr/radios/atlas/stream#aud","imageUrl":"./image/izlanzik.png","category":"Music","website":"https://izlan.fr"},
-  {"id":66,"title":"Sawt Ouarzazate","streamUrl":"http://162.210.196.145:20016/stream.mp3","imageUrl":"./image/sawt-ouarzazate.png","category":"Community","website":"https://sawtouarzazate.ma"},
+  {"id":66,"title":"Sawt Ouarzazate","streamUrl":"","imageUrl":"./image/sawt-ouarzazate.png","category":"Community","website":"https://sawteouarzazate.wixsite.com/website"},
   {"id":67,"title":"Orient FM","streamUrl":"https://stream3.broadcast-associes.com:8405/Radio-Orient","imageUrl":"./image/orient-fm.png","category":"Arabic","website":"https://www.arabic.radioorient.com/"},
   {"id":68,"title":"Radio Maroc Music","streamUrl":"https://streaming.radionomy.com/MarocMusic#aud","imageUrl":"./image/music.png","category":"Music","website":"https://marocmusic.ma"},
   {"id":69,"title":"TANGER MED","streamUrl":"https://radiotangermed-22.ice.infomaniak.ch/radiotangermed-22-128.mp3","imageUrl":"./image/radiotangermed.png","category":"News & Talk","website":"https://tangermed.ma"},

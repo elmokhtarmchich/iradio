@@ -683,6 +683,11 @@ document.addEventListener('DOMContentLoaded', function () {
             this.player.dispatchEvent(new CustomEvent('streamloading'));
 
             let streamUrl = trackHref.split('#')[0];
+            if (!streamUrl) {
+                this.player.dispatchEvent(new CustomEvent('streamerror'));
+                notifyPlayerWarning('Stream is currently unavailable for this station.');
+                return;
+            }
             let proxyPlaylistDetected = false;
 
             if (streamUrl.includes('proxy.iradio.ma') || streamUrl.includes('.workers.dev')) {
