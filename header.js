@@ -24,6 +24,71 @@
 
     window.showHeaderToast = showHeaderToast;
 
+    const APP_INSTALLED_KEY = 'iradio_app_installed';
+
+    function readAppInstalledFlag() {
+        try {
+            return localStorage.getItem(APP_INSTALLED_KEY) === '1';
+        } catch (_) {
+            return false;
+        }
+    }
+
+    function writeAppInstalledFlag(installed) {
+        try {
+            if (installed) {
+                localStorage.setItem(APP_INSTALLED_KEY, '1');
+            } else {
+                localStorage.removeItem(APP_INSTALLED_KEY);
+            }
+        } catch (_) {}
+    }
+
+    function isAppRunningStandalone() {
+        try {
+            return (
+                window.matchMedia('(display-mode: standalone)').matches ||
+                window.matchMedia('(display-mode: fullscreen)').matches ||
+                window.matchMedia('(display-mode: minimal-ui)').matches ||
+                window.matchMedia('(display-mode: window-controls-overlay)').matches ||
+                window.navigator.standalone === true
+            );
+        } catch (_) {
+            return window.navigator.standalone === true;
+        }
+    }
+
+    function syncNotifyButtonVisibility() {
+        const notifyBtn = document.getElementById('notify-btn');
+        if (!notifyBtn) return;
+
+        const isActivated = 'Notification' in window && Notification.permission === 'granted';
+        notifyBtn.hidden = isActivated;
+        if (isActivated) {
+            notifyBtn.setAttribute('aria-hidden', 'true');
+        } else {
+            notifyBtn.removeAttribute('aria-hidden');
+        }
+    }
+
+    function syncAppButtonVisibility() {
+        const appBtn = document.querySelector('#myTopnav nav a[href="#webapp"]');
+        if (!appBtn) return;
+
+        const standalone = isAppRunningStandalone();
+        if (standalone) {
+            writeAppInstalledFlag(true);
+        }
+
+        const isInstalled = standalone || readAppInstalledFlag();
+        appBtn.hidden = isInstalled;
+        if (isInstalled) {
+            appBtn.setAttribute('aria-hidden', 'true');
+        } else {
+            appBtn.removeAttribute('aria-hidden');
+        }
+    }
+
     window.notifyMe = async function notifyMe() {
         if (!('Notification' in window)) {
             showHeaderToast('Browser notifications are not supported on this device.', 'warn');
@@ -31,6 +96,7 @@
         }
 
         if (Notification.permission === 'granted') {
+            syncNotifyButtonVisibility();
             showHeaderToast('Station alerts are already enabled.', 'success');
             return;
         }
@@ -42,6 +108,7 @@
 
         try {
             const permission = await Notification.requestPermission();
+            syncNotifyButtonVisibility();
             if (permission === 'granted') {
                 showHeaderToast('Notifications enabled for iRadio.ma updates.', 'success');
                 try {
@@ -61,7 +128,45 @@
         }
     };
 
+    window.addEventListener('appinstalled', () => {
+        writeAppInstalledFlag(true);
+        syncAppButtonVisibility();
+    });
+
+    window.addEventListener('beforeinstallprompt', () => {
+        if (!isAppRunningStandalone()) {
+            writeAppInstalledFlag(false);
+        }
+        syncAppButtonVisibility();
+    });
+
     document.addEventListener('DOMContentLoaded', () => {
+        syncNotifyButtonVisibility();
+        syncAppButtonVisibility();
+
+        if ('permissions' in navigator && typeof navigator.permissions.query === 'function') {
+            navigator.permissions.query({ name: 'notifications' }).then((status) => {
+                syncNotifyButtonVisibility();
+                status.addEventListener('change', syncNotifyButtonVisibility);
+            }).catch(() => {});
+        }
+
+        if ('getInstalledRelatedApps' in navigator && typeof navigator.getInstalledRelatedApps === 'function') {
+            navigator.getInstalledRelatedApps().then((apps) => {
+                if (Array.isArray(apps) && apps.length > 0) {
+                    writeAppInstalledFlag(true);
+                    syncAppButtonVisibility();
+                }
+            }).catch(() => {});
+        }
+
+        try {
+            const standaloneMql = window.matchMedia('(display-mode: standalone)');
+            if (standaloneMql && typeof standaloneMql.addEventListener === 'function') {
+                standaloneMql.addEventListener('change', syncAppButtonVisibility);
+            }
+        } catch (_) {}
+
         const topnav = document.getElementById('myTopnav');
         const searchToggle = document.getElementById('search-toggle');
         const searchClose = document.getElementById('search-close');

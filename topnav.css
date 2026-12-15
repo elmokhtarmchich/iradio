@@ -110,6 +110,11 @@
   color: #ffffff;
 }
 
+.topnav .topnav-btn[hidden],
+.topnav button.topnav-btn[hidden] {
+  display: none;
+}
+
 .topnav .topnav-btn:focus-visible,
 .topnav button.topnav-btn:focus-visible {
   outline: 2px solid var(--nav-accent-bright);
