@@ -5,6 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node server.js",
+    "build": "node --check server.js && node -e \"JSON.parse(require('fs').readFileSync('stations.json','utf8'))\"",
+    "lint": "node --check server.js && node --check header.js && node --check audioPlayer.js && node --check indicator.js && node --check webbtn.js && node --check offline.js",
     "start": "node server.js"
   },
   "repository": {

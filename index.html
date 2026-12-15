@@ -37,6 +37,7 @@
 <!-- <script src="https://iradio.ma/index.js?v=2" defer></script> -->
 <script src="indicator.js?v=2" defer></script>
 <script src="webbtn.js?v=2" defer></script>
+<script src="header.js?v=2" defer></script>
 
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css?v=2">
@@ -158,19 +159,45 @@
 <body>
   <div id="error-message" style="color: red; display: none;"></div>
     	<!-- / TOPNAV -->
-<div class="topnav" id="myTopnav">
-  <a class="active" >
-    <img alt="home" src="favicon_io/android-chrome-192x192.png" href="iradio.net" target="_blank" class="logoimg">
-    <img alt="home" href="iradio.net" target="_blank" class="logo" src="./icon/logotext.png" ></a>
-  <a href="./contact.html" target="_blank"><img alt="contact" class="img" src="./icon/contact.svg"></a>
-  <a onclick="notifyMe()"><img alt="notify" class="img" src="./icon/bell.svg"></a>
-  <a href="#webapp"><img alt="add as app" class="img" src="./icon/app.svg"></a>
-  <a href="https://blog.iradio.ma/" target="_blank"><img alt="blog" class="img" src="./icon/blog.svg"></a>
-    <div class="search-container">
-      <input type="text" id="search-input" placeholder="Search for a radio station...">
-      <img src="./icon/search.svg" alt="Search" class="search-icon">
+<header class="topnav" id="myTopnav">
+  <a class="topnav-brand" href="index.html" aria-label="iRadio.ma Home">
+    <img alt="iRadio.ma" src="favicon_io/android-chrome-192x192.png" class="logoimg">
+    <img alt="iRadio.ma" src="./icon/logotext.png" class="logo">
+  </a>
+  <nav class="topnav-actions" aria-label="Primary navigation">
+    <a class="topnav-btn" href="./contact.html" title="Contact" aria-label="Contact">
+      <img alt="" class="img" src="./icon/contact.svg">
+      <span class="topnav-label">Contact</span>
+    </a>
+    <button class="topnav-btn" type="button" id="notify-btn" onclick="notifyMe()" title="Notifications" aria-label="Enable notifications">
+      <img alt="" class="img" src="./icon/bell.svg">
+      <span class="topnav-label">Alerts</span>
+    </button>
+    <a class="topnav-btn" href="#webapp" title="Add as Web App" aria-label="Add as Web App">
+      <img alt="" class="img" src="./icon/app.svg">
+      <span class="topnav-label">App</span>
+    </a>
+    <a class="topnav-btn" href="https://blog.iradio.ma/" target="_blank" rel="noopener noreferrer" title="Blog" aria-label="Blog">
+      <img alt="" class="img" src="./icon/blog.svg">
+      <span class="topnav-label">Blog</span>
+    </a>
+    <div class="search-container" id="search-container">
+      <button type="button" class="topnav-btn search-toggle-btn" id="search-toggle" aria-label="Search radio stations" aria-expanded="false" title="Search stations">
+        <img src="./icon/search.svg" alt="" class="search-icon">
+      </button>
+      <div class="search-field-wrap">
+        <img src="./icon/search.svg" alt="" class="search-field-icon" aria-hidden="true">
+        <input type="search" id="search-input" placeholder="Search radio stations..." aria-label="Search for a radio station" autocomplete="off">
+        <button type="button" class="search-clear-btn" id="search-clear" aria-label="Clear search" hidden>
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <button type="button" class="search-close-btn" id="search-close" aria-label="Close search">
+        <span>Cancel</span>
+      </button>
     </div>
-  </div>
+  </nav>
+</header>
     <!-- / TOPNAV -->
 
     <video id="videoPlayer" controls width="640" height="360">
@@ -181,15 +208,23 @@
       <div class="left-column">
         <div class="row">
           <div class="music-widget">
-            <div id="indicator" class="indicator"></div>
+            <div id="indicator" class="indicator is-paused" role="status" aria-live="polite" aria-label="Playback status: Paused" title="Playback paused">
+              <span class="indicator-dot" aria-hidden="true"></span>
+              <span class="indicator-label">Paused</span>
+            </div>
             <div class="cover">
                 <img id="coverimg" src="./image/defaultplayerimg.webp" alt="Album Cover">
             </div>
             <!-- Add this near or inside the cover image container -->
-            <button id="web-btn" class="web-btn" title="Visit website" type="button">Web</button>
+            <button id="web-btn" class="web-btn" title="Visit station website" aria-label="Visit station website" type="button">
+              <svg class="web-btn-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M9.5 2.5H13.5V6.5M13.5 2.5L7.5 8.5M6.5 3.5H4C3.17157 3.5 2.5 4.17157 2.5 5V12C2.5 12.8284 3.17157 13.5 4 13.5H11C11.8284 13.5 12.5 12.8284 12.5 12V9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="web-btn-label">Web</span>
+            </button>
             <div class="details">
                 <div class="artist" id="artist">Now Playing ...</div>
-                <div class="song-title">Programme</div>
+                <div class="song-title" id="song-title">Select a station</div>
                 <div class="controls">
                     <button class="prev" id="prev-button"><img src="./image/prev.png" alt="Previous"></button>
                     <button class="play-pause"  id="play-pause-button"><img id="play-pause-button-img" src="./image/play.png" alt="Play/Pause"></button>

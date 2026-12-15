@@ -67,7 +67,13 @@ document.addEventListener('DOMContentLoaded', function () {
             console.log('Stations loaded:', allStations.length);
 
             generateCategoryButtons(allStations);
-            renderPlaylist('All'); 
+            renderPlaylist('All');
+
+            const initialQuery = new URLSearchParams(window.location.search).get('q');
+            if (initialQuery && searchInput) {
+                searchInput.value = initialQuery;
+                searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+            }
 
         } catch (error) {
             console.error('Failed to initialize player:', error);
@@ -229,6 +235,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // Re-initialize the player logic for the new playlist
         initializePlaylistManager();
+
+        if (searchInput && searchInput.value.trim() !== '') {
+            searchStations();
+        }
     }
 
     function initializePlaylistManager() {
@@ -278,6 +288,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const video = document.getElementById('videoPlayer');
     const playPauseBtnImg = document.getElementById('play-pause-button-img');
     const coverimg = document.getElementById("coverimg");
+    let nowPlayingRefreshTimer = null;
 
     class VideoPlaylist {
         constructor(config = {}) {
@@ -391,11 +402,14 @@ document.addEventListener('DOMContentLoaded', function () {
                 video.setAttribute('poster', station.imageUrl || './image/defaultplayerimg.webp');
             }
 
+            document.dispatchEvent(new CustomEvent('stationchange', { detail: { station } }));
+
             if ('mediaSession' in navigator && 'MediaMetadata' in window) {
                 try {
+                    const categoryText = Array.isArray(station.category) ? station.category.join(' · ') : (station.category || 'iRadio');
                     navigator.mediaSession.metadata = new MediaMetadata({
                         title: stationTitle,
-                        artist: station.category || 'iRadio',
+                        artist: categoryText,
                         album: 'iRadio Live',
                         artwork: [{
                             src: station.imageUrl || './image/defaultplayerimg.webp',
@@ -407,6 +421,91 @@ document.addEventListener('DOMContentLoaded', function () {
                     console.warn('Media Session metadata could not be fully applied:', error);
                 }
             }
+
+            this.fetchAndApplyNowPlaying(station, this.selectionGeneration);
+            this.startNowPlayingPolling(station);
+        }
+
+        getStationFallbackSubtitle(station) {
+            if (!station) return 'Live Radio';
+            const categoryText = Array.isArray(station.category)
+                ? station.category.join(' · ')
+                : (station.category || 'Live Radio');
+            return `${categoryText} · Live`;
+        }
+
+        applySongTitleText(text, isLiveMetadata, tooltip) {
+            const songTitleEl = document.getElementById('song-title') || document.querySelector('.song-title');
+            if (!songTitleEl) return;
+
+            songTitleEl.textContent = text;
+            songTitleEl.classList.toggle('has-live-meta', Boolean(isLiveMetadata));
+            songTitleEl.title = tooltip || text;
+        }
+
+        async fetchAndApplyNowPlaying(station, expectedGeneration) {
+            if (!station || !station.id) return;
+
+            const fallbackText = this.getStationFallbackSubtitle(station);
+            this.applySongTitleText(fallbackText, false, fallbackText);
+
+            try {
+                const res = await fetch(`/api/now-playing?stationId=${encodeURIComponent(station.id)}`, {
+                    cache: 'no-store'
+                });
+                if (!res.ok) return;
+
+                const data = await res.json();
+                if (expectedGeneration !== this.selectionGeneration || this.currentStationId !== station.id) {
+                    return;
+                }
+
+                if (data.nowPlaying) {
+                    this.applySongTitleText(data.nowPlaying, true, `Now playing: ${data.nowPlaying}`);
+                    if ('mediaSession' in navigator && 'MediaMetadata' in window) {
+                        try {
+                            navigator.mediaSession.metadata = new MediaMetadata({
+                                title: data.nowPlaying,
+                                artist: station.title || 'iRadio',
+                                album: 'iRadio Live',
+                                artwork: [{
+                                    src: station.imageUrl || './image/defaultplayerimg.webp',
+                                    sizes: '512x512',
+                                    type: 'image/png'
+                                }]
+                            });
+                        } catch (_) {}
+                    }
+                } else if (data.description) {
+                    this.applySongTitleText(data.description, false, data.description);
+                } else if (data.genre) {
+                    const genreText = `${data.genre} · Live`;
+                    this.applySongTitleText(genreText, false, genreText);
+                }
+            } catch (err) {
+                console.warn('Could not fetch now-playing metadata:', err);
+            }
+        }
+
+        startNowPlayingPolling(station) {
+            if (nowPlayingRefreshTimer) {
+                clearInterval(nowPlayingRefreshTimer);
+                nowPlayingRefreshTimer = null;
+            }
+            if (!station || !station.id) return;
+
+            const watchedGeneration = this.selectionGeneration;
+            nowPlayingRefreshTimer = setInterval(() => {
+                if (
+                    this.currentStationId !== station.id ||
+                    watchedGeneration !== this.selectionGeneration ||
+                    document.visibilityState !== 'visible' ||
+                    video.paused
+                ) {
+                    return;
+                }
+                this.fetchAndApplyNowPlaying(station, watchedGeneration);
+            }, 30000);
         }
 
         syncMediaPlaybackState() {
@@ -530,6 +629,7 @@ document.addEventListener('DOMContentLoaded', function () {
             newTrack.classList.add(this.currentClass);
             this.syncActiveStationWithUi(station);
             this.updateUI();
+            this.player.dispatchEvent(new CustomEvent('streamloading'));
 
             let streamUrl = trackHref.split('#')[0];
             let proxyPlaylistDetected = false;
@@ -555,6 +655,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         }
 
                         if (!res.ok) {
+                            this.player.dispatchEvent(new CustomEvent('streamerror'));
                             alert('Proxy/worker endpoint error: ' + res.status);
                             return;
                         }
@@ -598,6 +699,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         }
                     } catch (err) {
                         console.error('Error fetching proxy/worker tokenized stream:', err);
+                        this.player.dispatchEvent(new CustomEvent('streamerror'));
                         return;
                     }
                 }
@@ -633,14 +735,29 @@ document.addEventListener('DOMContentLoaded', function () {
                         response: data?.response,
                         err: data?.err?.message || data?.err || null
                     });
+                    if (data?.fatal) {
+                        this.player.dispatchEvent(new CustomEvent('streamerror'));
+                    }
                 });
                 this.hls.loadSource(streamUrl);
                 this.hls.attachMedia(this.player);
-                this.hls.on(Hls.Events.MANIFEST_PARSED, () => { this.player.play(); });
+                this.hls.on(Hls.Events.MANIFEST_PARSED, () => {
+                    this.player.play().catch(err => {
+                        if (err?.name !== 'AbortError') {
+                            this.player.dispatchEvent(new CustomEvent('streamerror'));
+                        }
+                    });
+                });
             } else if ((this.player.canPlayType('application/vnd.apple.mpegurl') || this.player.canPlayType('application/x-mpegurl')) && isHls) {
                 console.info('[Native HLS branch selected]', { station: station.title, streamUrl });
                 this.player.src = streamUrl;
-                this.player.addEventListener('loadedmetadata', () => { this.player.play(); }, { once: true });
+                this.player.addEventListener('loadedmetadata', () => {
+                    this.player.play().catch(err => {
+                        if (err?.name !== 'AbortError') {
+                            this.player.dispatchEvent(new CustomEvent('streamerror'));
+                        }
+                    });
+                }, { once: true });
             } else {
                 console.warn('[Direct source branch selected] Video element receives a direct source fallback.', {
                     station: station.title,
@@ -649,7 +766,12 @@ document.addEventListener('DOMContentLoaded', function () {
                     hlsSupported: Boolean(Hls && Hls.isSupported && Hls.isSupported())
                 });
                 this.player.src = streamUrl;
-                this.player.play().catch(err => { console.error('Playback failed:', err); });
+                this.player.play().catch(err => {
+                    console.error('Playback failed:', err);
+                    if (err?.name !== 'AbortError') {
+                        this.player.dispatchEvent(new CustomEvent('streamerror'));
+                    }
+                });
             }
         }
 
@@ -792,36 +914,69 @@ document.addEventListener('DOMContentLoaded', function () {
     video.addEventListener('ended', () => playlistManager.nextTrack());
 
     const searchInput = document.getElementById('search-input');
-    const searchIcon = document.querySelector('.search-icon');
 
     if (searchInput) {
-        searchInput.addEventListener('keyup', searchStations);
+        searchInput.addEventListener('input', searchStations);
     }
 
-    if (searchIcon && searchInput) {
-        searchIcon.addEventListener('click', () => {
-            searchInput.classList.toggle('active');
-            if (searchInput.classList.contains('active')) {
-                searchInput.focus();
+    function updateEmptySearchState(visibleCount, searchTerm) {
+        const mainElement = document.getElementById('main');
+        if (!mainElement) return;
+
+        let emptyState = document.getElementById('playlist-empty-state');
+        if (searchTerm && visibleCount === 0) {
+            if (!emptyState) {
+                emptyState = document.createElement('div');
+                emptyState.id = 'playlist-empty-state';
+                emptyState.className = 'playlist-empty-state';
+                emptyState.innerHTML = `
+                    <p>No radio stations matched "<span id="playlist-empty-query"></span>".</p>
+                    <button type="button" class="playlist-empty-reset">Clear search</button>
+                `;
+                emptyState.querySelector('.playlist-empty-reset').addEventListener('click', () => {
+                    if (searchInput) {
+                        searchInput.value = '';
+                        searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+                        searchInput.focus();
+                    }
+                });
+                mainElement.appendChild(emptyState);
             }
-        });
+            const querySpan = emptyState.querySelector('#playlist-empty-query');
+            if (querySpan) {
+                querySpan.textContent = searchTerm;
+            }
+            emptyState.hidden = false;
+        } else if (emptyState) {
+            emptyState.hidden = true;
+        }
     }
 
     function searchStations() {
-        const searchTerm = searchInput.value.toLowerCase();
+        if (!searchInput) return;
+        const rawTerm = searchInput.value.trim();
+        const searchTerm = rawTerm.toLowerCase();
         const playlistItems = document.querySelectorAll('#playlist li');
+        let visibleCount = 0;
 
         playlistItems.forEach(item => {
+            if (!searchTerm) {
+                item.style.display = '';
+                return;
+            }
             const titleElement = item.querySelector('.radiotitle');
             if (titleElement) {
                 const title = titleElement.textContent.toLowerCase();
                 if (title.includes(searchTerm)) {
-                    item.style.display = 'inline-block';
+                    item.style.display = '';
+                    visibleCount++;
                 } else {
                     item.style.display = 'none';
                 }
             }
         });
+
+        updateEmptySearchState(visibleCount, rawTerm);
     }
 
     initializePlayer();

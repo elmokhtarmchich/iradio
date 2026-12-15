@@ -35,26 +35,30 @@ body {
 
 /* .row styles for mobile (default) - music widget container */
 .row {
-    z-index: 1;
     width: 100%;
     height: auto;
     display: flex;
     justify-content: center;
     object-fit: contain;
-    background: transparent;
-    /* Music widget sticky on mobile */
+    /* Music widget sticky on mobile over a transparent bottom fade */
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
     z-index: 1000;
-    background-color: #161b22; /* Match body background */
-    padding-bottom: 10px;
+    background: linear-gradient(to top, rgba(6, 14, 10, 0.72) 0%, rgba(6, 14, 10, 0.24) 65%, transparent 100%);
+    padding: 12px 12px 14px;
+    pointer-events: none;
 }
 
 .desktop-layout {
     display: flex;
     flex-direction: column-reverse; /* Right column first on mobile */
+}
+
+.right-column {
+    width: 100%;
+    padding: 0 10px;
 }
 
 .column:hover {
@@ -63,34 +67,36 @@ background-color: #1a1a1a70	;
 }
 
 #main {
-  margin-top: 60px;
+  width: 100%;
+  max-width: 504px;
+  margin: 66px auto 0;
 }
 
 #playlist {
   list-style: none;
-  display: block;
-  position: relative;
-  left: 50%;
-  -webkit-transform: translateX(-50%);
-  transform: translateX(-50%);
-  margin-left: auto;
-  margin-right: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 4px;
+  row-gap: 20px;
   width: 100%;
-  padding-left: 0px;
-  padding-right: 0px;
-  padding-top: 10px;
-   }
-  
-  #playlist li{
-  display: inline-block;
+  margin: 0 auto;
+  padding: 30px 0 24px;
+}
+
+#playlist li {
+  display: block;
+  width: 100%;
   object-fit: contain;
-  margin-top: 20px;
+  margin: 0;
   border-radius: 10px;
-  overflow:hidden;
-  }
-  li a {
-text-decoration: none;
-    }
+  overflow: hidden;
+}
+
+#playlist li a {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+}
 
 .radio-container {
   display: flex;
@@ -98,27 +104,33 @@ text-decoration: none;
   align-items: center;
   position: relative;
   justify-content: center;
-  width: 120px;
-  height: 120px;
+  width: calc(100% - 4px);
+  aspect-ratio: 1 / 1;
+  padding: 0;
   border: 2px solid #263b2d;
   background-color: #5857548f;
   border-radius: 15px;
   margin: 2px;
 }
+
 .oui-image-cover {
-background-color: #68686870;
-display: block;
-border-radius: 5px;
-border: 0px solid;
-object-fit: contain;
-width: auto;
-height: auto;
-max-width: 100px;
-max-height: 66px;
+  background-color: #68686870;
+  display: block;
+  border-radius: 5px;
+  border: 0px solid;
+  object-fit: contain;
+  width: auto;
+  height: auto;
+  max-width: min(100px, 84%);
+  max-height: min(66px, 58%);
 }
 
 .radiotitle {
-  margin-top: 10px; /* Adjust this value as needed for spacing */
+  margin-top: 10px;
+  max-width: calc(100% - 8px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   text-align: center;
   font-family: "Roboto", sans-serif;
   font-weight: 400;
@@ -213,10 +225,79 @@ display: none;
 box-sizing: border-box;
 }
 
-@media (min-width: 732px) { /* New breakpoint */
+/* Landscape phones / compact horizontal viewports */
+@media (min-width: 600px) and (max-width: 900px) and (orientation: landscape) {
+  .right-column {
+    padding: 0 12px;
+  }
+
+  #main {
+    max-width: none;
+  }
+
+  #playlist {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: 4px;
+    row-gap: 20px;
+    padding: 30px 0 24px;
+  }
+}
+
+/* Desktop layout (also applies to vertical tablets >= 600px) */
+@media (min-width: 600px) and (orientation: portrait), (min-width: 901px) and (orientation: landscape), (min-width: 1025px) {
   .desktop-layout {
     display: flex;
     flex-direction: row; /* Desktop layout */
+  }
+
+  #main {
+    max-width: none;
+  }
+
+  #playlist {
+    display: block;
+    position: relative;
+    left: 50%;
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%);
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    padding: 10px 0 24px;
+  }
+
+  #playlist li {
+    display: inline-block;
+    width: auto;
+    object-fit: contain;
+    margin: 20px 2px 0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  #playlist li a {
+    display: inline;
+    width: auto;
+  }
+
+  .radio-container {
+    width: 120px;
+    height: 120px;
+    aspect-ratio: auto;
+    margin: 2px;
+    border-radius: 15px;
+    padding: 0;
+  }
+
+  .oui-image-cover {
+    max-width: 100px;
+    max-height: 66px;
+  }
+
+  .radiotitle {
+    margin-top: 10px;
+    max-width: 112px;
+    font-size: 0.75em;
   }
 
   .left-column {
@@ -255,6 +336,7 @@ box-sizing: border-box;
     margin-left: 456px; /* Offset for fixed left column */
     height: 100vh; /* Full viewport height */
     overflow-y: auto; /* Make right column scrollable */
+    padding: 0;
   }
 
   .left-column-bottom-sections {
@@ -266,9 +348,12 @@ box-sizing: border-box;
   .row {
     /* Music widget positioning for desktop */
     position: sticky; /* Make music widget sticky within left column */
-    top: 40px; /* Adjust to clear header */
-    background-color: #161b22; /* Match body background */
-    padding-bottom: 0; /* Reset padding */
+    top: 52px; /* Clear fixed 52px header */
+    background: linear-gradient(to bottom, rgba(10, 20, 15, 0.78) 0%, rgba(10, 20, 15, 0.48) 80%, transparent 100%);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    padding: 16px 12px 18px;
+    pointer-events: auto;
   }
 
   .row::after {
@@ -277,12 +362,28 @@ box-sizing: border-box;
     bottom: 0;
     left: 5%;
     width: 90%;
-    height: 3px;
-    background-color: rgb(16 62 10 / 82%);
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(67, 163, 140, 0.45), transparent);
   }
 
   body {
     padding-bottom: 0; /* Reset body padding for desktop */
+  }
+}
+
+/* Narrow vertical tablets (600px–959px): keep desktop layout with proportional sidebar */
+@media (min-width: 600px) and (max-width: 959px) and (orientation: portrait) {
+  .left-column {
+    width: 356px;
+  }
+
+  .left-column::after {
+    left: 154px;
+  }
+
+  .right-column {
+    width: calc(100% - 356px);
+    margin-left: 356px;
   }
 }
 
@@ -573,12 +674,12 @@ body.subpage {
     transform: translate(-50%, -50%);
     color: white;
     font-weight: bold;
-    font-size: 14px;
+    font-size: clamp(10px, 2.5vw, 13px);
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
     z-index: 2;
     font-family: 'Roboto', sans-serif;
     background-color: rgba(0, 0, 0, 0.6);
-    padding: 8px 16px;
+    padding: 5px 10px;
     border-radius: 20px;
     white-space: nowrap;
 }

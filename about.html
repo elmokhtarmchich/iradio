@@ -28,15 +28,45 @@
 </head>
 <body class="subpage">
 
-    <div class="topnav" id="myTopnav">
-      <a class="active" href="index.html">
-        <img alt="home" src="./favicon_io/android-chrome-192x192.png" class="logoimg">
-        <img alt="home" class="logo" src="./icon/logotext.png" ></a>
-      <a href="./contact.html" target="_blank"><img alt="contact" class="img" src="./icon/contact.svg"></a>
-      <a onclick="notifyMe()"><img alt="notify" class="img" src="./icon/bell.svg"></a>
-      <a href="#webapp"><img alt="add as app" class="img" src="./icon/app.svg"></a>
-      <a href="https://blog.iradio.ma/" target="_blank"><img alt="blog" class="img" src="./icon/blog.svg"></a>
-    </div>
+    <header class="topnav" id="myTopnav">
+      <a class="topnav-brand" href="index.html" aria-label="iRadio.ma Home">
+        <img alt="iRadio.ma" src="./favicon_io/android-chrome-192x192.png" class="logoimg">
+        <img alt="iRadio.ma" class="logo" src="./icon/logotext.png">
+      </a>
+      <nav class="topnav-actions" aria-label="Primary navigation">
+        <a class="topnav-btn" href="./contact.html" title="Contact" aria-label="Contact">
+          <img alt="" class="img" src="./icon/contact.svg">
+          <span class="topnav-label">Contact</span>
+        </a>
+        <button class="topnav-btn" type="button" id="notify-btn" onclick="notifyMe()" title="Notifications" aria-label="Enable notifications">
+          <img alt="" class="img" src="./icon/bell.svg">
+          <span class="topnav-label">Alerts</span>
+        </button>
+        <a class="topnav-btn" href="#webapp" title="Add as Web App" aria-label="Add as Web App">
+          <img alt="" class="img" src="./icon/app.svg">
+          <span class="topnav-label">App</span>
+        </a>
+        <a class="topnav-btn" href="https://blog.iradio.ma/" target="_blank" rel="noopener noreferrer" title="Blog" aria-label="Blog">
+          <img alt="" class="img" src="./icon/blog.svg">
+          <span class="topnav-label">Blog</span>
+        </a>
+        <div class="search-container" id="search-container">
+          <button type="button" class="topnav-btn search-toggle-btn" id="search-toggle" aria-label="Search radio stations" aria-expanded="false" title="Search stations">
+            <img src="./icon/search.svg" alt="" class="search-icon">
+          </button>
+          <div class="search-field-wrap">
+            <img src="./icon/search.svg" alt="" class="search-field-icon" aria-hidden="true">
+            <input type="search" id="search-input" placeholder="Search radio stations..." aria-label="Search for a radio station" autocomplete="off">
+            <button type="button" class="search-clear-btn" id="search-clear" aria-label="Clear search" hidden>
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <button type="button" class="search-close-btn" id="search-close" aria-label="Close search">
+            <span>Cancel</span>
+          </button>
+        </div>
+      </nav>
+    </header>
 
     <div class="container content-card">
       <h1>من نحن</h1>
@@ -93,7 +123,7 @@
         </div>
     </footer>
 
-    <script src="https://iradio.ma/script.js"></script>
-    <script src="webbtn.js" defer></script>
+    <script src="header.js?v=2" defer></script>
+    <script src="webbtn.js?v=2" defer></script>
 </body>
 </html>

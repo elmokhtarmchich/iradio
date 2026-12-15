@@ -1,47 +1,166 @@
-        document.addEventListener('DOMContentLoaded', function () {
-            const videoPlayer = document.getElementById('videoPlayer');
-            const indicator = document.getElementById('indicator');
+document.addEventListener('DOMContentLoaded', function () {
+    const videoPlayer = document.getElementById('videoPlayer');
+    const indicator = document.getElementById('indicator');
 
-            // Function to update the indicator based on video player state
-            function updateIndicator() {
-                if (videoPlayer.paused) {
-                    indicator.style.backgroundColor = 'red'; // Paused state
-                    indicator.classList.remove('blink', 'orange', 'green');
-                } else if (videoPlayer.readyState < 4) {
-                    indicator.style.backgroundColor = 'orange'; // Loading or buffering state
-                    indicator.classList.add('blink');
-                    indicator.classList.remove('green');
-                } else {
-                    indicator.style.backgroundColor = 'green'; // Playing state
-                    indicator.classList.add('blink');
-                    indicator.classList.remove('orange');
-                }
-            }
+    if (!videoPlayer || !indicator) return;
 
-            // Add event listeners to monitor the video player state
-            videoPlayer.addEventListener('play', updateIndicator);
-            videoPlayer.addEventListener('pause', updateIndicator);
-            videoPlayer.addEventListener('ended', updateIndicator);
-            videoPlayer.addEventListener('waiting', () => {
-                indicator.style.backgroundColor = 'orange'; // Buffering or waiting state
-                indicator.classList.add('blink');
-                indicator.classList.remove('green');
-            });
-            videoPlayer.addEventListener('playing', updateIndicator);
-            videoPlayer.addEventListener('canplay', updateIndicator);
-            videoPlayer.addEventListener('canplaythrough', updateIndicator);
-            videoPlayer.addEventListener('loadstart', () => {
-                indicator.style.backgroundColor = 'orange'; // Loading state
-                indicator.classList.add('blink');
-                indicator.classList.remove('green');
-            });
-            videoPlayer.addEventListener('stalled', () => {
-                indicator.style.backgroundColor = 'orange'; // Stalled state
-                indicator.classList.add('blink');
-                indicator.classList.remove('green');
-            });
-            videoPlayer.addEventListener('loadeddata', updateIndicator);
+    let dotEl = indicator.querySelector('.indicator-dot');
+    let labelEl = indicator.querySelector('.indicator-label');
 
-            // Initial indicator update
-            updateIndicator();
-        });
+    if (!dotEl || !labelEl) {
+        indicator.innerHTML = '<span class="indicator-dot" aria-hidden="true"></span><span class="indicator-label">Paused</span>';
+        dotEl = indicator.querySelector('.indicator-dot');
+        labelEl = indicator.querySelector('.indicator-label');
+    }
+
+    const STATES = {
+        paused: {
+            className: 'is-paused',
+            label: 'Paused',
+            title: 'Playback paused'
+        },
+        buffering: {
+            className: 'is-buffering',
+            label: 'Buffering',
+            title: 'Connecting to radio stream...'
+        },
+        playing: {
+            className: 'is-playing',
+            label: 'Live',
+            title: 'Stream is playing live'
+        },
+        error: {
+            className: 'is-error',
+            label: 'Offline',
+            title: 'Stream unavailable or failed to load'
+        }
+    };
+
+    let currentState = 'paused';
+    let hasError = false;
+
+    function applyState(nextState) {
+        const config = STATES[nextState] || STATES.paused;
+        currentState = nextState;
+
+        indicator.classList.remove('is-paused', 'is-buffering', 'is-playing', 'is-error');
+        indicator.classList.add(config.className);
+        labelEl.textContent = config.label;
+        indicator.title = config.title;
+        indicator.setAttribute('aria-label', `Playback status: ${config.label}`);
+    }
+
+    function syncFromMediaState() {
+        if (hasError) {
+            applyState('error');
+            return;
+        }
+
+        if (videoPlayer.paused || videoPlayer.ended) {
+            applyState('paused');
+            return;
+        }
+
+        // Live audio streams frequently stay at readyState === 3 (HAVE_FUTURE_DATA) while playing
+        if (videoPlayer.readyState >= 3) {
+            applyState('playing');
+        } else {
+            applyState('buffering');
+        }
+    }
+
+    videoPlayer.addEventListener('loadstart', () => {
+        hasError = false;
+        if (videoPlayer.currentSrc && !videoPlayer.paused) {
+            applyState('buffering');
+        } else if (!videoPlayer.currentSrc) {
+            applyState('paused');
+        }
+    });
+
+    videoPlayer.addEventListener('emptied', () => {
+        hasError = false;
+        if (videoPlayer.paused) {
+            applyState('paused');
+        }
+    });
+
+    videoPlayer.addEventListener('waiting', () => {
+        if (!videoPlayer.paused && !hasError) {
+            applyState('buffering');
+        }
+    });
+
+    videoPlayer.addEventListener('stalled', () => {
+        if (!videoPlayer.paused && !hasError) {
+            applyState('buffering');
+        }
+    });
+
+    videoPlayer.addEventListener('play', () => {
+        hasError = false;
+        syncFromMediaState();
+    });
+
+    videoPlayer.addEventListener('playing', () => {
+        hasError = false;
+        if (!videoPlayer.paused && !videoPlayer.ended) {
+            applyState('playing');
+        }
+    });
+
+    videoPlayer.addEventListener('canplay', () => {
+        hasError = false;
+        if (!videoPlayer.paused && !videoPlayer.ended && videoPlayer.readyState >= 3) {
+            applyState('playing');
+        }
+    });
+
+    videoPlayer.addEventListener('canplaythrough', () => {
+        hasError = false;
+        if (!videoPlayer.paused && !videoPlayer.ended) {
+            applyState('playing');
+        }
+    });
+
+    videoPlayer.addEventListener('timeupdate', () => {
+        if (!videoPlayer.paused && !videoPlayer.ended && currentState !== 'playing') {
+            hasError = false;
+            applyState('playing');
+        }
+    });
+
+    videoPlayer.addEventListener('pause', () => {
+        if (!hasError) {
+            applyState('paused');
+        }
+    });
+
+    videoPlayer.addEventListener('ended', () => {
+        hasError = false;
+        applyState('paused');
+    });
+
+    videoPlayer.addEventListener('streamloading', () => {
+        hasError = false;
+        applyState('buffering');
+    });
+
+    videoPlayer.addEventListener('streamerror', () => {
+        hasError = true;
+        applyState('error');
+    });
+
+    videoPlayer.addEventListener('error', () => {
+        // Ignore intentional empty-src resets when switching stations
+        if (!videoPlayer.getAttribute('src') && !videoPlayer.currentSrc) {
+            hasError = false;
+            applyState('paused');
+            return;
+        }
+        hasError = true;
+        applyState('error');
+    });
+
+    syncFromMediaState();
+});

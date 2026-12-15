@@ -1,9 +1,6 @@
-// Global variable to hold the current station's website URL
 let currentWebBtnUrl = null;
-// Global variable to cache the stations database
 let stationsDatabase = null;
 
-// Fetches and caches the station database from stations.json
 async function fetchDatabase() {
     if (stationsDatabase) {
         return stationsDatabase;
@@ -21,86 +18,137 @@ async function fetchDatabase() {
     }
 }
 
-// Sets the web button URL and visibility for a specific station ID
-async function setWebButtonForStation(stationId) {
-    const btn = document.getElementById('web-btn');
-    if (!btn) {
-        return;
-    }
+function normalizeSafeHttpUrl(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== 'string') return null;
+    const trimmed = rawUrl.trim();
+    if (!trimmed) return null;
 
-    if (!stationId) {
-        btn.style.display = 'none';
+    try {
+        const parsed = new URL(trimmed, window.location.origin);
+        if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            return parsed;
+        }
+    } catch (_) {
+        return null;
+    }
+    return null;
+}
+
+function applyWebButtonStation(station) {
+    const btn = document.getElementById('web-btn');
+    if (!btn) return;
+
+    const parsedUrl = normalizeSafeHttpUrl(station?.website);
+    if (parsedUrl) {
+        currentWebBtnUrl = parsedUrl.href;
+        const stationName = station?.title || 'station';
+        const hostname = parsedUrl.hostname.replace(/^www\./, '');
+        btn.hidden = false;
+        btn.disabled = false;
+        btn.title = `Visit ${stationName} website (${hostname})`;
+        btn.setAttribute('aria-label', `Visit ${stationName} website`);
+    } else {
         currentWebBtnUrl = null;
+        btn.hidden = true;
+        btn.disabled = true;
+        btn.title = 'No website available for this station';
+        btn.setAttribute('aria-label', 'No website available');
+    }
+}
+
+async function setWebButtonForStation(stationId) {
+    if (!stationId) {
+        applyWebButtonStation(null);
         return;
     }
 
     const database = await fetchDatabase();
     if (!database || !database.length) {
-        btn.style.display = 'none';
-        currentWebBtnUrl = null;
+        applyWebButtonStation(null);
         return;
     }
 
-    const station = database.find(st => st.id == stationId);
-
-    if (station && station.website && station.website.trim() !== '') {
-        btn.style.display = 'block';
-        currentWebBtnUrl = station.website;
-    } else {
-        btn.style.display = 'none';
-        currentWebBtnUrl = null;
-    }
+    const station = database.find(st => String(st.id) === String(stationId));
+    applyWebButtonStation(station || null);
 }
 
-// --- Event Listeners ---
+function openExternalStationSite(url) {
+    const parsed = normalizeSafeHttpUrl(url);
+    if (!parsed) return;
+
+    const anchor = document.createElement('a');
+    anchor.href = parsed.href;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    anchor.style.display = 'none';
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+}
 
 function initializeWebButtonEventListeners() {
-    // Use event delegation on the playlist container
+    document.addEventListener('stationchange', (e) => {
+        const station = e.detail?.station;
+        if (station) {
+            if (station.website) {
+                applyWebButtonStation(station);
+            } else if (station.id) {
+                setWebButtonForStation(station.id);
+            } else {
+                applyWebButtonStation(null);
+            }
+        }
+    });
+
     const playlistElement = document.getElementById('playlist');
     if (playlistElement) {
         playlistElement.addEventListener('click', async (e) => {
-            // Find the clicked anchor tag, even if the user clicks on a child element (img, span)
-            const anchor = e.target.closest('a');
+            const anchor = e.target.closest('a[data-id]');
             if (anchor && anchor.dataset.id) {
-                const stationId = anchor.dataset.id;
-                await setWebButtonForStation(stationId);
+                await setWebButtonForStation(anchor.dataset.id);
             }
         });
     }
 
-    // Add click event listener to the web button itself
     const webBtn = document.getElementById('web-btn');
     if (webBtn) {
         webBtn.addEventListener('click', (e) => {
             e.preventDefault();
             if (currentWebBtnUrl) {
-                window.open(currentWebBtnUrl, '_blank', 'noopener');
+                openExternalStationSite(currentWebBtnUrl);
             }
         });
     }
 }
 
-
-// --- Initialization ---
-
-async function initializeWebButton() {
-    // Pre-fetch the database on page load
-    await fetchDatabase();
-    // Set up the event listeners
-    initializeWebButtonEventListeners();
-    
-    // Set initial state for the button based on the default loaded station
-    // We need to wait for the playlist to be rendered by audioPlayer.js
-    // A simple timeout can work, but a more robust solution would be a custom event or callback
-    setTimeout(() => {
-        const initialStation = document.querySelector('#playlist li a');
-        if (initialStation) {
-            setWebButtonForStation(initialStation.dataset.id);
-        }
-    }, 500); // Wait 500ms for audioPlayer.js to likely have finished rendering
+async function syncInitialStationButton() {
+    const initialStation = document.querySelector('#playlist li a[data-id]');
+    if (initialStation) {
+        await setWebButtonForStation(initialStation.dataset.id);
+        return true;
+    }
+    return false;
 }
 
-// Run initialization when the DOM is ready
+async function initializeWebButton() {
+    initializeWebButtonEventListeners();
+    await fetchDatabase();
+
+    if (await syncInitialStationButton()) {
+        return;
+    }
+
+    const playlistElement = document.getElementById('playlist');
+    if (playlistElement && 'MutationObserver' in window) {
+        const observer = new MutationObserver(async () => {
+            if (await syncInitialStationButton()) {
+                observer.disconnect();
+            }
+        });
+        observer.observe(playlistElement, { childList: true });
+    }
+}
+
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initializeWebButton);
 } else {
