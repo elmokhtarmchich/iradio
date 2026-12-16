@@ -494,48 +494,252 @@ document.addEventListener('DOMContentLoaded', function () {
             songTitleEl.title = tooltip || text;
         }
 
+        cleanMetadataValue(raw, stationTitle) {
+            if (!raw || typeof raw !== 'string') return null;
+            const cleaned = raw
+                .replace(/\0+$/g, '')
+                .replace(/^\s*-\s*|\s*-\s*$/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+            if (!cleaned) return null;
+
+            const lower = cleaned.toLowerCase();
+            if (
+                lower === 'unknown' ||
+                lower === 'unknown - unknown' ||
+                lower === 'unspecified' ||
+                lower === 'genre' ||
+                lower === 'streamtitle' ||
+                lower === 'now playing' ||
+                lower === 'n/a'
+            ) {
+                return null;
+            }
+            if (stationTitle && lower === stationTitle.trim().toLowerCase()) {
+                return null;
+            }
+            return cleaned;
+        }
+
+        async fetchJsonWithAbort(url, timeoutMs = 2800) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                const res = await fetch(url, { signal: controller.signal, cache: 'no-store' });
+                if (!res.ok) return null;
+                return await res.json();
+            } catch (_) {
+                return null;
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        async fetchClientFallbackNowPlaying(station) {
+            if (!station?.streamUrl) return null;
+            const cleanUrl = station.streamUrl.split('#')[0].trim();
+            if (!cleanUrl || cleanUrl.match(/\.m3u8(\?|$)/i) || cleanUrl.includes('proxy.iradio.ma')) {
+                return null;
+            }
+
+            let parsedUrl;
+            try {
+                parsedUrl = new URL(cleanUrl);
+            } catch (_) {
+                return null;
+            }
+
+            const hostname = parsedUrl.hostname.toLowerCase();
+            const pathname = parsedUrl.pathname || '';
+            const origin = parsedUrl.origin;
+
+            // 1. Zeno.fm SSE metadata (CORS-enabled)
+            if (hostname.includes('zeno.fm') || hostname.includes('zenolive.com')) {
+                const mountId = pathname.split('/').filter(Boolean).pop();
+                if (mountId && /^[a-z0-9_-]+$/i.test(mountId)) {
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 2800);
+                    let reader = null;
+                    try {
+                        const res = await fetch(`https://api.zeno.fm/mounts/metadata/subscribe/${encodeURIComponent(mountId)}`, {
+                            signal: controller.signal,
+                            headers: { Accept: 'text/event-stream' }
+                        });
+                        if (res.ok && res.body) {
+                            reader = res.body.getReader();
+                            const decoder = new TextDecoder();
+                            let text = '';
+                            while (text.length < 4096) {
+                                const { value, done } = await reader.read();
+                                if (done) break;
+                                text += decoder.decode(value, { stream: true });
+                                const match = text.match(/data:\s*(\{[^\n\r]*\})/);
+                                if (match) {
+                                    const json = JSON.parse(match[1]);
+                                    const songTitle = this.cleanMetadataValue(json.streamTitle, station.title);
+                                    if (songTitle) {
+                                        return { nowPlaying: songTitle, description: null, genre: null, source: 'zeno-sse' };
+                                    }
+                                    break;
+                                }
+                            }
+                        }
+                    } catch (_) {
+                    } finally {
+                        clearTimeout(timer);
+                        try { await reader?.cancel(); } catch (_) {}
+                    }
+                }
+            }
+
+            // 2. AzuraCast CORS JSON API
+            if (hostname.includes('asurahosting.com') || pathname === '/radio.mp3') {
+                const npList = await this.fetchJsonWithAbort(`${origin}/api/nowplaying`);
+                if (Array.isArray(npList)) {
+                    const targetPort = parsedUrl.port;
+                    const match = npList.find(item => {
+                        const listenUrl = item?.station?.listen_url || '';
+                        return (targetPort && listenUrl.includes(`:${targetPort}`)) || listenUrl.includes(parsedUrl.host);
+                    });
+                    if (match) {
+                        const songText = this.cleanMetadataValue(match?.now_playing?.song?.text, station.title);
+                        const desc = this.cleanMetadataValue(match?.station?.description, station.title);
+                        if (songText || desc) {
+                            return { nowPlaying: songText, description: desc, genre: null, source: 'azuracast-api' };
+                        }
+                    }
+                }
+            }
+
+            // 3. CORS-enabled Icecast JSON status
+            if (!hostname.includes('infomaniak.') && !hostname.includes('zeno.') && !hostname.includes('radioking.')) {
+                const statusJson = await this.fetchJsonWithAbort(`${origin}/status-json.xsl`);
+                const rawSources = statusJson?.icestats?.source;
+                if (rawSources) {
+                    const sources = Array.isArray(rawSources) ? rawSources : [rawSources];
+                    const match = sources.find(src => (src?.listenurl || '').includes(pathname)) || sources[0];
+                    if (match) {
+                        const title = this.cleanMetadataValue(match.title || match.yp_currently_playing, station.title);
+                        const desc = this.cleanMetadataValue(match.server_description, station.title);
+                        const genre = this.cleanMetadataValue(match.genre, station.title);
+                        if (title || desc || genre) {
+                            return { nowPlaying: title, description: desc, genre, source: 'icecast-json' };
+                        }
+                    }
+                }
+            }
+
+            // 4. RadioKing CORS-exposed ICY stream metadata
+            if (hostname.includes('radioking.com')) {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 3000);
+                let reader = null;
+                try {
+                    const res = await fetch(cleanUrl, {
+                        signal: controller.signal,
+                        headers: { 'Icy-MetaData': '1' }
+                    });
+                    if (res.ok) {
+                        const icyDesc = this.cleanMetadataValue(res.headers.get('icy-description'), station.title);
+                        const icyGenre = this.cleanMetadataValue(res.headers.get('icy-genre'), station.title);
+                        const metaint = parseInt(res.headers.get('icy-metaint') || '0', 10);
+                        if (metaint > 0 && metaint <= 262144 && res.body) {
+                            reader = res.body.getReader();
+                            const chunks = [];
+                            let totalBytes = 0;
+                            while (totalBytes < metaint + 4096) {
+                                const { value, done } = await reader.read();
+                                if (done || !value) break;
+                                chunks.push(value);
+                                totalBytes += value.byteLength;
+                                if (totalBytes >= metaint + 1) {
+                                    const merged = new Uint8Array(totalBytes);
+                                    let offset = 0;
+                                    for (const c of chunks) {
+                                        merged.set(c, offset);
+                                        offset += c.byteLength;
+                                    }
+                                    const metaLen = merged[metaint] * 16;
+                                    if (totalBytes >= metaint + 1 + metaLen) {
+                                        const metaRaw = new TextDecoder('utf-8', { fatal: false }).decode(
+                                            merged.slice(metaint + 1, metaint + 1 + metaLen)
+                                        );
+                                        const match = metaRaw.match(/StreamTitle='([^']*)'/i);
+                                        const streamTitle = match ? this.cleanMetadataValue(match[1], station.title) : null;
+                                        return { nowPlaying: streamTitle, description: icyDesc, genre: icyGenre, source: 'icy' };
+                                    }
+                                }
+                            }
+                        }
+                        if (icyDesc || icyGenre) {
+                            return { nowPlaying: null, description: icyDesc, genre: icyGenre, source: 'icy-headers' };
+                        }
+                    }
+                } catch (_) {
+                } finally {
+                    clearTimeout(timer);
+                    try { await reader?.cancel(); } catch (_) {}
+                }
+            }
+
+            return null;
+        }
+
+        applyNowPlayingPayload(station, data) {
+            if (!data) return;
+            if (data.nowPlaying) {
+                this.applySongTitleText(data.nowPlaying, true, `Now playing: ${data.nowPlaying}`);
+                if ('mediaSession' in navigator && 'MediaMetadata' in window) {
+                    try {
+                        navigator.mediaSession.metadata = new MediaMetadata({
+                            title: data.nowPlaying,
+                            artist: station.title || 'iRadio',
+                            album: 'iRadio Live',
+                            artwork: [{
+                                src: station.imageUrl || './image/defaultplayerimg.webp',
+                                sizes: '512x512',
+                                type: 'image/png'
+                            }]
+                        });
+                    } catch (_) {}
+                }
+            } else if (data.description) {
+                this.applySongTitleText(data.description, false, data.description);
+            } else if (data.genre) {
+                const genreText = `${data.genre} · Live`;
+                this.applySongTitleText(genreText, false, genreText);
+            }
+        }
+
         async fetchAndApplyNowPlaying(station, expectedGeneration) {
             if (!station || !station.id) return;
 
             const fallbackText = this.getStationFallbackSubtitle(station);
             this.applySongTitleText(fallbackText, false, fallbackText);
 
+            let data = null;
+
             try {
                 const res = await fetch(`/api/now-playing?stationId=${encodeURIComponent(station.id)}`, {
                     cache: 'no-store'
                 });
-                if (!res.ok) return;
-
-                const data = await res.json();
-                if (expectedGeneration !== this.selectionGeneration || this.currentStationId !== station.id) {
-                    return;
-                }
-
-                if (data.nowPlaying) {
-                    this.applySongTitleText(data.nowPlaying, true, `Now playing: ${data.nowPlaying}`);
-                    if ('mediaSession' in navigator && 'MediaMetadata' in window) {
-                        try {
-                            navigator.mediaSession.metadata = new MediaMetadata({
-                                title: data.nowPlaying,
-                                artist: station.title || 'iRadio',
-                                album: 'iRadio Live',
-                                artwork: [{
-                                    src: station.imageUrl || './image/defaultplayerimg.webp',
-                                    sizes: '512x512',
-                                    type: 'image/png'
-                                }]
-                            });
-                        } catch (_) {}
+                if (res.ok) {
+                    const contentType = (res.headers.get('content-type') || '').toLowerCase();
+                    if (contentType.includes('application/json')) {
+                        data = await res.json();
                     }
-                } else if (data.description) {
-                    this.applySongTitleText(data.description, false, data.description);
-                } else if (data.genre) {
-                    const genreText = `${data.genre} · Live`;
-                    this.applySongTitleText(genreText, false, genreText);
                 }
-            } catch (err) {
-                console.warn('Could not fetch now-playing metadata:', err);
+            } catch (_) {}
+
+            if (!data) {
+                data = await this.fetchClientFallbackNowPlaying(station);
             }
+
+            if (!data || expectedGeneration !== this.selectionGeneration || this.currentStationId !== station.id) {
+                return;
+            }
+
+            this.applyNowPlayingPayload(station, data);
         }
 
         startNowPlayingPolling(station) {

@@ -192,6 +192,7 @@ function cleanMetadataString(raw, stationTitle) {
   const lower = cleaned.toLowerCase();
   if (
     lower === 'unknown' ||
+    lower === 'unknown - unknown' ||
     lower === 'unspecified' ||
     lower === 'genre' ||
     lower === 'streamtitle' ||
