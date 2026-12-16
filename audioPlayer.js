@@ -872,7 +872,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             this.player.pause();
-            this.player.src = '';
+            this.player.removeAttribute('src');
             this.player.load();
 
             if (generation !== this.selectionGeneration) {
@@ -981,23 +981,58 @@ document.addEventListener('DOMContentLoaded', function () {
                 canPlayXMime: Boolean(this.player.canPlayType('application/x-mpegurl'))
             });
 
-            if (Hls.isSupported() && isHls) {
+            if (typeof Hls !== 'undefined' && Hls.isSupported() && isHls) {
                 console.info('[HLS branch selected] handing stream through Hls.js', { station: station.title, streamUrl });
-                this.hls = new Hls();
+                this.hls = new Hls({
+                    enableWorker: true,
+                    backBufferLength: 30,
+                    liveSyncDurationCount: 3
+                });
+                let mediaRecoveryAttempts = 0;
+                let networkRecoveryAttempts = 0;
+
                 this.hls.on(Hls.Events.ERROR, (event, data) => {
-                    console.error('[HLS.js error]', {
+                    if (!data?.fatal) {
+                        console.debug('[HLS.js recoverable event]', {
+                            station: station.title,
+                            stationId: station.id,
+                            type: data?.type,
+                            details: data?.details
+                        });
+                        return;
+                    }
+
+                    if (data.type === Hls.ErrorTypes.MEDIA_ERROR && mediaRecoveryAttempts < 2) {
+                        mediaRecoveryAttempts++;
+                        console.warn('[HLS.js media recovery]', {
+                            station: station.title,
+                            details: data?.details,
+                            attempt: mediaRecoveryAttempts
+                        });
+                        this.hls?.recoverMediaError();
+                        return;
+                    }
+
+                    if (data.type === Hls.ErrorTypes.NETWORK_ERROR && networkRecoveryAttempts < 1) {
+                        networkRecoveryAttempts++;
+                        console.warn('[HLS.js network recovery]', {
+                            station: station.title,
+                            details: data?.details
+                        });
+                        this.hls?.startLoad();
+                        return;
+                    }
+
+                    console.error('[HLS.js fatal error]', {
                         station: station.title,
                         stationId: station.id,
                         type: data?.type,
                         details: data?.details,
-                        fatal: data?.fatal,
                         url: data?.url,
                         response: data?.response,
                         err: data?.err?.message || data?.err || null
                     });
-                    if (data?.fatal) {
-                        this.player.dispatchEvent(new CustomEvent('streamerror'));
-                    }
+                    this.player.dispatchEvent(new CustomEvent('streamerror'));
                 });
                 this.hls.loadSource(streamUrl);
                 this.hls.attachMedia(this.player);
@@ -1023,12 +1058,12 @@ document.addEventListener('DOMContentLoaded', function () {
                     station: station.title,
                     streamUrl,
                     isHls,
-                    hlsSupported: Boolean(Hls && Hls.isSupported && Hls.isSupported())
+                    hlsSupported: Boolean(typeof Hls !== 'undefined' && Hls.isSupported && Hls.isSupported())
                 });
                 this.player.src = streamUrl;
                 this.player.play().catch(err => {
-                    console.error('Playback failed:', err);
                     if (err?.name !== 'AbortError') {
+                        console.error('Playback failed:', err);
                         this.player.dispatchEvent(new CustomEvent('streamerror'));
                     }
                 });
