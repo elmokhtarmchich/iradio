@@ -34,22 +34,41 @@
 /* Brand zone */
 .topnav-brand {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 0 10px;
+  align-items: stretch;
   height: 100%;
   min-width: 0;
-  flex: 1 1 auto;
+  margin-right: auto;
+  flex-shrink: 0;
+}
+
+.topnav-logo-icon,
+.topnav-logo-text {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
   text-decoration: none;
   color: var(--nav-text);
-  transition: opacity 0.16s ease;
+  flex-shrink: 0;
+  transition: background-color 0.16s ease, opacity 0.16s ease;
 }
 
-.topnav-brand:hover {
-  opacity: 0.9;
+.topnav-logo-icon {
+  padding: 0 12px;
+  border-right: 1px solid var(--nav-divider);
 }
 
-.topnav-brand:focus-visible {
+.topnav-logo-text {
+  padding: 0 14px;
+}
+
+.topnav-logo-icon:hover,
+.topnav-logo-text:hover {
+  background-color: var(--nav-hover);
+  opacity: 0.94;
+}
+
+.topnav-logo-icon:focus-visible,
+.topnav-logo-text:focus-visible {
   outline: 2px solid var(--nav-accent-bright);
   outline-offset: -3px;
 }
@@ -57,7 +76,7 @@
 .logoimg {
   height: 100%;
   width: auto;
-  margin-left: 10px;
+  display: block;
   border-radius: 0;
   object-fit: contain;
   flex-shrink: 0;
@@ -66,6 +85,7 @@
 .logo {
   height: auto;
   width: 100px;
+  display: block;
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -286,19 +306,18 @@
 
 /* Mobile layout (<= 731px) */
 @media (max-width: 731px) {
-  .topnav-brand {
-    padding: 0 10px;
-    gap: 8px;
-  }
-
+  .topnav-logo-icon,
   .logoimg {
     display: none;
+  }
+
+  .topnav-logo-text {
+    padding: 0 12px;
   }
 
   .logo {
     height: auto;
     width: 100px;
-    margin-left: 4px;
   }
 
   .topnav .topnav-btn,
