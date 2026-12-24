@@ -203,18 +203,26 @@ document.addEventListener('DOMContentLoaded', function () {
 
     async function initializePlayer() {
         try {
-            console.log('Fetching stations.json...');
+            console.log('Fetching stations list...');
             if (!window.__iradioStationsPromise) {
-                window.__iradioStationsPromise = fetch('./stations.json').then(res => {
-                    console.log('Response status:', res.status);
+                const fetchStationsJson = async (url) => {
+                    const res = await fetch(url);
+                    console.log(`Stations response (${url}):`, res.status);
                     if (!res.ok) {
                         throw new Error(`HTTP error! status: ${res.status}`);
                     }
-                    return res.json();
-                }).catch(err => {
-                    window.__iradioStationsPromise = null;
-                    throw err;
-                });
+                    const data = await res.json();
+                    if (!Array.isArray(data)) {
+                        throw new Error('Invalid stations data format');
+                    }
+                    return data;
+                };
+                window.__iradioStationsPromise = fetchStationsJson('/api/stations')
+                    .catch(() => fetchStationsJson('./stations.json'))
+                    .catch(err => {
+                        window.__iradioStationsPromise = null;
+                        throw err;
+                    });
             }
             const loadedStations = await window.__iradioStationsPromise;
             if (!Array.isArray(loadedStations)) {

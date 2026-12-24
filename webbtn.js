@@ -7,15 +7,23 @@ async function fetchDatabase() {
     }
     try {
         if (!window.__iradioStationsPromise) {
-            window.__iradioStationsPromise = fetch('./stations.json').then(res => {
+            const fetchStationsJson = async (url) => {
+                const res = await fetch(url);
                 if (!res.ok) {
                     throw new Error(`Failed to fetch database: ${res.statusText}`);
                 }
-                return res.json();
-            }).catch(err => {
-                window.__iradioStationsPromise = null;
-                throw err;
-            });
+                const data = await res.json();
+                if (!Array.isArray(data)) {
+                    throw new Error('Invalid stations data format');
+                }
+                return data;
+            };
+            window.__iradioStationsPromise = fetchStationsJson('/api/stations')
+                .catch(() => fetchStationsJson('./stations.json'))
+                .catch(err => {
+                    window.__iradioStationsPromise = null;
+                    throw err;
+                });
         }
         stationsDatabase = await window.__iradioStationsPromise;
         return stationsDatabase;

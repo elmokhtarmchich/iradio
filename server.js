@@ -621,6 +621,20 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  if (urlWithoutQuery === '/api/stations') {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
+
+    const stationsList = Array.from(loadStations().values());
+    const payload = JSON.stringify(stationsList);
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400'
+    });
+    res.end(req.method === 'HEAD' ? undefined : payload);
+    return;
+  }
+
   if (urlWithoutQuery === '/api/now-playing') {
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');

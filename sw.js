@@ -1,5 +1,5 @@
-const CACHE_NAME = 'iradio-cache-v10';
-const RUNTIME_CACHE_NAME = 'iradio-runtime-v10';
+const CACHE_NAME = 'iradio-cache-v11';
+const RUNTIME_CACHE_NAME = 'iradio-runtime-v11';
 
 const CORE_ASSETS = [
   '/',
@@ -7,14 +7,14 @@ const CORE_ASSETS = [
   '/manifest.webmanifest',
   '/style.css?v=5',
   '/topnav.css?v=3',
-  '/contact.css?v=2',
+  '/contact.css?v=3',
   '/playerstyle.css?v=3',
   '/i18n.js?v=7',
   '/indicator.js?v=3',
-  '/webbtn.js?v=2',
+  '/webbtn.js?v=3',
   '/header.js?v=3',
   '/scrollhint.js?v=3',
-  '/audioPlayer.js?v=8',
+  '/audioPlayer.js?v=9',
   '/offline.js?v=2',
   '/favicon_io/android-chrome-192x192.png',
   '/favicon_io/favicon-32x32.png',
@@ -39,9 +39,12 @@ function isCacheableSameOriginResponse(response) {
 
 async function precacheStationLogos(cache) {
   try {
-    const res = await fetch('/stations.json');
+    let res = await fetch('/api/stations');
+    if (!res.ok) {
+      res = await fetch('/stations.json');
+    }
     if (!res.ok) return;
-    await cache.put('/stations.json', res.clone());
+    await cache.put('/api/stations', res.clone());
     const stations = await res.json();
     if (!Array.isArray(stations)) return;
 
@@ -112,13 +115,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Never intercept cross-origin audio streams, HLS playlists, analytics, or live API endpoints
+  // Never intercept cross-origin audio streams, HLS playlists, analytics, or live API endpoints (except /api/stations)
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith('/api/')) return;
+  if (url.pathname.startsWith('/api/') && url.pathname !== '/api/stations') return;
 
-  // Stale-while-revalidate for stations.json (instant render + fresh background update)
-  if (url.pathname === '/stations.json') {
-    const normalizedKey = new URL('/stations.json', self.location.origin).href;
+  // Stale-while-revalidate for /api/stations (and /stations.json fallback)
+  if (url.pathname === '/api/stations' || url.pathname === '/stations.json') {
+    const normalizedKey = new URL(url.pathname, self.location.origin).href;
     event.respondWith((async () => {
       const cache = await caches.open(RUNTIME_CACHE_NAME);
       const cached = await cache.match(normalizedKey);
