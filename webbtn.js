@@ -6,11 +6,18 @@ async function fetchDatabase() {
         return stationsDatabase;
     }
     try {
-        const response = await fetch('./stations.json?v=' + Date.now());
-        if (!response.ok) {
-            throw new Error(`Failed to fetch database: ${response.statusText}`);
+        if (!window.__iradioStationsPromise) {
+            window.__iradioStationsPromise = fetch('./stations.json').then(res => {
+                if (!res.ok) {
+                    throw new Error(`Failed to fetch database: ${res.statusText}`);
+                }
+                return res.json();
+            }).catch(err => {
+                window.__iradioStationsPromise = null;
+                throw err;
+            });
         }
-        stationsDatabase = await response.json();
+        stationsDatabase = await window.__iradioStationsPromise;
         return stationsDatabase;
     } catch (error) {
         console.error('Error fetching database:', error);

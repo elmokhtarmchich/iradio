@@ -1,128 +1,169 @@
-const CACHE_NAME = 'iradio-cache-v2';
-const urlsToCache = [
+const CACHE_NAME = 'iradio-cache-v8';
+const RUNTIME_CACHE_NAME = 'iradio-runtime-v8';
+
+const CORE_ASSETS = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
-  '/style.css',
-  '/topnav.css',
-  '/contact.css',
-  '/playerstyle.css',
-  '/audioPlayer.js',
-  '/webbtn.js',
-  '/image/med.png',
-  '/image/coran.png',
-  '/image/medina.png',
-  '/image/chada.png',
-  '/image/medi.png',
-  '/image/mars.png',
-  '/image/aswat.png',
-  '/image/hit.png',
-  '/image/hit-mgharba.png',
-  '/image/french.png',
-  '/image/hit-buzz.png',
-  '/image/hit-radio-gold.png',
-  '/image/cover.png',
-  '/image/hit-radio-dancefloor.png',
-  '/image/hitradiolatino.png',
-  '/image/u80.png',
-  '/image/udance.png',
-  '/image/urban.png',
-  '/image/uradio.png',
-  '/image/upop.png',
-  '/image/u90.png',
-  '/image/star-maroc.png',
-  '/image/ohayo.png',
-  '/image/monte-calro-doualiya.png',
-  '/image/2m.png',
-  '/image/atlantic.png',
-  '/image/soleil.png',
-  '/image/only-rai.png',
-  '/image/nrj-maroc.png',
-  '/image/sawa.png',
-  '/image/mfm.png',
-  '/image/chaine.png',
-  '/image/watania.png',
-  '/image/assadissa.png',
-  '/image/amazighia.png',
-  '/image/meknes.png',
-  '/image/fes.png',
-  '/image/tetouan.png',
-  '/image/tanger.png',
-  '/image/marrakech.png',
-  '/image/casa.png',
-  '/image/oujda.png',
-  '/image/dakhla.png',
-  '/image/agadir.png',
-  '/image/hoceima.png',
-  '/image/morrocan.png',
-  '/image/chabab-maroc.png',
-  '/image/ness.png',
-  '/image/plus-casablanca.png',
-  '/image/plus-marrakech.png',
-  '/image/plus-agadir.png',
-  '/image/yabiladi.png',
-  '/image/izlanzik.png',
-  '/image/cap.png',
-  '/image/sawt-ouarzazate.png',
-  '/image/orient-fm.png',
-  '/image/music.png',
-  '/image/izlan.png',
-  '/image/atbir.png',
-  '/image/next.png',
-  '/image/pause.png',
+  '/style.css?v=5',
+  '/topnav.css?v=3',
+  '/contact.css?v=2',
+  '/playerstyle.css?v=3',
+  '/i18n.js?v=7',
+  '/indicator.js?v=3',
+  '/webbtn.js?v=2',
+  '/header.js?v=3',
+  '/scrollhint.js?v=3',
+  '/audioPlayer.js?v=6',
+  '/offline.js?v=2',
+  '/favicon_io/android-chrome-192x192.png',
+  '/favicon_io/favicon-32x32.png',
+  '/icon/logotext.png',
+  '/icon/logotm.png',
+  '/icon/bell.svg',
+  '/icon/app.svg',
+  '/icon/blog.svg',
+  '/icon/search.svg',
+  '/image/defaultplayerimg.webp',
   '/image/play.png',
-  '/image/logo.png'
+  '/image/pause.png',
+  '/image/prev.png',
+  '/image/next.png'
 ];
 
-// Install: cache all required files
-self.addEventListener('install', event => {
-  console.log('Service Worker: Installing...');
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => {
-        console.log('Service Worker: Caching files');
-        return cache.addAll(urlsToCache);
+const STATIC_EXT_RE = /\.(?:css|js|png|jpg|jpeg|webp|gif|svg|ico|woff|woff2|ttf|otf|eot)$/i;
+
+function isCacheableSameOriginResponse(response) {
+  return Boolean(response && response.ok && response.status === 200 && response.type === 'basic');
+}
+
+async function precacheStationLogos(cache) {
+  try {
+    const res = await fetch('/stations.json');
+    if (!res.ok) return;
+    await cache.put('/stations.json', res.clone());
+    const stations = await res.json();
+    if (!Array.isArray(stations)) return;
+
+    const logoUrls = [...new Set(
+      stations
+        .map(st => st && typeof st.imageUrl === 'string' ? st.imageUrl.trim() : '')
+        .filter(u => u && (u.startsWith('./') || u.startsWith('/')) && !u.startsWith('//'))
+        .map(u => new URL(u, self.location.origin).href)
+    )];
+
+    // Best-effort parallel warm in small batches so one missing logo never breaks SW install
+    const batchSize = 8;
+    for (let i = 0; i < logoUrls.length; i += batchSize) {
+      const batch = logoUrls.slice(i, i + batchSize);
+      await Promise.allSettled(
+        batch.map(async (url) => {
+          const existing = await cache.match(url);
+          if (existing) return;
+          const imgRes = await fetch(url);
+          if (isCacheableSameOriginResponse(imgRes)) {
+            await cache.put(url, imgRes);
+          }
+        })
+      );
+    }
+  } catch (_) {}
+}
+
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await Promise.allSettled(
+      CORE_ASSETS.map(async (url) => {
+        try {
+          const res = await fetch(url);
+          if (isCacheableSameOriginResponse(res)) {
+            await cache.put(url, res);
+          }
+        } catch (_) {}
       })
-      .then(() => {
-        console.log('Service Worker: Installation complete');
-        self.skipWaiting();
-      })
-      .catch(error => {
-        console.error('Service Worker: Installation failed:', error);
-      })
-  );
+    );
+    // Warm station list and logos without blocking installation failure
+    const runtimeCache = await caches.open(RUNTIME_CACHE_NAME);
+    precacheStationLogos(runtimeCache);
+    self.skipWaiting();
+  })());
 });
 
-// Activate: clean up old caches
-self.addEventListener('activate', event => {
-  console.log('Service Worker: Activating...');
-  event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys.filter(key => key !== CACHE_NAME)
-            .map(key => {
-              console.log('Service Worker: Deleting old cache:', key);
-              return caches.delete(key);
-            })
-      )
-    ).then(() => {
-      console.log('Service Worker: Activation complete');
-      self.clients.claim();
-    })
-  );
+self.addEventListener('activate', (event) => {
+  const validCaches = new Set([CACHE_NAME, RUNTIME_CACHE_NAME]);
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(
+      keys.filter(key => !validCaches.has(key)).map(key => caches.delete(key))
+    );
+    await self.clients.claim();
+  })());
 });
 
-// Fetch: serve from cache, then network fallback
-self.addEventListener('fetch', event => {
-  // Never cache stations.json - always fetch fresh
-  if (event.request.url.includes('stations.json')) {
-    event.respondWith(fetch(event.request));
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+
+  let url;
+  try {
+    url = new URL(request.url);
+  } catch (_) {
     return;
   }
-  
-  event.respondWith(
-    caches.match(event.request, {ignoreSearch: true})
-      .then(response => response || fetch(event.request))
-  );
-});
 
+  // Never intercept cross-origin audio streams, HLS playlists, analytics, or live API endpoints
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/api/')) return;
+
+  // Stale-while-revalidate for stations.json (instant render + fresh background update)
+  if (url.pathname === '/stations.json') {
+    const normalizedKey = new URL('/stations.json', self.location.origin).href;
+    event.respondWith((async () => {
+      const cache = await caches.open(RUNTIME_CACHE_NAME);
+      const cached = await cache.match(normalizedKey);
+      const networkPromise = fetch(request).then((networkRes) => {
+        if (isCacheableSameOriginResponse(networkRes)) {
+          cache.put(normalizedKey, networkRes.clone());
+        }
+        return networkRes;
+      }).catch(() => cached);
+
+      return cached || networkPromise;
+    })());
+    return;
+  }
+
+  // Network-first with cache fallback for HTML navigations so version updates roll out right away
+  if (request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/') {
+    event.respondWith((async () => {
+      try {
+        const networkRes = await fetch(request);
+        if (isCacheableSameOriginResponse(networkRes)) {
+          const cache = await caches.open(CACHE_NAME);
+          cache.put(request, networkRes.clone());
+        }
+        return networkRes;
+      } catch (_) {
+        const cached = await caches.match(request);
+        return cached || caches.match('/index.html');
+      }
+    })());
+    return;
+  }
+
+  // Cache-first for static CSS, JS, images, icons, and fonts (respects ?v= query strings)
+  if (STATIC_EXT_RE.test(url.pathname) || url.pathname === '/manifest.webmanifest') {
+    event.respondWith((async () => {
+      const cached = await caches.match(request);
+      if (cached) return cached;
+
+      const networkRes = await fetch(request);
+      if (isCacheableSameOriginResponse(networkRes)) {
+        const cache = await caches.open(RUNTIME_CACHE_NAME);
+        cache.put(request, networkRes.clone());
+      }
+      return networkRes;
+    })());
+  }
+});

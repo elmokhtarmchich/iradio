@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const net = require('net');
 const dns = require('dns').promises;
+const zlib = require('zlib');
 
 const port = Number(process.env.PORT) || 3000;
 
@@ -68,19 +69,91 @@ const ALLOWED_ROOT_FILES = new Set([
 const ALLOWED_PUBLIC_DIRS = new Set(['favicon_io', 'icon', 'image']);
 
 let stationsCache = null;
+let stationsCacheMtimeMs = 0;
+const staticAssetCache = new Map();
+const MAX_STATIC_CACHE_BYTES = 512 * 1024;
+const MAX_STATIC_CACHE_ENTRIES = 160;
 const nowPlayingCache = new Map();
 const NOW_PLAYING_TTL_MS = 15000;
 const NOW_PLAYING_MAX_CACHE = 200;
 
+const COMPRESSIBLE_EXTS = new Set(['.html', '.js', '.css', '.json', '.webmanifest', '.svg', '.xml', '.txt']);
+const IMMUTABLE_MEDIA_EXTS = new Set([
+  '.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.ico',
+  '.woff', '.woff2', '.ttf', '.eot', '.otf', '.wasm'
+]);
+
+function getCacheControlForAsset(extname, fileName, hasVersionQuery) {
+  if (fileName === 'stations.json') {
+    return 'public, max-age=300, stale-while-revalidate=86400';
+  }
+  if (extname === '.html' || fileName === 'sw.js' || extname === '.webmanifest') {
+    return 'public, max-age=0, must-revalidate';
+  }
+  if (IMMUTABLE_MEDIA_EXTS.has(extname)) {
+    return 'public, max-age=31536000, immutable';
+  }
+  if (extname === '.css' || extname === '.js') {
+    return hasVersionQuery
+      ? 'public, max-age=31536000, immutable'
+      : 'public, max-age=604800, stale-while-revalidate=86400';
+  }
+  if (extname === '.xml' || extname === '.txt') {
+    return 'public, max-age=3600';
+  }
+  return 'public, max-age=86400';
+}
+
+function pickAcceptedEncoding(acceptEncodingHeader, extname, size) {
+  if (!COMPRESSIBLE_EXTS.has(extname) || size < 512 || !acceptEncodingHeader) {
+    return null;
+  }
+  const header = String(acceptEncodingHeader).toLowerCase();
+  if (header.includes('br') && typeof zlib.brotliCompressSync === 'function') {
+    return 'br';
+  }
+  if (header.includes('gzip')) {
+    return 'gzip';
+  }
+  return null;
+}
+
+function buildEtag(stats, encoding) {
+  const base = `${Math.floor(stats.mtimeMs).toString(36)}-${stats.size.toString(36)}`;
+  return encoding ? `"${base}-${encoding}"` : `"${base}"`;
+}
+
+function matchesIfNoneMatch(headerValue, etag) {
+  if (!headerValue || !etag) return false;
+  const normalizedTarget = etag.replace(/^W\//, '');
+  return String(headerValue)
+    .split(',')
+    .map(part => part.trim())
+    .some(candidate => candidate === '*' || candidate.replace(/^W\//, '') === normalizedTarget);
+}
+
+function setStaticCacheEntry(key, value) {
+  if (staticAssetCache.size >= MAX_STATIC_CACHE_ENTRIES) {
+    const oldestKey = staticAssetCache.keys().next().value;
+    if (oldestKey !== undefined) staticAssetCache.delete(oldestKey);
+  }
+  staticAssetCache.set(key, value);
+}
+
 function loadStations() {
-  if (stationsCache) return stationsCache;
+  const stationsPath = path.join(__dirname, 'stations.json');
   try {
-    const raw = fs.readFileSync(path.join(__dirname, 'stations.json'), 'utf8');
+    const stat = fs.statSync(stationsPath);
+    if (stationsCache && stat.mtimeMs === stationsCacheMtimeMs) {
+      return stationsCache;
+    }
+    const raw = fs.readFileSync(stationsPath, 'utf8');
     const parsed = JSON.parse(raw);
     stationsCache = new Map(parsed.map(st => [Number(st.id), st]));
+    stationsCacheMtimeMs = stat.mtimeMs;
   } catch (err) {
     console.error('Failed to load stations.json:', err);
-    stationsCache = new Map();
+    if (!stationsCache) stationsCache = new Map();
   }
   return stationsCache;
 }
@@ -588,21 +661,89 @@ const server = http.createServer(async (req, res) => {
   }
 
   const extname = String(path.extname(assetCheck.filePath)).toLowerCase();
+  const fileName = path.basename(assetCheck.filePath);
   const mimeType = mimeTypes[extname] || 'application/octet-stream';
+  const hasVersionQuery = parsedReqUrl.searchParams.has('v');
+  const cacheControl = getCacheControlForAsset(extname, fileName, hasVersionQuery);
 
-  fs.readFile(assetCheck.filePath, (error, content) => {
-    if (error) {
-      if (error.code === 'ENOENT' || error.code === 'EISDIR') {
-        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-        res.end('<h1>404 Not Found</h1>');
-      } else {
+  fs.stat(assetCheck.filePath, (statErr, stats) => {
+    if (statErr || !stats.isFile()) {
+      res.writeHead(statErr && statErr.code !== 'ENOENT' && statErr.code !== 'EISDIR' ? 500 : 404, {
+        'Content-Type': statErr && statErr.code !== 'ENOENT' && statErr.code !== 'EISDIR'
+          ? 'text/plain; charset=utf-8'
+          : 'text/html; charset=utf-8'
+      });
+      res.end(statErr && statErr.code !== 'ENOENT' && statErr.code !== 'EISDIR'
+        ? 'Internal Server Error'
+        : '<h1>404 Not Found</h1>');
+      return;
+    }
+
+    const encoding = pickAcceptedEncoding(req.headers['accept-encoding'], extname, stats.size);
+    const etag = buildEtag(stats, encoding);
+    const lastModified = stats.mtime.toUTCString();
+
+    const responseHeaders = {
+      'Content-Type': mimeType,
+      'Cache-Control': cacheControl,
+      'ETag': etag,
+      'Last-Modified': lastModified
+    };
+    if (COMPRESSIBLE_EXTS.has(extname)) {
+      responseHeaders['Vary'] = 'Accept-Encoding';
+    }
+
+    const ifNoneMatch = req.headers['if-none-match'];
+    const ifModifiedSince = req.headers['if-modified-since'];
+    if (
+      (ifNoneMatch && matchesIfNoneMatch(ifNoneMatch, etag)) ||
+      (!ifNoneMatch && ifModifiedSince && Date.parse(ifModifiedSince) >= Math.floor(stats.mtimeMs / 1000) * 1000)
+    ) {
+      res.writeHead(304, {
+        'Cache-Control': cacheControl,
+        'ETag': etag,
+        'Last-Modified': lastModified,
+        ...(COMPRESSIBLE_EXTS.has(extname) ? { 'Vary': 'Accept-Encoding' } : {})
+      });
+      res.end();
+      return;
+    }
+
+    const cacheKey = `${assetCheck.filePath}:${Math.floor(stats.mtimeMs)}:${encoding || 'raw'}`;
+    const cachedBody = staticAssetCache.get(cacheKey);
+    if (cachedBody) {
+      if (encoding) responseHeaders['Content-Encoding'] = encoding;
+      responseHeaders['Content-Length'] = String(cachedBody.length);
+      res.writeHead(200, responseHeaders);
+      res.end(req.method === 'HEAD' ? undefined : cachedBody);
+      return;
+    }
+
+    fs.readFile(assetCheck.filePath, (readErr, rawContent) => {
+      if (readErr) {
         res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
         res.end('Internal Server Error');
+        return;
       }
-    } else {
-      res.writeHead(200, { 'Content-Type': mimeType });
-      res.end(req.method === 'HEAD' ? undefined : content);
-    }
+
+      let body = rawContent;
+      if (encoding === 'br') {
+        body = zlib.brotliCompressSync(rawContent, {
+          params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 }
+        });
+      } else if (encoding === 'gzip') {
+        body = zlib.gzipSync(rawContent, { level: 6 });
+      }
+
+      if (rawContent.length <= MAX_STATIC_CACHE_BYTES) {
+        setStaticCacheEntry(cacheKey, body);
+      }
+
+      if (encoding) responseHeaders['Content-Encoding'] = encoding;
+      responseHeaders['Content-Length'] = String(body.length);
+      res.writeHead(200, responseHeaders);
+      res.end(req.method === 'HEAD' ? undefined : body);
+    });
   });
 });
 

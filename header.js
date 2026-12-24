@@ -58,35 +58,31 @@
         }
     }
 
-    function syncNotifyButtonVisibility() {
-        const notifyBtn = document.getElementById('notify-btn');
-        if (!notifyBtn) return;
-
-        const isActivated = 'Notification' in window && Notification.permission === 'granted';
-        notifyBtn.hidden = isActivated;
-        if (isActivated) {
-            notifyBtn.setAttribute('aria-hidden', 'true');
+    function setElementHidden(el, hidden) {
+        if (!el) return;
+        el.hidden = hidden;
+        if (hidden) {
+            el.setAttribute('aria-hidden', 'true');
         } else {
-            notifyBtn.removeAttribute('aria-hidden');
+            el.removeAttribute('aria-hidden');
         }
     }
 
-    function syncAppButtonVisibility() {
-        const appBtn = document.querySelector('#myTopnav nav a[href="#webapp"]');
-        if (!appBtn) return;
+    function syncNotifyButtonVisibility() {
+        const isActivated = 'Notification' in window && Notification.permission === 'granted';
+        setElementHidden(document.getElementById('notify-btn'), isActivated);
+        setElementHidden(document.getElementById('drawer-notify-btn'), isActivated);
+    }
 
+    function syncAppButtonVisibility() {
         const standalone = isAppRunningStandalone();
         if (standalone) {
             writeAppInstalledFlag(true);
         }
 
         const isInstalled = standalone || readAppInstalledFlag();
-        appBtn.hidden = isInstalled;
-        if (isInstalled) {
-            appBtn.setAttribute('aria-hidden', 'true');
-        } else {
-            appBtn.removeAttribute('aria-hidden');
-        }
+        setElementHidden(document.querySelector('#myTopnav nav a[href="#webapp"]'), isInstalled);
+        setElementHidden(document.getElementById('drawer-app-btn'), isInstalled);
     }
 
     const tr = (key, fallback) => (window.i18n ? window.i18n.t(key) : fallback);
@@ -177,9 +173,138 @@
 
         if (!topnav || !searchInput) return;
 
-        function isMobileViewport() {
-            return window.matchMedia('(max-width: 731px)').matches;
+        const drawerMql = window.matchMedia('(max-width: 599px) and (orientation: portrait), (max-width: 900px) and (orientation: landscape)');
+        const menuToggle = document.getElementById('mobile-menu-toggle');
+        const menuClose = document.getElementById('mobile-menu-close');
+        const menuDrawer = document.getElementById('mobile-menu-drawer');
+        const menuBackdrop = document.getElementById('mobile-menu-backdrop');
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let backdropHideTimer = null;
+
+        function isDrawerMode() {
+            return Boolean(menuDrawer && drawerMql.matches);
         }
+
+        function isMobileViewport() {
+            return window.matchMedia('(max-width: 731px), (max-width: 900px) and (orientation: landscape)').matches;
+        }
+
+        function closeLangMenuIfOpen() {
+            const langSwitcher = document.getElementById('lang-switcher');
+            const langToggle = document.getElementById('lang-toggle');
+            const langMenu = document.getElementById('lang-menu');
+            if (langSwitcher && langSwitcher.classList.contains('is-open')) {
+                langSwitcher.classList.remove('is-open');
+                if (langToggle) langToggle.setAttribute('aria-expanded', 'false');
+                if (langMenu) langMenu.hidden = true;
+            }
+        }
+
+        function syncDrawerAccessibility() {
+            if (!menuDrawer) return;
+            if (!drawerMql.matches) {
+                if (backdropHideTimer) {
+                    clearTimeout(backdropHideTimer);
+                    backdropHideTimer = null;
+                }
+                menuDrawer.classList.remove('is-open');
+                menuDrawer.removeAttribute('aria-hidden');
+                menuDrawer.removeAttribute('role');
+                menuDrawer.removeAttribute('aria-modal');
+                menuDrawer.removeAttribute('aria-label');
+                menuDrawer.inert = false;
+                if (menuBackdrop) {
+                    menuBackdrop.classList.remove('is-open');
+                    menuBackdrop.hidden = true;
+                }
+                if (menuToggle) {
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                }
+                document.body.classList.remove('mobile-menu-open');
+                return;
+            }
+
+            const isOpen = menuDrawer.classList.contains('is-open');
+            menuDrawer.setAttribute('role', 'dialog');
+            menuDrawer.setAttribute('aria-modal', 'true');
+            menuDrawer.setAttribute('aria-label', tr('nav.menu_aria', 'Navigation menu'));
+            menuDrawer.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+            menuDrawer.inert = !isOpen;
+        }
+
+        function closeMobileDrawer(restoreFocus = false) {
+            if (!menuDrawer) return;
+            const wasOpen = menuDrawer.classList.contains('is-open');
+            menuDrawer.classList.remove('is-open');
+            document.body.classList.remove('mobile-menu-open');
+            if (menuToggle) {
+                menuToggle.setAttribute('aria-expanded', 'false');
+            }
+            if (menuBackdrop) {
+                menuBackdrop.classList.remove('is-open');
+                if (backdropHideTimer) {
+                    clearTimeout(backdropHideTimer);
+                }
+                const delay = prefersReducedMotion.matches ? 0 : 240;
+                backdropHideTimer = setTimeout(() => {
+                    if (!menuDrawer.classList.contains('is-open')) {
+                        menuBackdrop.hidden = true;
+                    }
+                    backdropHideTimer = null;
+                }, delay);
+            }
+            syncDrawerAccessibility();
+            if (restoreFocus && wasOpen && menuToggle && drawerMql.matches) {
+                menuToggle.focus();
+            }
+        }
+
+        function scrollDrawerToSelector(selector) {
+            if (!menuDrawer || !selector) return;
+            const target = document.querySelector(selector);
+            if (!target || !menuDrawer.contains(target)) return;
+            const header = menuDrawer.querySelector('.mobile-drawer-header');
+            const headerOffset = header ? header.offsetHeight + 10 : 62;
+            const drawerRect = menuDrawer.getBoundingClientRect();
+            const targetRect = target.getBoundingClientRect();
+            const targetTop = Math.max(0, menuDrawer.scrollTop + (targetRect.top - drawerRect.top) - headerOffset);
+            menuDrawer.scrollTo({
+                top: targetTop,
+                behavior: prefersReducedMotion.matches ? 'auto' : 'smooth'
+            });
+        }
+
+        function openMobileDrawer(targetSelector) {
+            if (!isDrawerMode()) return;
+            closeMobileSearch();
+            closeLangMenuIfOpen();
+            if (backdropHideTimer) {
+                clearTimeout(backdropHideTimer);
+                backdropHideTimer = null;
+            }
+            if (menuBackdrop) {
+                menuBackdrop.hidden = false;
+                // Force reflow so opacity transition runs when unhiding
+                void menuBackdrop.offsetWidth;
+                menuBackdrop.classList.add('is-open');
+            }
+            menuDrawer.classList.add('is-open');
+            document.body.classList.add('mobile-menu-open');
+            if (menuToggle) {
+                menuToggle.setAttribute('aria-expanded', 'true');
+            }
+            syncDrawerAccessibility();
+            if (targetSelector) {
+                requestAnimationFrame(() => scrollDrawerToSelector(targetSelector));
+            } else if (menuClose) {
+                requestAnimationFrame(() => menuClose.focus({ preventScroll: true }));
+            }
+        }
+
+        window.openMobileDrawer = openMobileDrawer;
+        window.closeMobileDrawer = closeMobileDrawer;
+        window.scrollDrawerToSelector = scrollDrawerToSelector;
+        window.isMobileDrawerMode = isDrawerMode;
 
         function syncSearchStateUI() {
             const hasQuery = searchInput.value.trim().length > 0;
@@ -192,6 +317,9 @@
         }
 
         function openMobileSearch() {
+            if (menuDrawer && menuDrawer.classList.contains('is-open')) {
+                closeMobileDrawer(false);
+            }
             topnav.classList.add('search-open');
             if (searchToggle) {
                 searchToggle.setAttribute('aria-expanded', 'true');
@@ -207,6 +335,28 @@
                 searchToggle.setAttribute('aria-expanded', 'false');
             }
         }
+
+        if (menuToggle && menuDrawer) {
+            menuToggle.addEventListener('click', () => {
+                if (menuDrawer.classList.contains('is-open')) {
+                    closeMobileDrawer(false);
+                } else {
+                    openMobileDrawer();
+                }
+            });
+        }
+
+        if (menuClose) {
+            menuClose.addEventListener('click', () => closeMobileDrawer(true));
+        }
+
+        if (menuBackdrop) {
+            menuBackdrop.addEventListener('click', () => closeMobileDrawer(true));
+        }
+
+        document.addEventListener('iradio:langchange', () => {
+            syncDrawerAccessibility();
+        });
 
         if (searchToggle) {
             searchToggle.addEventListener('click', () => {
@@ -257,6 +407,12 @@
             }
         });
 
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && menuDrawer && menuDrawer.classList.contains('is-open')) {
+                closeMobileDrawer(true);
+            }
+        });
+
         document.addEventListener('click', (e) => {
             if (!isMobileViewport()) return;
             if (topnav.classList.contains('search-open') && !topnav.contains(e.target)) {
@@ -264,12 +420,18 @@
             }
         });
 
+        if (typeof drawerMql.addEventListener === 'function') {
+            drawerMql.addEventListener('change', syncDrawerAccessibility);
+        }
+
         window.addEventListener('resize', () => {
             if (!isMobileViewport() && topnav.classList.contains('search-open')) {
                 closeMobileSearch();
             }
+            syncDrawerAccessibility();
         });
 
+        syncDrawerAccessibility();
         syncSearchStateUI();
     });
 })();

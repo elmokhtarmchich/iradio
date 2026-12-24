@@ -2,7 +2,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const leftColumn = document.querySelector('.left-column');
     const bottomSections = document.querySelector('.left-column-bottom-sections');
     const stickyRow = document.querySelector('.left-column .row');
-    const supportSection = document.getElementById('support');
     const scrollHintBtn = document.getElementById('sidebar-scroll-hint');
     const scrollTopBtn = document.getElementById('sidebar-scroll-top');
 
@@ -65,25 +64,36 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // Smoothly scroll to #support inside sidebar (desktop/tablet) or page (mobile)
-    document.querySelectorAll('a[href="#support"]').forEach(link => {
-        link.addEventListener('click', function (e) {
-            if (!supportSection) return;
-            e.preventDefault();
-            const behavior = prefersReducedMotion.matches ? 'auto' : 'smooth';
-            const isSidebarMode = window.getComputedStyle(leftColumn).position === 'fixed';
+    // Smoothly scroll to #support or #webapp inside sidebar (desktop/tablet) or mobile drawer
+    ['#support', '#webapp'].forEach(selector => {
+        const targetSection = document.querySelector(selector);
+        if (!targetSection) return;
 
-            if (isSidebarMode) {
-                const maxScroll = leftColumn.scrollHeight - leftColumn.clientHeight;
-                const rowBottom = stickyRow ? stickyRow.getBoundingClientRect().bottom : 210;
-                const supportTop = supportSection.getBoundingClientRect().top;
-                const targetTop = Math.min(maxScroll, Math.max(0, leftColumn.scrollTop + supportTop - rowBottom - 14));
-                leftColumn.scrollTo({ top: targetTop, behavior });
-            } else {
-                const navHeight = 62;
-                const targetY = window.scrollY + supportSection.getBoundingClientRect().top - navHeight;
-                window.scrollTo({ top: Math.max(0, targetY), behavior });
-            }
+        document.querySelectorAll(`a[href="${selector}"]`).forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                const behavior = prefersReducedMotion.matches ? 'auto' : 'smooth';
+                const isSidebarMode = window.getComputedStyle(leftColumn).position === 'fixed';
+
+                if (isSidebarMode) {
+                    const maxScroll = leftColumn.scrollHeight - leftColumn.clientHeight;
+                    const rowBottom = stickyRow ? stickyRow.getBoundingClientRect().bottom : 210;
+                    const sectionTop = targetSection.getBoundingClientRect().top;
+                    const targetTop = Math.min(maxScroll, Math.max(0, leftColumn.scrollTop + sectionTop - rowBottom - 14));
+                    leftColumn.scrollTo({ top: targetTop, behavior });
+                } else if (typeof window.openMobileDrawer === 'function' && typeof window.isMobileDrawerMode === 'function' && window.isMobileDrawerMode()) {
+                    const drawer = document.getElementById('mobile-menu-drawer');
+                    if (drawer && drawer.classList.contains('is-open') && typeof window.scrollDrawerToSelector === 'function') {
+                        window.scrollDrawerToSelector(selector);
+                    } else {
+                        window.openMobileDrawer(selector);
+                    }
+                } else {
+                    const navHeight = 62;
+                    const targetY = window.scrollY + targetSection.getBoundingClientRect().top - navHeight;
+                    window.scrollTo({ top: Math.max(0, targetY), behavior });
+                }
+            });
         });
     });
 

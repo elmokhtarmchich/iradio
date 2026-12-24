@@ -246,14 +246,22 @@
             background-color: rgb(60, 83, 83);
         }
 
-#web-btn {
+.player-top-actions {
     position: absolute;
     top: 10px; /* Align with .indicator */
     left: 130px; /* 10px padding + 110px cover + 10px gap */
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 2;
+}
+
+#web-btn,
+#player-fav-btn {
     height: 20px;
     width: auto;
     margin: 0;
-    padding: 0 8px 0 6px;
+    padding: 0 7px 0 6px;
     border-radius: 6px;
     display: inline-flex;
     align-items: center;
@@ -265,18 +273,23 @@
     letter-spacing: 0.05em;
     text-transform: uppercase;
     line-height: 1;
-    color: #a8e6cf;
-    background-color: rgba(67, 163, 140, 0.16);
-    border: 1px solid rgba(67, 163, 140, 0.4);
     cursor: pointer;
     transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
 }
 
-#web-btn[hidden] {
+#web-btn {
+    color: #a8e6cf;
+    background-color: rgba(67, 163, 140, 0.16);
+    border: 1px solid rgba(67, 163, 140, 0.4);
+}
+
+#web-btn[hidden],
+#player-fav-btn[hidden] {
     display: none;
 }
 
-#web-btn .web-btn-icon {
+#web-btn .web-btn-icon,
+#player-fav-btn .fav-btn-icon {
     width: 11px;
     height: 11px;
     flex-shrink: 0;
@@ -288,11 +301,43 @@
     color: #ffffff;
 }
 
-#web-btn:active {
-    transform: scale(0.96);
+#player-fav-btn {
+    color: rgba(230, 237, 243, 0.85);
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 0 6px;
 }
 
-#web-btn:focus-visible {
+#player-fav-btn:hover {
+    background-color: rgba(255, 77, 109, 0.2);
+    border-color: rgba(255, 77, 109, 0.55);
+    color: #ffffff;
+}
+
+#player-fav-btn.is-favorite {
+    color: #ffb3c1;
+    background-color: rgba(255, 77, 109, 0.22);
+    border-color: rgba(255, 77, 109, 0.65);
+}
+
+#player-fav-btn.is-favorite .fav-btn-icon {
+    fill: #ff4d6d;
+    stroke: #ff4d6d;
+}
+
+#web-btn:active,
+#player-fav-btn:active {
+    transform: scale(0.95);
+}
+
+#web-btn:focus-visible,
+#player-fav-btn:focus-visible {
     outline: 2px solid #43a38c;
     outline-offset: 2px;
+}
+
+@media (max-width: 420px) {
+    #player-fav-btn .player-fav-label {
+        display: none;
+    }
 }

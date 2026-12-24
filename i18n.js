@@ -26,6 +26,11 @@
             'nav.lang_title': 'Change language',
             'nav.lang_aria': 'Change language',
             'nav.lang_menu_aria': 'Select language',
+            'nav.menu': 'Menu',
+            'nav.menu_title': 'Open menu',
+            'nav.menu_close': 'Close menu',
+            'nav.menu_aria': 'Navigation menu',
+            'nav.quick_actions_aria': 'Quick actions',
 
             // Notifications & Toasts
             'toast.notify_unsupported': 'Browser notifications are not supported on this device.',
@@ -38,6 +43,8 @@
             'toast.stream_unavailable': 'Stream is currently unavailable for this station.',
             'toast.stream_connect_error': 'Unable to connect to this station right now.',
             'toast.stream_format_error': 'This station stream format is currently unavailable.',
+            'toast.stream_failed_keepalive': '"{name}" is unavailable right now. Use Next/Prev to switch stations.',
+            'toast.stream_skipped': '"{name}" is unavailable — skipped to the next station.',
             'toast.load_error': 'Could not load radio stations. Please try again later.',
             'offline.banner': 'You are currently offline. Please check your internet connection.',
 
@@ -64,6 +71,7 @@
             'status.playing_title': 'Stream is playing live',
             'status.error': 'Offline',
             'status.error_title': 'Stream unavailable or failed to load',
+            'player.stream_failed_hint': 'Stream unavailable · Tap Next/Prev or Play to retry',
 
             // Playlist / Categories / Bundles
             'cat.All': 'All',
@@ -77,6 +85,32 @@
             'cat.College': 'College',
             'cat.أطفال': 'Kids',
             'cat.Community': 'Community',
+            'cat.__favorites__': 'Favorites',
+            'cat.__recent__': 'Recent',
+            'country.All': 'All countries',
+            'country.Morocco': 'Morocco',
+            'country.France': 'France',
+            'country.Belgium': 'Belgium',
+            'country.Netherlands': 'Netherlands',
+            'country.UK': 'UK',
+            'country.Qatar': 'Qatar',
+            'country.UAE': 'UAE',
+            'country.Russia': 'Russia',
+            'country.International': 'International',
+            'filter.country_aria': 'Filter by country',
+            'fav.add': 'Add {name} to favorites',
+            'fav.remove': 'Remove {name} from favorites',
+            'fav.add_short': 'Save',
+            'fav.remove_short': 'Saved',
+            'fav.added_toast': '{name} added to favorites.',
+            'fav.removed_toast': '{name} removed from favorites.',
+            'fav.empty_title': 'No favorite stations yet.',
+            'fav.empty_hint': 'Tap the heart in the player to save the current station here.',
+            'fav.browse_all': 'Browse all stations',
+            'recent.empty_title': 'No recently played stations yet.',
+            'recent.empty_hint': 'Stations you listen to will appear here for quick access.',
+            'filter.empty_title': 'No stations match the selected filters.',
+            'filter.reset_btn': 'Reset filters',
             'bundle.name': '{title} Bundle',
             'bundle.count': '{count} stations',
             'search.empty_prefix': 'No radio stations matched "',
@@ -201,6 +235,11 @@
             'nav.lang_title': 'Changer de langue',
             'nav.lang_aria': 'Changer de langue',
             'nav.lang_menu_aria': 'Choisir la langue',
+            'nav.menu': 'Menu',
+            'nav.menu_title': 'Ouvrir le menu',
+            'nav.menu_close': 'Fermer le menu',
+            'nav.menu_aria': 'Menu de navigation',
+            'nav.quick_actions_aria': 'Actions rapides',
 
             // Notifications & Toasts
             'toast.notify_unsupported': 'Les notifications ne sont pas prises en charge sur cet appareil.',
@@ -213,6 +252,8 @@
             'toast.stream_unavailable': 'Le flux est actuellement indisponible pour cette station.',
             'toast.stream_connect_error': 'Impossible de se connecter à cette station pour le moment.',
             'toast.stream_format_error': 'Le format de ce flux est actuellement indisponible.',
+            'toast.stream_failed_keepalive': '« {name} » est indisponible pour le moment. Utilisez Suivant/Préc. pour changer.',
+            'toast.stream_skipped': '« {name} » est indisponible — passage à la station suivante.',
             'toast.load_error': 'Impossible de charger les stations. Veuillez réessayer plus tard.',
             'offline.banner': 'Vous êtes actuellement hors ligne. Veuillez vérifier votre connexion Internet.',
 
@@ -239,6 +280,7 @@
             'status.playing_title': 'Lecture en direct',
             'status.error': 'Hors ligne',
             'status.error_title': 'Flux indisponible ou erreur de chargement',
+            'player.stream_failed_hint': 'Flux indisponible · Suivant/Préc. ou Lecture pour réessayer',
 
             // Playlist / Categories / Bundles
             'cat.All': 'Toutes',
@@ -252,6 +294,32 @@
             'cat.College': 'Étudiante',
             'cat.أطفال': 'Enfants',
             'cat.Community': 'Locale',
+            'cat.__favorites__': 'Favoris',
+            'cat.__recent__': 'Récents',
+            'country.All': 'Tous pays',
+            'country.Morocco': 'Maroc',
+            'country.France': 'France',
+            'country.Belgium': 'Belgique',
+            'country.Netherlands': 'Pays-Bas',
+            'country.UK': 'Royaume-Uni',
+            'country.Qatar': 'Qatar',
+            'country.UAE': 'Émirats',
+            'country.Russia': 'Russie',
+            'country.International': 'International',
+            'filter.country_aria': 'Filtrer par pays',
+            'fav.add': 'Ajouter {name} aux favoris',
+            'fav.remove': 'Retirer {name} des favoris',
+            'fav.add_short': 'Favori',
+            'fav.remove_short': 'Ajouté',
+            'fav.added_toast': '{name} ajouté aux favoris.',
+            'fav.removed_toast': '{name} retiré des favoris.',
+            'fav.empty_title': 'Aucune station favorite pour le moment.',
+            'fav.empty_hint': 'Appuyez sur le cœur dans le lecteur pour garder la station ici.',
+            'fav.browse_all': 'Voir toutes les stations',
+            'recent.empty_title': 'Aucune station écoutée récemment.',
+            'recent.empty_hint': 'Les stations que vous écoutez apparaîtront ici pour un accès rapide.',
+            'filter.empty_title': 'Aucune station ne correspond aux filtres sélectionnés.',
+            'filter.reset_btn': 'Réinitialiser les filtres',
             'bundle.name': 'Bouquet {title}',
             'bundle.count': '{count} stations',
             'search.empty_prefix': 'Aucune station ne correspond à « ',
@@ -376,6 +444,11 @@
             'nav.lang_title': 'تغيير اللغة',
             'nav.lang_aria': 'تغيير اللغة',
             'nav.lang_menu_aria': 'اختر اللغة',
+            'nav.menu': 'القائمة',
+            'nav.menu_title': 'فتح القائمة',
+            'nav.menu_close': 'إغلاق القائمة',
+            'nav.menu_aria': 'قائمة التنقل',
+            'nav.quick_actions_aria': 'إجراءات سريعة',
 
             // Notifications & Toasts
             'toast.notify_unsupported': 'الإشعارات غير مدعومة على هذا الجهاز.',
@@ -388,6 +461,8 @@
             'toast.stream_unavailable': 'البث غير متوفر حالياً لهذه المحطة.',
             'toast.stream_connect_error': 'تعذر الاتصال بهذه المحطة حالياً.',
             'toast.stream_format_error': 'صيغة بث هذه المحطة غير متاحة حالياً.',
+            'toast.stream_failed_keepalive': '"{name}" غير متاحة حالياً. استخدم التالي/السابق للتبديل.',
+            'toast.stream_skipped': '"{name}" غير متاحة — تم التخطي إلى المحطة التالية.',
             'toast.load_error': 'تعذر تحميل المحطات الإذاعية. يرجى المحاولة لاحقاً.',
             'offline.banner': 'أنت غير متصل بالإنترنت حالياً. يرجى التحقق من الاتصال.',
 
@@ -414,6 +489,7 @@
             'status.playing_title': 'البث يعمل مباشرة',
             'status.error': 'غير متصل',
             'status.error_title': 'البث غير متوفر أو تعذر تحميله',
+            'player.stream_failed_hint': 'البث غير متاح · اضغط التالي/السابق أو تشغيل لإعادة المحاولة',
 
             // Playlist / Categories / Bundles
             'cat.All': 'الكل',
@@ -427,6 +503,32 @@
             'cat.College': 'جامعية',
             'cat.أطفال': 'أطفال',
             'cat.Community': 'مجتمعية',
+            'cat.__favorites__': 'المفضلة',
+            'cat.__recent__': 'الأخيرة',
+            'country.All': 'كل الدول',
+            'country.Morocco': 'المغرب',
+            'country.France': 'فرنسا',
+            'country.Belgium': 'بلجيكا',
+            'country.Netherlands': 'هولندا',
+            'country.UK': 'المملكة المتحدة',
+            'country.Qatar': 'قطر',
+            'country.UAE': 'الإمارات',
+            'country.Russia': 'روسيا',
+            'country.International': 'دولية',
+            'filter.country_aria': 'تصفية حسب الدولة',
+            'fav.add': 'إضافة {name} إلى المفضلة',
+            'fav.remove': 'إزالة {name} من المفضلة',
+            'fav.add_short': 'حفظ',
+            'fav.remove_short': 'محفوظ',
+            'fav.added_toast': 'تمت إضافة {name} إلى المفضلة.',
+            'fav.removed_toast': 'تمت إزالة {name} من المفضلة.',
+            'fav.empty_title': 'لا توجد محطات مفضلة بعد.',
+            'fav.empty_hint': 'اضغط على أيقونة القلب في المشغل لحفظ المحطة الحالية هنا.',
+            'fav.browse_all': 'تصفح كل المحطات',
+            'recent.empty_title': 'لا توجد محطات مستمع إليها مؤخراً.',
+            'recent.empty_hint': 'ستظهر المحطات التي تشغلها هنا للوصول السريع.',
+            'filter.empty_title': 'لا توجد محطات تطابق الفلاتر المختارة.',
+            'filter.reset_btn': 'إعادة تعيين الفلاتر',
             'bundle.name': 'باقة {title}',
             'bundle.count': '{count} محطات',
             'search.empty_prefix': 'لا توجد محطات مطابقة لـ "',
@@ -578,6 +680,12 @@
         return dict[key] || TRANSLATIONS.en[key] || category;
     }
 
+    function translateCountry(country) {
+        const key = `country.${country}`;
+        const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+        return dict[key] || TRANSLATIONS.en[key] || country;
+    }
+
     function applyTranslationsToDom() {
         const isRtl = currentLang === 'ar';
         const html = document.documentElement;
@@ -725,6 +833,7 @@
         supported: SUPPORTED_LANGS,
         t,
         translateCategory,
+        translateCountry,
         setLanguage,
         applyTranslations: applyTranslationsToDom
     };

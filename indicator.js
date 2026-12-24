@@ -84,17 +84,17 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     videoPlayer.addEventListener('loadstart', () => {
-        hasError = false;
-        if (videoPlayer.currentSrc && !videoPlayer.paused) {
-            applyState('buffering');
-        } else if (!videoPlayer.currentSrc) {
-            applyState('paused');
+        if (!hasError) {
+            if (videoPlayer.currentSrc && !videoPlayer.paused) {
+                applyState('buffering');
+            } else if (!videoPlayer.currentSrc) {
+                applyState('paused');
+            }
         }
     });
 
     videoPlayer.addEventListener('emptied', () => {
-        hasError = false;
-        if (videoPlayer.paused) {
+        if (!hasError && videoPlayer.paused) {
             applyState('paused');
         }
     });
