@@ -48,11 +48,20 @@ document.addEventListener('DOMContentLoaded', function () {
     let stationLookup = new Map();
     let playlistManager;
     
-    // Bundle preferences
-    const bundlePreferences = {
-        defaultExpanded: localStorage.getItem('bundleDefaultExpanded') === 'true',
-        autoClose: localStorage.getItem('bundleAutoClose') !== 'false' // default true
-    };
+    // Bundle preferences (guarded in case storage is blocked in private mode or sandboxed iframes)
+    const bundlePreferences = (function readBundlePreferences() {
+        try {
+            return {
+                defaultExpanded: localStorage.getItem('bundleDefaultExpanded') === 'true',
+                autoClose: localStorage.getItem('bundleAutoClose') !== 'false' // default true
+            };
+        } catch (_) {
+            return {
+                defaultExpanded: false,
+                autoClose: true
+            };
+        }
+    })();
 
     const FAVORITES_KEY = 'iradio_favorites';
     const RECENT_KEY = 'iradio_recent_stations';
@@ -207,7 +216,11 @@ document.addEventListener('DOMContentLoaded', function () {
                     throw err;
                 });
             }
-            allStations = await window.__iradioStationsPromise;
+            const loadedStations = await window.__iradioStationsPromise;
+            if (!Array.isArray(loadedStations)) {
+                throw new Error('Invalid stations data format');
+            }
+            allStations = loadedStations;
             stationLookup = new Map(allStations.map(station => [station.id, station]));
             favoriteIds = favoriteIds.filter(id => stationLookup.has(id));
             recentIds = recentIds.filter(id => stationLookup.has(id));
@@ -505,6 +518,8 @@ document.addEventListener('DOMContentLoaded', function () {
         // Render stations in order
         filteredStations.forEach(station => {
             if (renderedMainStations.has(station.id)) return;
+            // Sub-stations appearing before their main station in stations.json will be rendered inside their bundle
+            if (!useFlatOrder && typeof station.bundle === 'number' && bundles[station.bundle]) return;
 
             const isMainBundle = !useFlatOrder && station.bundle === 'main';
             const bundle = isMainBundle ? bundles[station.id] : null;

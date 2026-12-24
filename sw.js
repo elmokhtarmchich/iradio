@@ -1,5 +1,5 @@
-const CACHE_NAME = 'iradio-cache-v9';
-const RUNTIME_CACHE_NAME = 'iradio-runtime-v9';
+const CACHE_NAME = 'iradio-cache-v10';
+const RUNTIME_CACHE_NAME = 'iradio-runtime-v10';
 
 const CORE_ASSETS = [
   '/',
@@ -14,7 +14,7 @@ const CORE_ASSETS = [
   '/webbtn.js?v=2',
   '/header.js?v=3',
   '/scrollhint.js?v=3',
-  '/audioPlayer.js?v=7',
+  '/audioPlayer.js?v=8',
   '/offline.js?v=2',
   '/favicon_io/android-chrome-192x192.png',
   '/favicon_io/favicon-32x32.png',
@@ -127,7 +127,15 @@ self.addEventListener('fetch', (event) => {
           cache.put(normalizedKey, networkRes.clone());
         }
         return networkRes;
-      }).catch(() => cached);
+      }).catch(async () => {
+        if (cached) return cached;
+        const fallback = await caches.match(normalizedKey);
+        return fallback || new Response('[]', {
+          status: 503,
+          statusText: 'Service Unavailable',
+          headers: { 'Content-Type': 'application/json; charset=utf-8' }
+        });
+      });
 
       return cached || networkPromise;
     })());
