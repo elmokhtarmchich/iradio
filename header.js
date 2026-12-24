@@ -89,20 +89,22 @@
         }
     }
 
+    const tr = (key, fallback) => (window.i18n ? window.i18n.t(key) : fallback);
+
     window.notifyMe = async function notifyMe() {
         if (!('Notification' in window)) {
-            showHeaderToast('Browser notifications are not supported on this device.', 'warn');
+            showHeaderToast(tr('toast.notify_unsupported', 'Browser notifications are not supported on this device.'), 'warn');
             return;
         }
 
         if (Notification.permission === 'granted') {
             syncNotifyButtonVisibility();
-            showHeaderToast('Station alerts are already enabled.', 'success');
+            showHeaderToast(tr('toast.notify_already', 'Station alerts are already enabled.'), 'success');
             return;
         }
 
         if (Notification.permission === 'denied') {
-            showHeaderToast('Notifications are blocked in your browser settings.', 'warn');
+            showHeaderToast(tr('toast.notify_blocked', 'Notifications are blocked in your browser settings.'), 'warn');
             return;
         }
 
@@ -110,21 +112,21 @@
             const permission = await Notification.requestPermission();
             syncNotifyButtonVisibility();
             if (permission === 'granted') {
-                showHeaderToast('Notifications enabled for iRadio.ma updates.', 'success');
+                showHeaderToast(tr('toast.notify_enabled', 'Notifications enabled for iRadio.ma updates.'), 'success');
                 try {
                     new Notification('iRadio.ma', {
-                        body: 'Live Moroccan radio alerts are now active.',
+                        body: tr('toast.notify_body', 'Live Moroccan radio alerts are now active.'),
                         icon: './favicon_io/android-chrome-192x192.png'
                     });
                 } catch (_) {
                     // Ignore Notification constructor errors in restricted contexts
                 }
             } else {
-                showHeaderToast('Notification permission was not granted.', 'warn');
+                showHeaderToast(tr('toast.notify_denied', 'Notification permission was not granted.'), 'warn');
             }
         } catch (error) {
             console.warn('Notification permission request failed:', error);
-            showHeaderToast('Could not enable notifications in this view.', 'warn');
+            showHeaderToast(tr('toast.notify_error', 'Could not enable notifications in this view.'), 'warn');
         }
     };
 

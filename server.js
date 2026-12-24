@@ -45,6 +45,7 @@ const ALLOWED_ROOT_FILES = new Set([
   'playerstyle.css',
   'audioPlayer.js',
   'header.js',
+  'i18n.js',
   'indicator.js',
   'webbtn.js',
   'scrollhint.js',

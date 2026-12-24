@@ -292,6 +292,110 @@
   display: none;
 }
 
+/* Language switcher dropdown */
+.lang-switcher {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.topnav button.lang-toggle-btn {
+  min-width: 54px;
+  padding: 0 11px;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.lang-switcher.is-open button.lang-toggle-btn {
+  background-color: var(--nav-hover);
+  color: #ffffff;
+}
+
+.lang-globe-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.lang-current-code {
+  display: inline-block;
+  line-height: 1;
+}
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 2px);
+  right: 0;
+  min-width: 152px;
+  padding: 5px;
+  border-radius: 0 0 10px 10px;
+  background-color: rgba(22, 27, 34, 0.98);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 2px solid var(--nav-accent-bright);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 1020;
+}
+
+.lang-menu[hidden] {
+  display: none;
+}
+
+.lang-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--nav-text);
+  font-family: "Roboto", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.lang-option:hover {
+  background-color: var(--nav-hover);
+  color: #ffffff;
+}
+
+.lang-option:focus-visible {
+  outline: 2px solid var(--nav-accent-bright);
+  outline-offset: -2px;
+}
+
+.lang-option.is-active {
+  background-color: rgba(49, 112, 102, 0.34);
+  color: #ffffff;
+}
+
+.lang-option-code {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--nav-muted);
+}
+
+.lang-option.is-active .lang-option-code {
+  color: #7ee3c7;
+}
+
 /* Show concise labels on wider desktop viewports */
 @media (min-width: 1024px) {
   .topnav-label {
@@ -312,19 +416,30 @@
   }
 
   .topnav-logo-text {
-    padding: 0 12px;
+    padding: 0 8px;
   }
 
   .logo {
     height: auto;
-    width: 100px;
+    width: 86px;
   }
 
   .topnav .topnav-btn,
   .topnav button.topnav-btn {
-    min-width: 44px;
-    width: 44px;
+    min-width: 40px;
+    width: 40px;
     padding: 0;
+  }
+
+  .topnav button.lang-toggle-btn {
+    min-width: 40px;
+    width: 40px;
+    padding: 0;
+    font-size: 11px;
+  }
+
+  .lang-globe-icon {
+    display: none;
   }
 
   /* Collapsed search button matches other header buttons + left divider */
@@ -343,6 +458,7 @@
 
   /* Expanded mobile search takeover — clean full-bar width, zero overflow */
   .topnav.search-open .topnav-brand,
+  .topnav.search-open .lang-switcher,
   .topnav.search-open .topnav-btn:not(.search-toggle-btn) {
     display: none;
   }

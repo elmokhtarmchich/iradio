@@ -534,6 +534,11 @@ footer {
     direction: rtl;
     font-family: 'Amiri', 'Roboto', sans-serif;
 }
+html[data-lang="en"] footer,
+html[data-lang="fr"] footer {
+    direction: ltr;
+    font-family: 'Roboto', sans-serif;
+}
 footer::after {
   content: "";
   position: absolute;
@@ -721,6 +726,12 @@ body.subpage {
     direction: rtl;
     font-family: 'Amiri', 'Roboto', sans-serif;
 }
+html[data-lang="en"] .subpage .container,
+html[data-lang="fr"] .subpage .container {
+    direction: ltr;
+    font-family: 'Roboto', sans-serif;
+    text-align: left;
+}
 
 /* Adjust margin for the first container to clear the nav bar */
 .subpage .container:first-of-type {
@@ -735,6 +746,10 @@ body.subpage {
 .subpage .container h1 {
     font-family: 'Amiri', 'Roboto', sans-serif;
     text-align: center;
+}
+html[data-lang="en"] .subpage .container h1,
+html[data-lang="fr"] .subpage .container h1 {
+    font-family: 'Roboto', sans-serif;
 }
 
 .subpage .container p {

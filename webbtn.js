@@ -34,9 +34,16 @@ function normalizeSafeHttpUrl(rawUrl) {
     return null;
 }
 
+let lastWebBtnStation = null;
+
+function trWebBtn(key, fallback, vars) {
+    return window.i18n ? window.i18n.t(key, vars) : fallback;
+}
+
 function applyWebButtonStation(station) {
     const btn = document.getElementById('web-btn');
     if (!btn) return;
+    lastWebBtnStation = station || null;
 
     const parsedUrl = normalizeSafeHttpUrl(station?.website);
     if (parsedUrl) {
@@ -45,16 +52,20 @@ function applyWebButtonStation(station) {
         const hostname = parsedUrl.hostname.replace(/^www\./, '');
         btn.hidden = false;
         btn.disabled = false;
-        btn.title = `Visit ${stationName} website (${hostname})`;
-        btn.setAttribute('aria-label', `Visit ${stationName} website`);
+        btn.title = trWebBtn('player.web_visit', `Visit ${stationName} website (${hostname})`, { name: stationName, host: hostname });
+        btn.setAttribute('aria-label', trWebBtn('player.web_visit_aria', `Visit ${stationName} website`, { name: stationName }));
     } else {
         currentWebBtnUrl = null;
         btn.hidden = true;
         btn.disabled = true;
-        btn.title = 'No website available for this station';
-        btn.setAttribute('aria-label', 'No website available');
+        btn.title = trWebBtn('player.web_none', 'No website available for this station');
+        btn.setAttribute('aria-label', trWebBtn('player.web_none_aria', 'No website available'));
     }
 }
+
+window.addEventListener('iradio:langchange', () => {
+    applyWebButtonStation(lastWebBtnStation);
+});
 
 async function setWebButtonForStation(stationId) {
     if (!stationId) {

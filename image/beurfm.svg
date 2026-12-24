@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" role="img" aria-label="Beur FM">
+  <defs>
+    <linearGradient id="beur-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B2D5C"/>
+      <stop offset="100%" stop-color="#061936"/>
+    </linearGradient>
+    <linearGradient id="beur-accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF5E1A"/>
+      <stop offset="100%" stop-color="#FF8C24"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="120" rx="12" fill="url(#beur-bg)"/>
+  <g fill="none" stroke="url(#beur-accent)" stroke-linecap="round" opacity="0.28">
+    <path d="M206 24 A44 44 0 0 1 206 96" stroke-width="4"/>
+    <path d="M194 36 A28 28 0 0 1 194 84" stroke-width="4"/>
+    <path d="M182 47 A15 15 0 0 1 182 73" stroke-width="4"/>
+  </g>
+  <rect x="20" y="28" width="128" height="44" rx="8" fill="url(#beur-accent)"/>
+  <text x="84" y="61" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="33" letter-spacing="1.5" fill="#FFFFFF">BEUR</text>
+  <text x="158" y="62" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="30" letter-spacing="1" fill="#FFFFFF">FM</text>
+  <rect x="20" y="84" width="200" height="2" rx="1" fill="#FFFFFF" opacity="0.2"/>
+  <text x="20" y="102" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="11.5" letter-spacing="1.4" fill="#E6EDF3" opacity="0.9">LA RADIO DIVERSITÉ</text>
+</svg>

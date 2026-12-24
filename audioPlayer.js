@@ -82,10 +82,22 @@ document.addEventListener('DOMContentLoaded', function () {
                 const errMsg = document.createElement('p');
                 errMsg.style.color = 'red';
                 errMsg.style.textAlign = 'center';
-                errMsg.textContent = 'Could not load radio stations. Please try again later.';
+                errMsg.textContent = tr('toast.load_error', 'Could not load radio stations. Please try again later.');
                 mainElement.replaceChildren(errMsg);
             }
         }
+    }
+
+    function tr(key, fallback, vars) {
+        return window.i18n && typeof window.i18n.t === 'function'
+            ? window.i18n.t(key, vars)
+            : fallback;
+    }
+
+    function trCat(category) {
+        return window.i18n && typeof window.i18n.translateCategory === 'function'
+            ? window.i18n.translateCategory(category)
+            : category;
     }
 
     function normalizeSafeAssetOrStreamUrl(rawUrl, fallback = '') {
@@ -123,7 +135,7 @@ document.addEventListener('DOMContentLoaded', function () {
             button.type = 'button';
             button.className = `category-button${category === 'All' ? ' active' : ''}`;
             button.dataset.category = category;
-            button.textContent = category;
+            button.textContent = trCat(category);
             button.addEventListener('click', function () {
                 renderPlaylist(this.dataset.category);
                 document.querySelectorAll('.category-button').forEach(btn => btn.classList.remove('active'));
@@ -225,11 +237,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 const bundleNameDiv = document.createElement('div');
                 bundleNameDiv.className = 'bundle-name';
-                bundleNameDiv.textContent = `${station.title} Bundle`;
+                bundleNameDiv.dataset.stationTitle = station.title || '';
+                bundleNameDiv.textContent = tr('bundle.name', `${station.title} Bundle`, { title: station.title });
 
                 const bundleCountDiv = document.createElement('div');
                 bundleCountDiv.className = 'bundle-count';
-                bundleCountDiv.textContent = `${bundleOptions.stationCount} stations`;
+                bundleCountDiv.dataset.stationCount = String(bundleOptions.stationCount);
+                bundleCountDiv.textContent = tr('bundle.count', `${bundleOptions.stationCount} stations`, { count: bundleOptions.stationCount });
 
                 const arrowSpan = document.createElement('span');
                 arrowSpan.className = bundleOptions.isExpandedByDefault ? 'bundle-arrow expanded' : 'bundle-arrow';
@@ -435,6 +449,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             this.currentStation = station;
             this.currentStationId = station.id;
+            this.lastNowPlayingData = null;
 
             if (coverimg) {
                 coverimg.src = station.imageUrl || './image/defaultplayerimg.webp';
@@ -443,10 +458,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const artistElement = document.getElementById('artist');
             if (artistElement) {
-                artistElement.textContent = station.title || 'Now Playing ...';
+                artistElement.textContent = station.title || tr('player.now_playing_default', 'Now Playing ...');
             }
 
             const stationTitle = station.title || 'iRadio station';
+            window.__iradioActiveStationTitle = station.title || '';
             document.title = stationTitle;
 
             if (video) {
@@ -478,11 +494,12 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         getStationFallbackSubtitle(station) {
-            if (!station) return 'Live Radio';
+            const liveLabel = tr('status.playing', 'Live');
+            if (!station) return liveLabel;
             const categoryText = Array.isArray(station.category)
-                ? station.category.join(' · ')
-                : (station.category || 'Live Radio');
-            return `${categoryText} · Live`;
+                ? station.category.map(trCat).join(' · ')
+                : trCat(station.category || liveLabel);
+            return `${categoryText} · ${liveLabel}`;
         }
 
         applySongTitleText(text, isLiveMetadata, tooltip) {
@@ -688,7 +705,12 @@ document.addEventListener('DOMContentLoaded', function () {
         applyNowPlayingPayload(station, data) {
             if (!data) return;
             if (data.nowPlaying) {
-                this.applySongTitleText(data.nowPlaying, true, `Now playing: ${data.nowPlaying}`);
+                this.lastNowPlayingData = data;
+                this.applySongTitleText(
+                    data.nowPlaying,
+                    true,
+                    tr('player.now_playing_prefix', `Now playing: ${data.nowPlaying}`, { title: data.nowPlaying })
+                );
                 if ('mediaSession' in navigator && 'MediaMetadata' in window) {
                     try {
                         navigator.mediaSession.metadata = new MediaMetadata({
@@ -704,9 +726,11 @@ document.addEventListener('DOMContentLoaded', function () {
                     } catch (_) {}
                 }
             } else if (data.description) {
+                this.lastNowPlayingData = data;
                 this.applySongTitleText(data.description, false, data.description);
             } else if (data.genre) {
-                const genreText = `${data.genre} · Live`;
+                this.lastNowPlayingData = data;
+                const genreText = `${data.genre} · ${tr('status.playing', 'Live')}`;
                 this.applySongTitleText(genreText, false, genreText);
             }
         }
@@ -889,7 +913,7 @@ document.addEventListener('DOMContentLoaded', function () {
             let streamUrl = trackHref.split('#')[0];
             if (!streamUrl) {
                 this.player.dispatchEvent(new CustomEvent('streamerror'));
-                notifyPlayerWarning('Stream is currently unavailable for this station.');
+                notifyPlayerWarning(tr('toast.stream_unavailable', 'Stream is currently unavailable for this station.'));
                 return;
             }
             let proxyPlaylistDetected = false;
@@ -916,7 +940,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                         if (!res.ok) {
                             this.player.dispatchEvent(new CustomEvent('streamerror'));
-                            notifyPlayerWarning('Unable to connect to this station right now.');
+                            notifyPlayerWarning(tr('toast.stream_connect_error', 'Unable to connect to this station right now.'));
                             return;
                         }
 
@@ -954,7 +978,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             streamUrl = blobUrl;
                         } else {
                             this.player.dispatchEvent(new CustomEvent('streamerror'));
-                            notifyPlayerWarning('This station stream format is currently unavailable.');
+                            notifyPlayerWarning(tr('toast.stream_format_error', 'This station stream format is currently unavailable.'));
                             return;
                         }
                     } catch (err) {
@@ -1228,16 +1252,19 @@ document.addEventListener('DOMContentLoaded', function () {
                 emptyState.id = 'playlist-empty-state';
                 emptyState.className = 'playlist-empty-state';
                 const emptyText = document.createElement('p');
-                emptyText.appendChild(document.createTextNode('No radio stations matched "'));
+                const prefixSpan = document.createElement('span');
+                prefixSpan.className = 'playlist-empty-prefix';
                 const queryHighlight = document.createElement('span');
                 queryHighlight.id = 'playlist-empty-query';
+                const suffixSpan = document.createElement('span');
+                suffixSpan.className = 'playlist-empty-suffix';
+                emptyText.appendChild(prefixSpan);
                 emptyText.appendChild(queryHighlight);
-                emptyText.appendChild(document.createTextNode('".'));
+                emptyText.appendChild(suffixSpan);
 
                 const resetButton = document.createElement('button');
                 resetButton.type = 'button';
                 resetButton.className = 'playlist-empty-reset';
-                resetButton.textContent = 'Clear search';
                 resetButton.addEventListener('click', () => {
                     if (searchInput) {
                         searchInput.value = '';
@@ -1249,10 +1276,14 @@ document.addEventListener('DOMContentLoaded', function () {
                 emptyState.replaceChildren(emptyText, resetButton);
                 mainElement.appendChild(emptyState);
             }
+            const prefixEl = emptyState.querySelector('.playlist-empty-prefix');
+            if (prefixEl) prefixEl.textContent = tr('search.empty_prefix', 'No radio stations matched "');
             const querySpan = emptyState.querySelector('#playlist-empty-query');
-            if (querySpan) {
-                querySpan.textContent = searchTerm;
-            }
+            if (querySpan) querySpan.textContent = searchTerm;
+            const suffixEl = emptyState.querySelector('.playlist-empty-suffix');
+            if (suffixEl) suffixEl.textContent = tr('search.empty_suffix', '".');
+            const resetBtn = emptyState.querySelector('.playlist-empty-reset');
+            if (resetBtn) resetBtn.textContent = tr('search.clear_btn', 'Clear search');
             emptyState.hidden = false;
         } else if (emptyState) {
             emptyState.hidden = true;
@@ -1285,6 +1316,39 @@ document.addEventListener('DOMContentLoaded', function () {
 
         updateEmptySearchState(visibleCount, rawTerm);
     }
+
+    function refreshPlayerTranslations() {
+        document.querySelectorAll('.category-button').forEach(btn => {
+            if (btn.dataset.category) {
+                btn.textContent = trCat(btn.dataset.category);
+            }
+        });
+
+        document.querySelectorAll('.bundle-name').forEach(el => {
+            const title = el.dataset.stationTitle || '';
+            el.textContent = tr('bundle.name', `${title} Bundle`, { title });
+        });
+
+        document.querySelectorAll('.bundle-count').forEach(el => {
+            const count = el.dataset.stationCount || '';
+            el.textContent = tr('bundle.count', `${count} stations`, { count });
+        });
+
+        if (searchInput && searchInput.value.trim() !== '') {
+            searchStations();
+        }
+
+        if (playlistManager?.currentStation) {
+            if (playlistManager.lastNowPlayingData) {
+                playlistManager.applyNowPlayingPayload(playlistManager.currentStation, playlistManager.lastNowPlayingData);
+            } else {
+                const fallbackText = playlistManager.getStationFallbackSubtitle(playlistManager.currentStation);
+                playlistManager.applySongTitleText(fallbackText, false, fallbackText);
+            }
+        }
+    }
+
+    window.addEventListener('iradio:langchange', refreshPlayerTranslations);
 
     initializePlayer();
 });

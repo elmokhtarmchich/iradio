@@ -13,24 +13,34 @@ document.addEventListener('DOMContentLoaded', function () {
         labelEl = indicator.querySelector('.indicator-label');
     }
 
+    const tr = (key, fallback, vars) => (window.i18n ? window.i18n.t(key, vars) : fallback);
+
     const STATES = {
         paused: {
             className: 'is-paused',
+            labelKey: 'status.paused',
+            titleKey: 'status.paused_title',
             label: 'Paused',
             title: 'Playback paused'
         },
         buffering: {
             className: 'is-buffering',
+            labelKey: 'status.buffering',
+            titleKey: 'status.buffering_title',
             label: 'Buffering',
             title: 'Connecting to radio stream...'
         },
         playing: {
             className: 'is-playing',
+            labelKey: 'status.playing',
+            titleKey: 'status.playing_title',
             label: 'Live',
             title: 'Stream is playing live'
         },
         error: {
             className: 'is-error',
+            labelKey: 'status.error',
+            titleKey: 'status.error_title',
             label: 'Offline',
             title: 'Stream unavailable or failed to load'
         }
@@ -42,13 +52,17 @@ document.addEventListener('DOMContentLoaded', function () {
     function applyState(nextState) {
         const config = STATES[nextState] || STATES.paused;
         currentState = nextState;
+        const label = tr(config.labelKey, config.label);
+        const title = tr(config.titleKey, config.title);
 
         indicator.classList.remove('is-paused', 'is-buffering', 'is-playing', 'is-error');
         indicator.classList.add(config.className);
-        labelEl.textContent = config.label;
-        indicator.title = config.title;
-        indicator.setAttribute('aria-label', `Playback status: ${config.label}`);
+        labelEl.textContent = label;
+        indicator.title = title;
+        indicator.setAttribute('aria-label', tr('player.status_prefix', `Playback status: ${label}`, { status: label }));
     }
+
+    window.addEventListener('iradio:langchange', () => applyState(currentState));
 
     function syncFromMediaState() {
         if (hasError) {

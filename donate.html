@@ -26,59 +26,75 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
     <script async src="https://js.stripe.com/v3/buy-button.js"></script>
+    <script src="i18n.js?v=2"></script>
 </head>
-<body class="subpage">
+<body class="subpage" data-i18n-page="donate">
 
     <header class="topnav" id="myTopnav">
       <div class="topnav-brand">
-        <a class="topnav-logo-icon" href="index.html" target="_blank" rel="noopener noreferrer" aria-label="iRadio.ma Home">
+        <a class="topnav-logo-icon" href="index.html" target="_blank" rel="noopener noreferrer" aria-label="iRadio.ma Home" data-i18n-aria="nav.home_aria">
           <img alt="iRadio.ma" src="./favicon_io/android-chrome-192x192.png" class="logoimg">
         </a>
-        <a class="topnav-logo-text" href="index.html" target="_blank" rel="noopener noreferrer" aria-label="iRadio.ma Home">
+        <a class="topnav-logo-text" href="index.html" target="_blank" rel="noopener noreferrer" aria-label="iRadio.ma Home" data-i18n-aria="nav.home_aria">
           <img alt="iRadio.ma" class="logo" src="./icon/logotext.png">
         </a>
       </div>
-      <nav class="topnav-actions" aria-label="Primary navigation">
-        <a class="topnav-btn topnav-support-btn is-current" href="./donate.html" target="_blank" rel="noopener noreferrer" aria-current="page" title="Support iRadio.ma" aria-label="Support iRadio.ma">
+      <nav class="topnav-actions" aria-label="Primary navigation" data-i18n-aria="nav.primary_aria">
+        <a class="topnav-btn topnav-support-btn is-current" href="./donate.html" target="_blank" rel="noopener noreferrer" aria-current="page" title="Support iRadio.ma" aria-label="Support iRadio.ma" data-i18n-title="nav.support_title" data-i18n-aria="nav.support_title">
           <svg class="topnav-heart-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
           </svg>
-          <span class="topnav-label">Support</span>
+          <span class="topnav-label" data-i18n="nav.support">Support</span>
         </a>
-        <button class="topnav-btn" type="button" id="notify-btn" onclick="notifyMe()" title="Notifications" aria-label="Enable notifications">
+        <button class="topnav-btn" type="button" id="notify-btn" onclick="notifyMe()" title="Notifications" aria-label="Enable notifications" data-i18n-title="nav.alerts_title" data-i18n-aria="nav.alerts_aria">
           <img alt="" class="img" src="./icon/bell.svg">
-          <span class="topnav-label">Alerts</span>
+          <span class="topnav-label" data-i18n="nav.alerts">Alerts</span>
         </button>
-        <a class="topnav-btn" href="#webapp" title="Add as Web App" aria-label="Add as Web App">
+        <a class="topnav-btn" href="#webapp" title="Add as Web App" aria-label="Add as Web App" data-i18n-title="nav.app_title" data-i18n-aria="nav.app_title">
           <img alt="" class="img" src="./icon/app.svg">
-          <span class="topnav-label">App</span>
+          <span class="topnav-label" data-i18n="nav.app">App</span>
         </a>
-        <a class="topnav-btn" href="https://blog.iradio.ma/" target="_blank" rel="noopener noreferrer" title="Blog" aria-label="Blog">
+        <a class="topnav-btn" href="https://blog.iradio.ma/" target="_blank" rel="noopener noreferrer" title="Blog" aria-label="Blog" data-i18n-title="nav.blog_title" data-i18n-aria="nav.blog_title">
           <img alt="" class="img" src="./icon/blog.svg">
-          <span class="topnav-label">Blog</span>
+          <span class="topnav-label" data-i18n="nav.blog">Blog</span>
         </a>
+        <div class="lang-switcher" id="lang-switcher">
+          <button type="button" class="topnav-btn lang-toggle-btn" id="lang-toggle" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu" title="Change language" aria-label="Change language" data-i18n-title="nav.lang_title" data-i18n-aria="nav.lang_aria">
+            <svg class="lang-globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span class="lang-current-code" id="lang-current-code">EN</span>
+          </button>
+          <div class="lang-menu" id="lang-menu" role="listbox" aria-label="Select language" data-i18n-aria="nav.lang_menu_aria" hidden>
+            <button type="button" class="lang-option" role="option" data-lang="ar" aria-selected="false"><span>العربية</span><span class="lang-option-code">AR</span></button>
+            <button type="button" class="lang-option" role="option" data-lang="fr" aria-selected="false"><span>Français</span><span class="lang-option-code">FR</span></button>
+            <button type="button" class="lang-option" role="option" data-lang="en" aria-selected="false"><span>English</span><span class="lang-option-code">EN</span></button>
+          </div>
+        </div>
         <div class="search-container" id="search-container">
-          <button type="button" class="topnav-btn search-toggle-btn" id="search-toggle" aria-label="Search radio stations" aria-expanded="false" title="Search stations">
+          <button type="button" class="topnav-btn search-toggle-btn" id="search-toggle" aria-label="Search radio stations" aria-expanded="false" title="Search stations" data-i18n-aria="nav.search_toggle_aria" data-i18n-title="nav.search_toggle_title">
             <img src="./icon/search.svg" alt="" class="search-icon">
           </button>
           <div class="search-field-wrap">
             <img src="./icon/search.svg" alt="" class="search-field-icon" aria-hidden="true">
-            <input type="search" id="search-input" placeholder="Search radio stations..." aria-label="Search for a radio station" autocomplete="off">
-            <button type="button" class="search-clear-btn" id="search-clear" aria-label="Clear search" hidden>
+            <input type="search" id="search-input" placeholder="Search radio stations..." aria-label="Search for a radio station" autocomplete="off" data-i18n-placeholder="nav.search_placeholder" data-i18n-aria="nav.search_aria">
+            <button type="button" class="search-clear-btn" id="search-clear" aria-label="Clear search" data-i18n-aria="nav.search_clear" hidden>
               <span aria-hidden="true">&times;</span>
             </button>
           </div>
-          <button type="button" class="search-close-btn" id="search-close" aria-label="Close search">
-            <span>Cancel</span>
+          <button type="button" class="search-close-btn" id="search-close" aria-label="Close search" data-i18n-aria="nav.search_close_aria">
+            <span data-i18n="nav.search_close">Cancel</span>
           </button>
         </div>
       </nav>
     </header>
 
     <div class="container content-card">
-      <h1>ادعم iRadio.ma</h1>
-      <p>iRadio.ma هي خدمة مجانية، ونود أن تبقى كذلك. يساعدنا دعمك في تغطية تكاليف الخوادم والتطوير. إذا وجدت خدمتنا مفيدة، يرجى التفكير في تقديم تبرع صغير لمساعدتنا على مواصلة عملنا. كل مساهمة، مهما كانت كبيرة أو صغيرة، هي قيمة لمستقبلنا.</p>
-      <p>يمكنك التبرع عبر الطرق التالية:</p>
+      <h1 data-i18n="donate.title">ادعم iRadio.ma</h1>
+      <p data-i18n="donate.body">iRadio.ma هي خدمة مجانية، ونود أن تبقى كذلك. يساعدنا دعمك في تغطية تكاليف الخوادم والتطوير. إذا وجدت خدمتنا مفيدة، يرجى التفكير في تقديم تبرع صغير لمساعدتنا على مواصلة عملنا. كل مساهمة، مهما كانت كبيرة أو صغيرة، هي قيمة لمستقبلنا.</p>
+      <p data-i18n="donate.methods">يمكنك التبرع عبر الطرق التالية:</p>
       <div class="donation-options support-actions">
           <div class="support-stripe-wrap">
             <stripe-buy-button
@@ -87,7 +103,7 @@
             >
             </stripe-buy-button>
           </div>
-          <div class="support-divider"><span>أو عبر PayPal</span></div>
+          <div class="support-divider"><span data-i18n="support.paypal_divider">أو عبر PayPal</span></div>
           <form class="paypal-donate-form" action="https://www.paypal.com/ncp/payment/SSCZH8QMXFZPL" method="post" target="_blank" rel="noopener noreferrer">
             <input class="pp-SSCZH8QMXFZPL" type="submit" value="Donate" />
             <img src="https://www.paypalobjects.com/images/Debit_Credit.svg" alt="Debit or Credit Card" />
@@ -97,16 +113,16 @@
     </div>
 
     <div class="container" id="webapp">
-      <h1>
+      <h1 data-i18n="webapp.title">
         إضافة على شكل تطبيق ⓘ
       </h1>
-      <p class="info">هذا الموقع يدعم خاصية التنزيل على شكل تطبيق للويب. يمكنك إضافة تطبيق الويب من خلال النقر على زر في الأسفل</p>
-      <input class="add-button" type="button" value="Add Web App">
+      <p class="info" data-i18n="webapp.info">هذا الموقع يدعم خاصية التنزيل على شكل تطبيق للويب. يمكنك إضافة تطبيق الويب من خلال النقر على زر في الأسفل</p>
+      <input class="add-button" type="button" value="Add Web App" data-i18n-value="webapp.btn">
     </div>
 
     <div class="container" id="socialmedia">
-      <h1>تابعنا على وسائل التواصل الاجتماعي</h1>
-      <p class="info">يمكنك متابعة آخر الأخبار والتحديثات من خلال وسائل التواصل الاجتماعي الخاصة بنا.</p>
+      <h1 data-i18n="social.title">تابعنا على وسائل التواصل الاجتماعي</h1>
+      <p class="info" data-i18n="social.info">يمكنك متابعة آخر الأخبار والتحديثات من خلال وسائل التواصل الاجتماعي الخاصة بنا.</p>
       <div class="social-icons">
           <a href="https://www.facebook.com/iradio.maroc" target="_blank" rel="noopener noreferrer"><img src="./icon/facebook.svg" alt="Facebook" width="32" height="32"></a>
           <a href="https://www.instagram.com/iradio.ma/" target="_blank" rel="noopener noreferrer"><img src="./icon/instagram.svg" alt="Instagram" width="32" height="32"></a>
@@ -120,29 +136,29 @@
         </div>
         <div class="footer-container">
             <div class="footer-section">
-                <p class="footer-description">وجهتك الوحيدة لكل ما يتعلق بالراديو.</p>
+                <p class="footer-description" data-i18n="footer.description">وجهتك الوحيدة لكل ما يتعلق بالراديو.</p>
             </div>
             <div class="footer-links-grid">
                 <div class="footer-menu">
-                    <h4 class="footer-heading">القائمة</h4>
+                    <h4 class="footer-heading" data-i18n="footer.menu">القائمة</h4>
                     <ul class="footer-list">
-                        <li><a href="index.html" target="_blank" rel="noopener noreferrer" class="footer-link">الرئيسية</a></li>
-                        <li><a href="about.html" target="_blank" rel="noopener noreferrer" class="footer-link">من نحن</a></li>
-                        <li><a href="contact.html" target="_blank" rel="noopener noreferrer" class="footer-link">اتصل بنا</a></li>
+                        <li><a href="index.html" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footer.home">الرئيسية</a></li>
+                        <li><a href="about.html" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footer.about">من نحن</a></li>
+                        <li><a href="contact.html" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footer.contact">اتصل بنا</a></li>
                     </ul>
                 </div>
                 <div class="footer-support">
-                    <h4 class="footer-heading">الدعم</h4>
+                    <h4 class="footer-heading" data-i18n="footer.support">الدعم</h4>
                     <ul class="footer-list">
-                        <li><a href="donate.html" target="_blank" rel="noopener noreferrer" class="footer-link">التبرع</a></li>
-                        <li><a href="privacy.html" target="_blank" rel="noopener noreferrer" class="footer-link">سياسة الخصوصية</a></li>
+                        <li><a href="donate.html" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footer.donate">التبرع</a></li>
+                        <li><a href="privacy.html" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footer.privacy">سياسة الخصوصية</a></li>
                     </ul>
                 </div>
             </div>
         </div>
         <div class="footer-bottom">
             <p class="footer-copyright">
-                © 2020-2026 <span class="iradio-font">iRadio.ma</span>. جميع الحقوق محفوظة.
+                © 2020-2026 <span class="iradio-font">iRadio.ma</span>. <span data-i18n="footer.rights">جميع الحقوق محفوظة.</span>
             </p>
         </div>
     </footer>

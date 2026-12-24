@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" role="img" aria-label="BBC Arabic Radio">
+  <rect width="240" height="120" rx="12" fill="#B80000"/>
+  <g transform="translate(24, 22)">
+    <rect x="0" y="0" width="56" height="44" rx="2" fill="#FFFFFF"/>
+    <rect x="68" y="0" width="56" height="44" rx="2" fill="#FFFFFF"/>
+    <rect x="136" y="0" width="56" height="44" rx="2" fill="#FFFFFF"/>
+    <text x="28" y="32" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="30" fill="#B80000">B</text>
+    <text x="96" y="32" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="30" fill="#B80000">B</text>
+    <text x="164" y="32" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="30" fill="#B80000">C</text>
+  </g>
+  <text x="120" y="102" text-anchor="middle" font-family="Arial, 'Noto Sans Arabic', sans-serif" font-weight="700" font-size="23" fill="#FFFFFF">
+    <tspan letter-spacing="1.5">NEWS</tspan><tspan dx="8" letter-spacing="0">عربي</tspan>
+  </text>
+</svg>
