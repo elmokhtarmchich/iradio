@@ -1,5 +1,5 @@
-const CACHE_NAME = 'iradio-cache-v8';
-const RUNTIME_CACHE_NAME = 'iradio-runtime-v8';
+const CACHE_NAME = 'iradio-cache-v9';
+const RUNTIME_CACHE_NAME = 'iradio-runtime-v9';
 
 const CORE_ASSETS = [
   '/',
@@ -14,7 +14,7 @@ const CORE_ASSETS = [
   '/webbtn.js?v=2',
   '/header.js?v=3',
   '/scrollhint.js?v=3',
-  '/audioPlayer.js?v=6',
+  '/audioPlayer.js?v=7',
   '/offline.js?v=2',
   '/favicon_io/android-chrome-192x192.png',
   '/favicon_io/favicon-32x32.png',

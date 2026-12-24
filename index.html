@@ -170,9 +170,7 @@
 <div id="mobile-menu-backdrop" class="mobile-menu-backdrop" hidden></div>
     <!-- / TOPNAV -->
 
-    <video id="videoPlayer" controls playsinline webkit-playsinline preload="none" width="640" height="360">
-      <source src="https://asmaki.ma:8000/radio.mp3" type="audio/mpeg" />    
-    </video>
+    <video id="videoPlayer" controls playsinline webkit-playsinline preload="none" width="640" height="360"></video>
 
     <div class="desktop-layout">
       <div class="left-column">
@@ -343,12 +341,12 @@
 
 
    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-   <script src="./audioPlayer.js?v=6"></script>
+   <script src="./audioPlayer.js?v=7"></script>
     <script>
     // Register the service worker for aggressive offline/asset caching
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', function() {
-            navigator.serviceWorker.register('/sw.js?v=8').catch(function(err) {
+            navigator.serviceWorker.register('/sw.js?v=9').catch(function(err) {
                 console.warn('ServiceWorker registration failed:', err);
             });
         });

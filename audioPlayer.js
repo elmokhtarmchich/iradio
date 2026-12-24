@@ -636,6 +636,7 @@ document.addEventListener('DOMContentLoaded', function () {
             this.keepAliveReleaseTimer = null;
             this.currentRetryCount = 0;
             this.lastSyncedGeneration = -1;
+            this.failedGeneration = -1;
             this.failedStationIds = new Set();
             this.navDirection = 0;
             this.consecutiveAutoSkips = 0;
@@ -883,6 +884,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
         handleStreamFailure(station, generation, reason = 'error') {
             if (generation !== this.selectionGeneration) return;
+            // Deduplicate simultaneous <video error> + play() rejection for the same selection
+            if (this.failedGeneration === generation) return;
+            this.failedGeneration = generation;
             this.clearConnectTimer();
             this.clearRetryTimer();
             this.isSwitchingStream = false;
@@ -1384,7 +1388,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 return { res, contentType, text: body, isDirectBinaryMedia };
             } catch (error) {
                 endpointSummary.error = error?.message ?? String(error);
-                console.error('[Source diagnostics failed]', `${station?.title ?? 'Station'} source probe threw for ${streamUrl}`, endpointSummary);
+                console.warn('[Source diagnostics failed]', `${station?.title ?? 'Station'} source probe threw for ${streamUrl}`, endpointSummary);
                 console.groupEnd();
                 throw error;
             } finally {
@@ -1394,6 +1398,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         async setTrack(stationId, options = {}) {
             const generation = ++this.selectionGeneration;
+            this.failedGeneration = -1;
             const normalizedStationId = Number(stationId);
 
             if (!Number.isInteger(normalizedStationId) || normalizedStationId <= 0) {
@@ -1538,7 +1543,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             return;
                         }
                     } catch (err) {
-                        console.error('Error fetching proxy/worker tokenized stream:', err);
+                        console.warn('Error fetching proxy/worker tokenized stream:', err);
                         this.handleStreamFailure(station, generation, err?.name === 'AbortError' ? 'timeout' : 'proxy-error');
                         return;
                     }
@@ -1607,7 +1612,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         return;
                     }
 
-                    console.error('[HLS.js fatal error]', {
+                    console.warn('[HLS.js fatal error]', {
                         station: station.title,
                         stationId: station.id,
                         type: data?.type,
@@ -1649,7 +1654,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 this.player.src = streamUrl;
                 this.player.play().catch(err => {
                     if (err?.name !== 'AbortError' && generation === this.selectionGeneration) {
-                        console.error('Playback failed:', err);
+                        console.warn('Playback unavailable for station:', station.title, err?.message || err);
                         this.handleStreamFailure(station, generation, 'direct-play-rejected');
                     }
                 });
