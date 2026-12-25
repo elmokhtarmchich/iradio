@@ -25,6 +25,38 @@ const stations = [
     "website": "https://medi1.com"
   },
   {
+    "id": 89,
+    "title": "Medi 1 Andalous",
+    "streamUrl": "https://streaming2.medi1tv.com/webradio/radio_andalou.stream_aac/playlist.m3u8",
+    "imageUrl": "./image/medi.png",
+    "category": "Music",
+    "website": "https://www.medi1.com/fr/webradios"
+  },
+  {
+    "id": 90,
+    "title": "Medi 1 Tarab",
+    "streamUrl": "https://streaming2.medi1tv.com/webradio/radio_tarab.stream_aac/playlist.m3u8",
+    "imageUrl": "./image/medi.png",
+    "category": "Music",
+    "website": "https://www.medi1.com/fr/webradios"
+  },
+  {
+    "id": 91,
+    "title": "Medi 1 DJ",
+    "streamUrl": "https://streaming2.medi1tv.com/webradio/radio_dj.stream_aac/playlist.m3u8",
+    "imageUrl": "./image/medi.png",
+    "category": "Music",
+    "website": "https://www.medi1.com/fr/webradios"
+  },
+  {
+    "id": 92,
+    "title": "Medi 1 Hits",
+    "streamUrl": "https://streaming2.medi1tv.com/webradio/radio_hits.stream_aac/playlist.m3u8",
+    "imageUrl": "./image/medi.png",
+    "category": "Music",
+    "website": "https://www.medi1.com/fr/webradios"
+  },
+  {
     "id": 16,
     "title": "Al-Jazeera",
     "streamUrl": "https://live-hls-audio-web-aja.getaj.net/VOICE-AJA/01.m3u8",
