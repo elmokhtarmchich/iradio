@@ -1,5 +1,5 @@
-const CACHE_NAME = 'iradio-cache-v22';
-const RUNTIME_CACHE_NAME = 'iradio-runtime-v22';
+const CACHE_NAME = 'iradio-cache-v24';
+const RUNTIME_CACHE_NAME = 'iradio-runtime-v24';
 
 const CORE_ASSETS = [
   '/',
@@ -8,7 +8,7 @@ const CORE_ASSETS = [
   '/style.css?v=6',
   '/topnav.css?v=3',
   '/contact.css?v=3',
-  '/playerstyle.css?v=3',
+  '/playerstyle.css?v=5',
   '/i18n.js?v=7',
   '/indicator.js?v=5',
   '/webbtn.js?v=3',

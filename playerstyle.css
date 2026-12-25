@@ -133,6 +133,7 @@
     background: transparent;
 }
         .music-widget {
+            position: relative;
             display: flex;
             width: 100%;
             max-width: 500px;
@@ -339,5 +340,180 @@
 @media (max-width: 420px) {
     #player-fav-btn .player-fav-label {
         display: none;
+    }
+}
+
+/* Frozen Lake overlay over the audio player */
+.music-widget.has-frozen-lake {
+    border-color: rgba(196, 234, 252, 0.58);
+    box-shadow:
+        0 12px 32px rgba(4, 22, 38, 0.5),
+        0 0 0 1px rgba(210, 240, 255, 0.22);
+}
+
+.music-widget.has-frozen-lake:hover {
+    border-color: rgba(216, 244, 255, 0.8);
+    box-shadow:
+        0 12px 34px rgba(10, 48, 78, 0.48),
+        0 0 22px rgba(146, 218, 250, 0.34);
+}
+
+.frozen-lake-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 68% 72% at 0% 0%, rgba(232, 247, 255, 0.56) 0%, rgba(168, 220, 244, 0.22) 45%, transparent 72%),
+        radial-gradient(ellipse 64% 70% at 100% 0%, rgba(226, 244, 255, 0.5) 0%, rgba(154, 214, 242, 0.2) 48%, transparent 74%),
+        radial-gradient(ellipse 72% 76% at 0% 100%, rgba(218, 241, 255, 0.48) 0%, rgba(112, 186, 224, 0.22) 48%, transparent 74%),
+        radial-gradient(ellipse 68% 74% at 100% 100%, rgba(222, 244, 255, 0.52) 0%, rgba(126, 198, 232, 0.22) 48%, transparent 76%),
+        linear-gradient(155deg, rgba(208, 238, 255, 0.22) 0%, rgba(128, 196, 230, 0.12) 46%, rgba(44, 114, 152, 0.22) 100%);
+    -webkit-backdrop-filter: blur(2.2px) saturate(1.18) brightness(1.06);
+    backdrop-filter: blur(2.2px) saturate(1.18) brightness(1.06);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        inset 0 -1px 0 rgba(128, 196, 230, 0.5),
+        inset 1px 0 0 rgba(235, 248, 255, 0.55),
+        inset -1px 0 0 rgba(176, 224, 248, 0.45),
+        inset 0 0 22px rgba(210, 240, 255, 0.42);
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.26s cubic-bezier(0.16, 1, 0.3, 1), transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), backdrop-filter 0.26s cubic-bezier(0.16, 1, 0.3, 1), -webkit-backdrop-filter 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.music-widget.has-frozen-lake:hover .frozen-lake-overlay:not(.is-hidden),
+.music-widget.has-frozen-lake:focus-within .frozen-lake-overlay:not(.is-hidden) {
+    opacity: 0.28;
+    -webkit-backdrop-filter: blur(0px) saturate(1) brightness(1.02);
+    backdrop-filter: blur(0px) saturate(1) brightness(1.02);
+}
+
+.frozen-lake-overlay.is-hidden {
+    opacity: 0;
+    transform: scale(1.02);
+}
+
+.frozen-lake-overlay[hidden],
+button.frozen-lake-close[hidden] {
+    display: none;
+}
+
+.frozen-lake-cracks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0.92;
+}
+
+.frozen-lake-shimmer {
+    position: absolute;
+    top: -20%;
+    bottom: -20%;
+    left: 0;
+    width: 34%;
+    background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(235, 249, 255, 0.06) 34%,
+        rgba(255, 255, 255, 0.28) 50%,
+        rgba(220, 244, 255, 0.08) 66%,
+        transparent 100%
+    );
+    transform: translateX(-160%) skewX(-22deg);
+    animation: frozen-lake-drift 9s ease-in-out infinite;
+}
+
+@keyframes frozen-lake-drift {
+    0%, 18% {
+        transform: translateX(-160%) skewX(-22deg);
+        opacity: 0;
+    }
+    30% {
+        opacity: 1;
+    }
+    58% {
+        opacity: 0.85;
+    }
+    72%, 100% {
+        transform: translateX(360%) skewX(-22deg);
+        opacity: 0;
+    }
+}
+
+button.frozen-lake-close {
+    position: absolute;
+    top: -9px;
+    left: -9px;
+    z-index: 6;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    border: 1.5px solid rgba(220, 245, 255, 0.92);
+    background: linear-gradient(145deg, rgba(20, 56, 82, 0.92), rgba(10, 30, 46, 0.95));
+    color: #f0f9ff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    pointer-events: auto;
+    box-shadow:
+        0 4px 12px rgba(4, 20, 34, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition: opacity 0.22s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s ease, border-color 0.18s ease;
+}
+
+/* Generous invisible tap halo for comfortable mobile taps */
+button.frozen-lake-close::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+}
+
+button.frozen-lake-close svg {
+    width: 13px;
+    height: 13px;
+    display: block;
+    pointer-events: none;
+}
+
+button.frozen-lake-close:hover {
+    background: linear-gradient(145deg, rgba(30, 86, 124, 0.96), rgba(16, 48, 72, 0.98));
+    border-color: #ffffff;
+    transform: scale(1.08);
+}
+
+button.frozen-lake-close:active {
+    transform: scale(0.92);
+}
+
+button.frozen-lake-close:focus-visible {
+    outline: 2px solid #9be2ff;
+    outline-offset: 2px;
+}
+
+button.frozen-lake-close.is-hidden {
+    opacity: 0;
+    transform: scale(0.75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .frozen-lake-shimmer {
+        animation: none !important;
+        opacity: 0 !important;
+    }
+
+    .frozen-lake-overlay,
+    button.frozen-lake-close {
+        transition: none !important;
     }
 }

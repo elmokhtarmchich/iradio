@@ -30,7 +30,7 @@
 <link href="./style.css?v=6" rel="stylesheet">
 <link href="./topnav.css?v=3" rel="stylesheet">
 <link href="./contact.css?v=3" rel="stylesheet">
-<link href="./playerstyle.css?v=3" rel="stylesheet">
+<link href="./playerstyle.css?v=5" rel="stylesheet">
 
 
 <!-- External scripts commented out for local testing -->
@@ -186,7 +186,51 @@
     <div class="desktop-layout">
       <div class="left-column">
         <div class="row">
-          <div class="music-widget">
+          <div class="music-widget has-frozen-lake" id="music-widget">
+            <div id="frozen-lake-overlay" class="frozen-lake-overlay" aria-hidden="true">
+              <svg class="frozen-lake-cracks" viewBox="0 0 500 130" preserveAspectRatio="none" aria-hidden="true">
+                <!-- Faint ice-blue refraction under cracks -->
+                <g fill="none" stroke="rgba(162, 224, 252, 0.38)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M430 0 L414 24 L388 38 L374 62 M414 24 L438 42 L462 46 L500 68 M388 38 L352 44 M438 42 L446 74" />
+                  <path d="M0 96 L38 88 L64 68 L98 76 M38 88 L56 112 L78 130 M64 68 L74 38" />
+                  <path d="M188 130 L204 106 L228 112 L252 130 M204 106 L196 86" />
+                </g>
+                <!-- Crisp crystalline fracture hairlines -->
+                <g fill="none" stroke="rgba(255, 255, 255, 0.72)" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M430 0 L414 24 L388 38 L374 62" />
+                  <path d="M414 24 L438 42 L462 46 L500 68" />
+                  <path d="M388 38 L352 44" opacity="0.65" />
+                  <path d="M438 42 L446 74" opacity="0.6" />
+                  <path d="M462 46 L478 24" opacity="0.55" />
+                  <path d="M0 96 L38 88 L64 68 L98 76" />
+                  <path d="M38 88 L56 112 L78 130" />
+                  <path d="M64 68 L74 38" opacity="0.6" />
+                  <path d="M188 130 L204 106 L228 112 L252 130" opacity="0.62" />
+                  <path d="M204 106 L196 86" opacity="0.45" />
+                </g>
+                <!-- Trapped air bubbles under lake ice -->
+                <g fill="rgba(235, 249, 255, 0.55)">
+                  <circle cx="32" cy="22" r="1.8" opacity="0.6" />
+                  <circle cx="48" cy="18" r="1.1" opacity="0.45" />
+                  <circle cx="94" cy="16" r="1.4" opacity="0.38" />
+                  <circle cx="154" cy="112" r="1.7" opacity="0.45" />
+                  <circle cx="164" cy="118" r="1.0" opacity="0.35" />
+                  <circle cx="298" cy="18" r="1.3" opacity="0.42" />
+                  <circle cx="342" cy="114" r="1.6" opacity="0.48" />
+                  <circle cx="468" cy="104" r="2.1" opacity="0.58" />
+                  <circle cx="480" cy="96" r="1.2" opacity="0.45" />
+                  <circle cx="456" cy="114" r="1.0" opacity="0.4" />
+                  <circle cx="118" cy="106" r="1.2" opacity="0.38" />
+                  <circle cx="394" cy="12" r="1.5" opacity="0.5" />
+                </g>
+              </svg>
+              <span class="frozen-lake-shimmer"></span>
+            </div>
+            <button id="frozen-lake-close" class="frozen-lake-close" type="button" aria-label="Hide frozen lake effect" title="Hide frozen lake effect">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 4l8 8M12 4L4 12"/>
+              </svg>
+            </button>
             <div id="indicator" class="indicator is-paused" role="status" aria-live="polite" aria-label="Playback status: Paused" title="Playback paused">
               <span class="indicator-dot" aria-hidden="true"></span>
               <span class="indicator-label">Paused</span>
@@ -354,10 +398,28 @@
    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
    <script src="./audioPlayer.js?v=19"></script>
     <script>
+    // Frozen lake overlay dismiss button
+    (function() {
+        var closeBtn = document.getElementById('frozen-lake-close');
+        var overlay = document.getElementById('frozen-lake-overlay');
+        var widget = document.getElementById('music-widget');
+        if (!closeBtn || !overlay) return;
+        closeBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            overlay.classList.add('is-hidden');
+            closeBtn.classList.add('is-hidden');
+            if (widget) widget.classList.remove('has-frozen-lake');
+            window.setTimeout(function() {
+                overlay.hidden = true;
+                closeBtn.hidden = true;
+            }, 340);
+        });
+    })();
     // Register the service worker for aggressive offline/asset caching
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', function() {
-            navigator.serviceWorker.register('/sw.js?v=22').catch(function(err) {
+            navigator.serviceWorker.register('/sw.js?v=24').catch(function(err) {
                 console.warn('ServiceWorker registration failed:', err);
             });
         });
