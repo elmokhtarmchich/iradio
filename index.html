@@ -341,12 +341,12 @@
 
 
    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-   <script src="./audioPlayer.js?v=12"></script>
+   <script src="./audioPlayer.js?v=14"></script>
     <script>
     // Register the service worker for aggressive offline/asset caching
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', function() {
-            navigator.serviceWorker.register('/sw.js?v=14').catch(function(err) {
+            navigator.serviceWorker.register('/sw.js?v=16').catch(function(err) {
                 console.warn('ServiceWorker registration failed:', err);
             });
         });

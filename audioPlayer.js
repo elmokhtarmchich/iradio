@@ -4,28 +4,26 @@ function toggleInlineBundle(mainStationId, event) {
         event.preventDefault();
         event.stopPropagation();
     }
-    
+
     const bundledStations = document.querySelectorAll(`[data-bundle-main="${mainStationId}"]`);
     const mainStationArrow = document.querySelector(`#bundle-arrow-${mainStationId}`);
-    
+
     if (!mainStationArrow) return;
-    
+
     const isExpanded = mainStationArrow.classList.contains('expanded');
-    
+
     bundledStations.forEach(station => {
         if (isExpanded) {
-            // Hide the stations
             station.style.display = 'none';
             station.classList.remove('bundle-station');
             station.classList.add('hidden');
         } else {
-            // Show the stations with reduced opacity
             station.style.display = '';
             station.classList.remove('hidden');
             station.classList.add('bundle-station');
         }
     });
-    
+
     mainStationArrow.classList.toggle('expanded');
 }
 
@@ -34,7 +32,7 @@ function closeAllBundles() {
     document.querySelectorAll('.bundle-arrow.expanded').forEach(arrow => {
         arrow.classList.remove('expanded');
     });
-    
+
     document.querySelectorAll('.bundle-station').forEach(station => {
         station.style.display = 'none';
         station.classList.remove('bundle-station');
@@ -44,16 +42,34 @@ function closeAllBundles() {
 
 document.addEventListener('DOMContentLoaded', function () {
 
+    function tr(key, fallback, vars) {
+        return window.i18n && typeof window.i18n.t === 'function'
+            ? window.i18n.t(key, vars)
+            : fallback;
+    }
+
+    function trCat(category) {
+        return window.i18n && typeof window.i18n.translateCategory === 'function'
+            ? window.i18n.translateCategory(category)
+            : category;
+    }
+
+    function trCountry(country) {
+        return window.i18n && typeof window.i18n.translateCountry === 'function'
+            ? window.i18n.translateCountry(country)
+            : country;
+    }
+
     let allStations = [];
     let stationLookup = new Map();
     let playlistManager;
-    
+
     // Bundle preferences (guarded in case storage is blocked in private mode or sandboxed iframes)
     const bundlePreferences = (function readBundlePreferences() {
         try {
             return {
                 defaultExpanded: localStorage.getItem('bundleDefaultExpanded') === 'true',
-                autoClose: localStorage.getItem('bundleAutoClose') !== 'false' // default true
+                autoClose: localStorage.getItem('bundleAutoClose') !== 'false'
             };
         } catch (_) {
             return {
@@ -249,7 +265,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (lastAnchor?.closest('li')) {
                     lastAnchor.closest('li').classList.add('current-video');
                 }
-                playlistManager.syncActiveStationWithUi(lastStation, { deferMetadataMs: 0, skipMetadataFetch: true });
+                playlistManager.syncActiveStationWithUi(lastStation, { skipMetadataFetch: true });
             } else if (playlistManager) {
                 const firstId = playlistManager.stationIds[0];
                 if (firstId && stationLookup.has(firstId)) {
@@ -274,24 +290,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 mainElement.replaceChildren(errMsg);
             }
         }
-    }
-
-    function tr(key, fallback, vars) {
-        return window.i18n && typeof window.i18n.t === 'function'
-            ? window.i18n.t(key, vars)
-            : fallback;
-    }
-
-    function trCat(category) {
-        return window.i18n && typeof window.i18n.translateCategory === 'function'
-            ? window.i18n.translateCategory(category)
-            : category;
-    }
-
-    function trCountry(country) {
-        return window.i18n && typeof window.i18n.translateCountry === 'function'
-            ? window.i18n.translateCountry(country)
-            : country;
     }
 
     function normalizeSafeAssetOrStreamUrl(rawUrl, fallback = '') {
@@ -321,26 +319,22 @@ document.addEventListener('DOMContentLoaded', function () {
         const categoryButtonsElement = document.getElementById('category-buttons');
         if (!categoryButtonsElement) return;
 
-        const uniqueCats = [...new Set(stations.flatMap(s => Array.isArray(s.category) ? s.category : [s.category]))];
+        const uniqueCats = [...new Set(stations.flatMap(s => Array.isArray(s.category) ? s.category : [s.category]).filter(Boolean))];
         const categories = ['All', FAVORITES_CAT, RECENT_CAT, ...uniqueCats];
         const fragment = document.createDocumentFragment();
 
         categories.forEach(category => {
             const button = document.createElement('button');
             button.type = 'button';
-            const extraClass = category === FAVORITES_CAT
-                ? ' is-favorites'
-                : category === RECENT_CAT
-                    ? ' is-recent'
-                    : '';
-            button.className = `category-button${extraClass}${category === activeCategory ? ' active' : ''}`;
+            button.className = `category-button${category === activeCategory ? ' active' : ''}`;
+            if (category === FAVORITES_CAT) button.classList.add('category-button-special');
             button.dataset.category = category;
             button.textContent = trCat(category);
             button.addEventListener('click', function () {
                 activeCategory = this.dataset.category;
+                renderPlaylist(activeCategory, activeCountry);
                 document.querySelectorAll('.category-button').forEach(btn => btn.classList.remove('active'));
                 this.classList.add('active');
-                renderPlaylist(activeCategory, activeCountry);
             });
             fragment.appendChild(button);
         });
@@ -359,22 +353,18 @@ document.addEventListener('DOMContentLoaded', function () {
             counts.set(c, (counts.get(c) || 0) + 1);
         });
 
-        if (counts.size <= 1) {
-            countryButtonsElement.hidden = true;
-            return;
-        }
-        countryButtonsElement.hidden = false;
-
         const sortedCountries = [...counts.keys()].sort((a, b) => {
             if (a === 'Morocco') return -1;
             if (b === 'Morocco') return 1;
-            return (counts.get(b) - counts.get(a)) || a.localeCompare(b);
+            const diff = counts.get(b) - counts.get(a);
+            if (diff !== 0) return diff;
+            return a.localeCompare(b);
         });
 
-        const list = ['All', ...sortedCountries];
+        const options = ['All', ...sortedCountries];
         const fragment = document.createDocumentFragment();
 
-        list.forEach(country => {
+        options.forEach(country => {
             const button = document.createElement('button');
             button.type = 'button';
             button.className = `country-button${country === activeCountry ? ' active' : ''}`;
@@ -384,9 +374,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 : `${trCountry(country)} (${counts.get(country)})`;
             button.addEventListener('click', function () {
                 activeCountry = this.dataset.country;
+                renderPlaylist(activeCategory, activeCountry);
                 document.querySelectorAll('.country-button').forEach(btn => btn.classList.remove('active'));
                 this.classList.add('active');
-                renderPlaylist(activeCategory, activeCountry);
             });
             fragment.appendChild(button);
         });
@@ -396,18 +386,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function identifyBundles(stations) {
         const bundles = {};
-        
+
         stations.forEach(station => {
             if (station.bundle === 'main') {
-                // This is a main station, create a bundle for it
                 bundles[station.id] = {
                     main: station,
                     subStations: []
                 };
             }
         });
-        
-        // Add sub-stations to their respective bundles
+
         stations.forEach(station => {
             if (typeof station.bundle === 'number' && bundles[station.bundle]) {
                 bundles[station.bundle].subStations.push(station);
@@ -417,43 +405,37 @@ document.addEventListener('DOMContentLoaded', function () {
         return bundles;
     }
 
-    function getMainStationForBundle(bundleStations, bundleKey) {
-        // With the new system, the main station is already identified
-        return bundleStations.main || null;
-    }
-
-    function renderPlaylist(category = activeCategory, country = activeCountry) {
+    function renderPlaylist(category, country = activeCountry) {
         const playlistElement = document.getElementById('playlist');
         if (!playlistElement) {
             console.error('Playlist element not found!');
             return;
         }
 
-        let baseStations;
+        let filteredStations;
         if (category === FAVORITES_CAT) {
-            baseStations = favoriteIds.map(id => stationLookup.get(id)).filter(Boolean);
+            filteredStations = favoriteIds.map(id => stationLookup.get(id)).filter(Boolean);
         } else if (category === RECENT_CAT) {
-            baseStations = recentIds.map(id => stationLookup.get(id)).filter(Boolean);
+            filteredStations = recentIds.map(id => stationLookup.get(id)).filter(Boolean);
         } else if (category === 'All') {
-            baseStations = allStations;
+            filteredStations = allStations.slice();
         } else {
-            baseStations = allStations.filter(station =>
+            filteredStations = allStations.filter(station =>
                 Array.isArray(station.category)
                     ? station.category.includes(category)
                     : station.category === category
             );
         }
 
-        const filteredStations = country === 'All'
-            ? baseStations
-            : baseStations.filter(station => (station.country || 'Morocco') === country);
+        if (country && country !== 'All') {
+            filteredStations = filteredStations.filter(station => (station.country || 'Morocco') === country);
+        }
 
         const useFlatOrder = category === FAVORITES_CAT || category === RECENT_CAT;
         const bundles = useFlatOrder ? {} : identifyBundles(filteredStations);
         const renderedMainStations = new Set();
 
         const fragment = document.createDocumentFragment();
-        const activeId = playlistManager?.currentStationId || null;
         let isFirstOverall = true;
 
         function createStationCard(station, liClass, bundleOptions = null) {
@@ -477,8 +459,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const img = document.createElement('img');
             img.className = 'oui-image-cover';
-            img.loading = 'lazy';
-            img.decoding = 'async';
             img.title = station.title || '';
             img.alt = station.title || 'Radio station';
             img.src = normalizeSafeAssetOrStreamUrl(station.imageUrl, './image/defaultplayerimg.webp');
@@ -523,18 +503,19 @@ document.addEventListener('DOMContentLoaded', function () {
             return li;
         }
 
-        // Render stations in order
+        const currentActiveId = playlistManager?.currentStationId || null;
+
         filteredStations.forEach(station => {
             if (renderedMainStations.has(station.id)) return;
-            // Sub-stations appearing before their main station in stations.json will be rendered inside their bundle
-            if (!useFlatOrder && typeof station.bundle === 'number' && bundles[station.bundle]) return;
+            if (!useFlatOrder && typeof station.bundle === 'number' && bundles[station.bundle]) {
+                return;
+            }
 
             const isMainBundle = !useFlatOrder && station.bundle === 'main';
             const bundle = isMainBundle ? bundles[station.id] : null;
-            const isActiveStation = activeId ? station.id === activeId : isFirstOverall;
 
             if (isMainBundle && bundle && bundle.subStations.length > 0) {
-                const liClass = isActiveStation ? 'current-video' : '';
+                const liClass = (currentActiveId ? station.id === currentActiveId : isFirstOverall) ? 'current-video' : '';
                 const stationCount = bundle.subStations.length + 1;
                 const isExpandedByDefault = bundlePreferences.defaultExpanded;
 
@@ -545,10 +526,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 }));
 
                 bundle.subStations.forEach(subStation => {
-                    const subIsActive = activeId && subStation.id === activeId;
+                    const isSubActive = currentActiveId && subStation.id === currentActiveId;
                     const subStationClass = [
-                        (isExpandedByDefault || subIsActive) ? 'bundle-station' : 'hidden',
-                        subIsActive ? 'current-video' : ''
+                        isExpandedByDefault ? 'bundle-station' : 'hidden',
+                        isSubActive ? 'current-video' : ''
                     ].filter(Boolean).join(' ');
                     fragment.appendChild(createStationCard(subStation, subStationClass, {
                         bundleMainId: station.id
@@ -558,7 +539,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 renderedMainStations.add(station.id);
             } else {
-                const liClass = isActiveStation ? 'current-video' : '';
+                const liClass = (currentActiveId ? station.id === currentActiveId : isFirstOverall) ? 'current-video' : '';
                 fragment.appendChild(createStationCard(station, liClass));
             }
 
@@ -567,19 +548,29 @@ document.addEventListener('DOMContentLoaded', function () {
 
         playlistElement.replaceChildren(fragment);
 
-        // Reuse existing playlistManager when switching filters so active playback never interrupts
-        if (playlistManager) {
-            playlistManager.attachEventListeners();
-            playlistManager.length = document.querySelectorAll('#playlist li').length;
-            playlistManager.trackOrder = Array.from({ length: playlistManager.length }, (_, i) => i);
-            playlistManager.refreshStationIdIndex();
-        } else {
-            initializePlaylistManager();
+        const prevState = playlistManager ? {
+            currentStation: playlistManager.currentStation,
+            currentStationId: playlistManager.currentStationId,
+            hls: playlistManager.hls,
+            lastObjectUrl: playlistManager.lastObjectUrl,
+            hasLoadedStream: playlistManager.hasLoadedStream,
+            lastLoadFailed: playlistManager.lastLoadFailed,
+            userWantsPlay: playlistManager.userWantsPlay,
+            selectionGeneration: playlistManager.selectionGeneration,
+            lastSyncedGeneration: playlistManager.lastSyncedGeneration,
+            failedGeneration: playlistManager.failedGeneration
+        } : null;
+
+        initializePlaylistManager();
+
+        if (prevState && playlistManager) {
+            Object.assign(playlistManager, prevState);
         }
 
         if (searchInput && searchInput.value.trim() !== '') {
             searchStations();
         } else {
+            updateEmptySearchState(0, '');
             updateFilterEmptyState(filteredStations.length);
         }
     }
@@ -614,16 +605,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
         playlistManager = new VideoPlaylist(config);
 
-        // Ensure global controls are wired up only once, or re-wired if necessary
         const playPauseBtn = document.getElementById('play-pause-button');
         const nextBtn = document.getElementById('next-button');
         const prevBtn = document.getElementById('prev-button');
 
-        // Using a flag to ensure events are not attached multiple times
-        if (!playPauseBtn.hasAttribute('data-listener-attached')) {
+        if (playPauseBtn && !playPauseBtn.hasAttribute('data-listener-attached')) {
             playPauseBtn.addEventListener('click', () => playlistManager.playPause());
-            prevBtn.addEventListener('click', () => playlistManager.prevTrack());
-            nextBtn.addEventListener('click', () => playlistManager.nextTrack());
+            prevBtn?.addEventListener('click', () => playlistManager.prevTrack());
+            nextBtn?.addEventListener('click', () => playlistManager.nextTrack());
             playPauseBtn.setAttribute('data-listener-attached', 'true');
         }
     }
@@ -656,6 +645,10 @@ document.addEventListener('DOMContentLoaded', function () {
             this.userWantsPlay = false;
             this.lastSyncedGeneration = -1;
             this.failedGeneration = -1;
+            this.lastNowPlayingData = null;
+            this.nowPlayingDelayTimer = null;
+            this.pendingNowPlayingStation = null;
+            this.pendingNowPlayingGeneration = -1;
 
             this.attachEventListeners();
             this.length = document.querySelectorAll(`#${this.playlistId} li`).length;
@@ -779,6 +772,13 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         }
 
+        clearPendingNowPlayingTimer() {
+            if (this.nowPlayingDelayTimer) {
+                clearTimeout(this.nowPlayingDelayTimer);
+                this.nowPlayingDelayTimer = null;
+            }
+        }
+
         handleStreamFailure(station, generation) {
             if (generation !== this.selectionGeneration) return;
             // Deduplicate simultaneous <video error> + play() rejection for the same selection
@@ -848,13 +848,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
             if (this.stationIds.length && !this.trackOrder.length) {
                 this.trackOrder = Array.from({ length: this.length }, (_, i) => i);
-            }
-        }
-
-        clearPendingNowPlayingTimer() {
-            if (this.nowPlayingDelayTimer) {
-                clearTimeout(this.nowPlayingDelayTimer);
-                this.nowPlayingDelayTimer = null;
             }
         }
 
@@ -994,7 +987,6 @@ document.addEventListener('DOMContentLoaded', function () {
             const pathname = parsedUrl.pathname || '';
             const origin = parsedUrl.origin;
 
-            // 1. Zeno.fm SSE metadata (CORS-enabled)
             if (hostname.includes('zeno.fm') || hostname.includes('zenolive.com')) {
                 const mountId = pathname.split('/').filter(Boolean).pop();
                 if (mountId && /^[a-z0-9_-]+$/i.test(mountId)) {
@@ -1033,7 +1025,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             }
 
-            // 2. AzuraCast CORS JSON API
             if (hostname.includes('asurahosting.com') || pathname === '/radio.mp3') {
                 const npList = await this.fetchJsonWithAbort(`${origin}/api/nowplaying`);
                 if (Array.isArray(npList)) {
@@ -1052,7 +1043,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             }
 
-            // 3. CORS-enabled Icecast JSON status
             if (!hostname.includes('infomaniak.') && !hostname.includes('zeno.') && !hostname.includes('radioking.')) {
                 const statusJson = await this.fetchJsonWithAbort(`${origin}/status-json.xsl`);
                 const rawSources = statusJson?.icestats?.source;
@@ -1070,7 +1060,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             }
 
-            // 4. RadioKing CORS-exposed ICY stream metadata
             if (hostname.includes('radioking.com')) {
                 const controller = new AbortController();
                 const timer = setTimeout(() => controller.abort(), 3000);
