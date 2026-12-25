@@ -552,6 +552,8 @@ document.addEventListener('DOMContentLoaded', function () {
             currentStation: playlistManager.currentStation,
             currentStationId: playlistManager.currentStationId,
             hls: playlistManager.hls,
+            mseSession: playlistManager.mseSession,
+            mseNeedsReload: playlistManager.mseNeedsReload,
             lastObjectUrl: playlistManager.lastObjectUrl,
             hasLoadedStream: playlistManager.hasLoadedStream,
             lastLoadFailed: playlistManager.lastLoadFailed,
@@ -639,6 +641,8 @@ document.addEventListener('DOMContentLoaded', function () {
             this.lastStableTrackPos = 0;
             this.selectionGeneration = 0;
             this.lastObjectUrl = null;
+            this.mseSession = null;
+            this.mseNeedsReload = false;
             this.hasLoadedStream = false;
             this.lastLoadFailed = false;
             this.isSwitchingStream = false;
@@ -744,7 +748,7 @@ document.addEventListener('DOMContentLoaded', function () {
             bind('nexttrack', () => this.nextTrack());
             bind('play', () => {
                 this.userWantsPlay = true;
-                if ((!this.hasLoadedStream || this.lastLoadFailed || !this.player.getAttribute('src')) && !this.hls) {
+                if ((!this.hasLoadedStream || this.lastLoadFailed || this.mseNeedsReload || !this.player.getAttribute('src')) && !this.hls) {
                     if (this.currentStationId) {
                         this.setTrack(this.currentStationId);
                     }
@@ -761,12 +765,14 @@ document.addEventListener('DOMContentLoaded', function () {
             bind('pause', () => {
                 this.userWantsPlay = false;
                 this.player.pause();
+                this.suspendMseSession();
                 this.syncMediaPlaybackState();
                 togglePlayPause();
             });
             bind('stop', () => {
                 this.userWantsPlay = false;
                 this.player.pause();
+                this.suspendMseSession();
                 this.syncMediaPlaybackState();
                 togglePlayPause();
             });
@@ -785,6 +791,8 @@ document.addEventListener('DOMContentLoaded', function () {
             if (this.failedGeneration === generation) return;
             this.failedGeneration = generation;
             this.isSwitchingStream = false;
+            this.destroyMseSession();
+            this.mseNeedsReload = false;
             this.clearPendingNowPlayingTimer();
             this.pendingNowPlayingStation = null;
             this.pendingNowPlayingGeneration = -1;
@@ -872,7 +880,7 @@ document.addEventListener('DOMContentLoaded', function () {
             window.__iradioActiveStationTitle = station.title || '';
             document.title = stationTitle;
 
-            if (video) {
+            if (video && video.tagName === 'VIDEO') {
                 video.setAttribute('poster', station.imageUrl || './image/defaultplayerimg.webp');
             }
 
@@ -1198,7 +1206,11 @@ document.addEventListener('DOMContentLoaded', function () {
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 6000);
             try {
-                const res = await fetch(streamUrl, { method: 'GET', signal: controller.signal });
+                const res = await fetch(streamUrl, {
+                    method: 'GET',
+                    referrerPolicy: 'no-referrer',
+                    signal: controller.signal
+                });
                 if (!res.ok) {
                     return { ok: false, streamUrl, isHls: false };
                 }
@@ -1270,6 +1282,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 this.hls = null;
             }
 
+            this.destroyMseSession();
+            this.mseNeedsReload = false;
+
             if (this.lastObjectUrl) {
                 try {
                     URL.revokeObjectURL(this.lastObjectUrl);
@@ -1340,8 +1355,14 @@ document.addEventListener('DOMContentLoaded', function () {
                 this.player.removeAttribute('src');
                 this.hls = new Hls({
                     enableWorker: true,
+                    lowLatencyMode: false,
                     backBufferLength: 30,
-                    liveSyncDurationCount: 3
+                    liveSyncDurationCount: 2,
+                    liveMaxLatencyDurationCount: 6,
+                    maxBufferLength: 15,
+                    maxMaxBufferLength: 30,
+                    manifestLoadingTimeOut: 8000,
+                    fragLoadingTimeOut: 10000
                 });
                 let mediaRecoveryAttempts = 0;
                 let networkRecoveryAttempts = 0;
@@ -1377,28 +1398,338 @@ document.addEventListener('DOMContentLoaded', function () {
                     }
                 });
             } else {
-                this.player.preload = 'auto';
-                this.player.src = streamUrl;
-                this.player.play().catch(err => {
-                    if (err?.name !== 'AbortError' && generation === this.selectionGeneration) {
-                        console.warn('Playback unavailable for station:', station.title, err?.message || err);
-                        this.handleStreamFailure(station, generation);
-                    }
-                });
+                this.playDirectStreamWithFastStart(streamUrl, station, generation);
             }
+        }
+
+        canUseMseFastStart() {
+            return (
+                typeof window !== 'undefined' &&
+                typeof MediaSource !== 'undefined' &&
+                typeof fetch === 'function' &&
+                typeof ReadableStream !== 'undefined' &&
+                (MediaSource.isTypeSupported('audio/mpeg') || MediaSource.isTypeSupported('audio/aac'))
+            );
+        }
+
+        normalizeMseAudioMime(rawContentType) {
+            const ct = String(rawContentType || '').split(';')[0].trim().toLowerCase();
+            if (ct === 'audio/mpeg' || ct === 'audio/mp3' || ct === 'audio/x-mpeg') {
+                return 'audio/mpeg';
+            }
+            if (ct === 'audio/aac' || ct === 'audio/aacp' || ct === 'audio/x-aac') {
+                return 'audio/aac';
+            }
+            return null;
+        }
+
+        suspendMseSession() {
+            const session = this.mseSession;
+            if (!session || session.suspended) return;
+            session.suspended = true;
+            this.mseNeedsReload = true;
+            if (session.startTimer) {
+                clearTimeout(session.startTimer);
+                session.startTimer = null;
+            }
+            try { session.abortController?.abort(); } catch (_) {}
+            try { Promise.resolve(session.reader?.cancel()).catch(() => {}); } catch (_) {}
+        }
+
+        destroyMseSession() {
+            const session = this.mseSession;
+            if (!session) return;
+            this.mseSession = null;
+            session.closed = true;
+            if (session.startTimer) {
+                clearTimeout(session.startTimer);
+                session.startTimer = null;
+            }
+            try { session.abortController?.abort(); } catch (_) {}
+            try { Promise.resolve(session.reader?.cancel()).catch(() => {}); } catch (_) {}
+            try {
+                if (session.mediaSource && session.mediaSource.readyState === 'open') {
+                    session.mediaSource.endOfStream();
+                }
+            } catch (_) {}
+            if (session.objectUrl) {
+                try { URL.revokeObjectURL(session.objectUrl); } catch (_) {}
+                if (this.lastObjectUrl === session.objectUrl) {
+                    this.lastObjectUrl = null;
+                }
+            }
+        }
+
+        playNativeDirectStream(streamUrl, station, generation) {
+            const active = playlistManager;
+            if (!active || generation !== active.selectionGeneration) return;
+            active.destroyMseSession();
+            active.mseNeedsReload = false;
+            active.player.preload = 'auto';
+            active.player.src = streamUrl;
+            active.player.play().catch(err => {
+                const current = playlistManager;
+                if (err?.name !== 'AbortError' && current && generation === current.selectionGeneration) {
+                    console.warn('Playback unavailable for station:', station.title, err?.message || err);
+                    current.handleStreamFailure(station, generation);
+                }
+            });
+        }
+
+        async playDirectStreamWithFastStart(streamUrl, station, generation) {
+            if (!this.canUseMseFastStart()) {
+                this.playNativeDirectStream(streamUrl, station, generation);
+                return;
+            }
+
+            const abortController = new AbortController();
+            const session = {
+                abortController,
+                reader: null,
+                mediaSource: null,
+                objectUrl: null,
+                startTimer: null,
+                closed: false,
+                suspended: false
+            };
+            this.mseSession = session;
+
+            const isStale = () => {
+                const active = playlistManager;
+                return session.closed || session.suspended || !active || generation !== active.selectionGeneration || active.mseSession !== session;
+            };
+
+            let res;
+            try {
+                res = await fetch(streamUrl, {
+                    method: 'GET',
+                    mode: 'cors',
+                    cache: 'no-store',
+                    credentials: 'omit',
+                    signal: abortController.signal
+                });
+            } catch (_) {
+                if (!isStale()) {
+                    this.playNativeDirectStream(streamUrl, station, generation);
+                }
+                return;
+            }
+
+            if (isStale()) {
+                try { await res.body?.cancel(); } catch (_) {}
+                return;
+            }
+
+            const mimeType = this.normalizeMseAudioMime(res.headers.get('content-type'));
+            if (!res.ok || !res.body || !mimeType || !MediaSource.isTypeSupported(mimeType)) {
+                try { await res.body?.cancel(); } catch (_) {}
+                this.playNativeDirectStream(streamUrl, station, generation);
+                return;
+            }
+
+            const mediaSource = new MediaSource();
+            const objectUrl = URL.createObjectURL(mediaSource);
+            session.mediaSource = mediaSource;
+            session.objectUrl = objectUrl;
+            this.lastObjectUrl = objectUrl;
+
+            const START_BYTES_THRESHOLD = 32 * 1024;
+            const START_BUFFER_SECONDS = 0.5;
+            const TRIM_TRIGGER_SECONDS = 35;
+            const KEEP_BACK_BUFFER_SECONDS = 30;
+            const MAX_PENDING_BYTES = 2 * 1024 * 1024;
+
+            let sourceBuffer = null;
+            let pendingChunks = [];
+            let pendingBytes = 0;
+            let totalAppendedBytes = 0;
+            let playStarted = false;
+            let lastTrimTime = 0;
+            let readFinished = false;
+            let fellBackToNative = false;
+
+            const fallbackToNative = () => {
+                if (fellBackToNative || isStale()) return;
+                fellBackToNative = true;
+                this.playNativeDirectStream(streamUrl, station, generation);
+            };
+
+            const triggerFastStartPlay = () => {
+                if (playStarted || isStale()) return;
+                const active = playlistManager;
+                if (!active || !active.userWantsPlay) return;
+                let hasEnoughTime = false;
+                try {
+                    if (sourceBuffer && sourceBuffer.buffered.length > 0) {
+                        const start = sourceBuffer.buffered.start(0);
+                        const end = sourceBuffer.buffered.end(0);
+                        hasEnoughTime = (end - start) >= START_BUFFER_SECONDS;
+                    }
+                } catch (_) {}
+
+                if (totalAppendedBytes >= START_BYTES_THRESHOLD || hasEnoughTime) {
+                    playStarted = true;
+                    if (session.startTimer) {
+                        clearTimeout(session.startTimer);
+                        session.startTimer = null;
+                    }
+                    active.player.play().catch(err => {
+                        const current = playlistManager;
+                        if (err?.name !== 'AbortError' && current && generation === current.selectionGeneration && !current.mseSession?.suspended) {
+                            current.handleStreamFailure(station, generation);
+                        }
+                    });
+                }
+            };
+
+            const flushQueue = () => {
+                if (isStale() || !sourceBuffer || sourceBuffer.updating || mediaSource.readyState !== 'open') {
+                    return;
+                }
+
+                // Periodically trim behind the playhead so long listening keeps memory flat
+                const now = Date.now();
+                if (now - lastTrimTime > 5000 && sourceBuffer.buffered.length > 0) {
+                    try {
+                        const active = playlistManager;
+                        const currentTime = active ? (active.player.currentTime || 0) : 0;
+                        const start = sourceBuffer.buffered.start(0);
+                        if (currentTime - start > TRIM_TRIGGER_SECONDS) {
+                            lastTrimTime = now;
+                            sourceBuffer.remove(start, Math.max(start, currentTime - KEEP_BACK_BUFFER_SECONDS));
+                            return;
+                        }
+                    } catch (_) {}
+                }
+
+                if (pendingChunks.length === 0) {
+                    if (readFinished && mediaSource.readyState === 'open') {
+                        try { mediaSource.endOfStream(); } catch (_) {}
+                    }
+                    return;
+                }
+
+                // Merge queued chunks into one append for fewer SourceBuffer transactions
+                let chunk;
+                if (pendingChunks.length === 1) {
+                    chunk = pendingChunks.shift();
+                    pendingBytes = 0;
+                } else {
+                    chunk = new Uint8Array(pendingBytes);
+                    let offset = 0;
+                    for (const part of pendingChunks) {
+                        chunk.set(part, offset);
+                        offset += part.byteLength;
+                    }
+                    pendingChunks = [];
+                    pendingBytes = 0;
+                }
+
+                try {
+                    sourceBuffer.appendBuffer(chunk);
+                    totalAppendedBytes += chunk.byteLength;
+                } catch (err) {
+                    if (err?.name === 'QuotaExceededError' && sourceBuffer.buffered.length > 0) {
+                        pendingChunks.unshift(chunk);
+                        pendingBytes += chunk.byteLength;
+                        try {
+                            const active = playlistManager;
+                            const currentTime = active ? (active.player.currentTime || 0) : 0;
+                            const start = sourceBuffer.buffered.start(0);
+                            const removeEnd = Math.max(start + 1, currentTime - 10);
+                            if (removeEnd > start) {
+                                lastTrimTime = now;
+                                sourceBuffer.remove(start, removeEnd);
+                                return;
+                            }
+                        } catch (_) {}
+                    }
+                    fallbackToNative();
+                }
+            };
+
+            mediaSource.addEventListener('sourceopen', async () => {
+                if (isStale()) return;
+                try {
+                    sourceBuffer = mediaSource.addSourceBuffer(mimeType);
+                    sourceBuffer.mode = 'sequence';
+                } catch (_) {
+                    fallbackToNative();
+                    return;
+                }
+
+                sourceBuffer.addEventListener('updateend', () => {
+                    if (isStale()) return;
+                    triggerFastStartPlay();
+                    flushQueue();
+                });
+
+                // Safety trigger for very slow streams that already received valid audio frames
+                session.startTimer = setTimeout(() => {
+                    session.startTimer = null;
+                    if (!playStarted && !isStale() && totalAppendedBytes > 0) {
+                        try {
+                            if (sourceBuffer && sourceBuffer.buffered.length > 0 && sourceBuffer.buffered.end(0) > sourceBuffer.buffered.start(0)) {
+                                playStarted = true;
+                                playlistManager?.player.play().catch(err => {
+                                    const current = playlistManager;
+                                    if (err?.name !== 'AbortError' && current && generation === current.selectionGeneration && !current.mseSession?.suspended) {
+                                        current.handleStreamFailure(station, generation);
+                                    }
+                                });
+                            }
+                        } catch (_) {}
+                    }
+                }, 1500);
+
+                const reader = res.body.getReader();
+                session.reader = reader;
+
+                try {
+                    while (!isStale()) {
+                        const { value, done } = await reader.read();
+                        if (isStale()) break;
+                        if (done) {
+                            readFinished = true;
+                            flushQueue();
+                            break;
+                        }
+                        if (value && value.byteLength > 0) {
+                            if (pendingBytes + value.byteLength > MAX_PENDING_BYTES) {
+                                pendingChunks = [];
+                                pendingBytes = 0;
+                            }
+                            pendingChunks.push(value);
+                            pendingBytes += value.byteLength;
+                            flushQueue();
+                        }
+                    }
+                } catch (_) {
+                    if (!isStale() && !playStarted) {
+                        fallbackToNative();
+                    } else if (!isStale()) {
+                        readFinished = true;
+                        flushQueue();
+                    }
+                }
+            }, { once: true });
+
+            this.player.preload = 'auto';
+            this.player.src = objectUrl;
         }
 
         playPause() {
             if (!video.paused) {
                 this.userWantsPlay = false;
                 video.pause();
+                this.suspendMseSession();
                 this.syncMediaPlaybackState();
                 togglePlayPause();
                 return;
             }
 
             this.userWantsPlay = true;
-            if ((!this.hasLoadedStream || this.lastLoadFailed || !video.getAttribute('src')) && !this.hls && this.currentStationId) {
+            if ((!this.hasLoadedStream || this.lastLoadFailed || this.mseNeedsReload || !video.getAttribute('src')) && !this.hls && this.currentStationId) {
                 this.setTrack(this.currentStationId);
                 return;
             }
@@ -1531,6 +1862,9 @@ document.addEventListener('DOMContentLoaded', function () {
     video.addEventListener('pause', () => {
         togglePlayPause();
         if (playlistManager) {
+            if (!playlistManager.isSwitchingStream) {
+                playlistManager.suspendMseSession();
+            }
             playlistManager.syncMediaPlaybackState();
         } else if ('mediaSession' in navigator) {
             navigator.mediaSession.playbackState = 'paused';

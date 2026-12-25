@@ -289,7 +289,8 @@ background-color: #ffcc00;
   color: rgba(230, 237, 243, 0.72);
 }
 
-video{
+video,
+audio {
 display: none;
 }
   
