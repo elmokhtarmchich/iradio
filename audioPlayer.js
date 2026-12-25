@@ -249,7 +249,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (lastAnchor?.closest('li')) {
                     lastAnchor.closest('li').classList.add('current-video');
                 }
-                playlistManager.syncActiveStationWithUi(lastStation);
+                playlistManager.syncActiveStationWithUi(lastStation, { deferMetadataMs: 0, skipMetadataFetch: true });
             } else if (playlistManager) {
                 const firstId = playlistManager.stationIds[0];
                 if (firstId && stationLookup.has(firstId)) {
@@ -654,16 +654,8 @@ document.addEventListener('DOMContentLoaded', function () {
             this.lastLoadFailed = false;
             this.isSwitchingStream = false;
             this.userWantsPlay = false;
-            this.connectTimer = null;
-            this.retryTimer = null;
-            this.keepAliveReleaseTimer = null;
-            this.currentRetryCount = 0;
             this.lastSyncedGeneration = -1;
             this.failedGeneration = -1;
-            this.failedStationIds = new Set();
-            this.navDirection = 0;
-            this.consecutiveAutoSkips = 0;
-            this.keepAliveAudio = this.createSilentKeepAliveAudio();
 
             this.attachEventListeners();
             this.length = document.querySelectorAll(`#${this.playlistId} li`).length;
@@ -671,158 +663,45 @@ document.addEventListener('DOMContentLoaded', function () {
 
             this.refreshStationIdIndex();
 
-            this.player.addEventListener('error', () => {
-                // Ignore intentional empty-src resets while switching stations
-                if (this.isSwitchingStream || (!this.player.getAttribute('src') && !this.player.currentSrc)) {
-                    return;
-                }
-                this.handleStreamFailure(this.currentStation, this.selectionGeneration, 'media-error');
-            });
+            if (!this.player.hasAttribute('data-player-listeners-attached')) {
+                this.player.addEventListener('error', () => {
+                    const active = playlistManager;
+                    if (!active) return;
+                    // Ignore intentional empty-src resets while switching stations
+                    if (active.isSwitchingStream || (!active.player.getAttribute('src') && !active.player.currentSrc)) {
+                        return;
+                    }
+                    active.handleStreamFailure(active.currentStation, active.selectionGeneration);
+                });
 
-            this.player.addEventListener('playing', () => {
-                this.clearConnectTimer();
-                this.clearRetryTimer();
-                this.lastLoadFailed = false;
-                this.currentRetryCount = 0;
-                this.consecutiveAutoSkips = 0;
-                this.navDirection = 0;
-                this.isSwitchingStream = false;
-                if (this.currentStationId) {
-                    this.failedStationIds.delete(Number(this.currentStationId));
-                }
-                this.stopKeepAlive();
-                this.syncMediaPlaybackState();
-                togglePlayPause();
-            });
+                this.player.addEventListener('playing', () => {
+                    const active = playlistManager;
+                    if (!active) return;
+                    active.lastLoadFailed = false;
+                    active.isSwitchingStream = false;
+                    active.syncMediaPlaybackState();
+                    togglePlayPause();
+                    if (active.pendingNowPlayingStation && active.pendingNowPlayingGeneration === active.selectionGeneration) {
+                        const pendingStation = active.pendingNowPlayingStation;
+                        const pendingGen = active.pendingNowPlayingGeneration;
+                        active.clearPendingNowPlayingTimer();
+                        active.pendingNowPlayingStation = null;
+                        active.fetchAndApplyNowPlaying(pendingStation, pendingGen);
+                    }
+                });
 
-            this.player.addEventListener('canplay', () => {
-                this.clearConnectTimer();
-                if (!this.player.paused) {
-                    this.lastLoadFailed = false;
-                    this.stopKeepAlive();
-                }
-            });
+                this.player.addEventListener('canplay', () => {
+                    const active = playlistManager;
+                    if (!active) return;
+                    if (!active.player.paused) {
+                        active.lastLoadFailed = false;
+                    }
+                });
 
-            window.addEventListener('online', () => {
-                if (this.userWantsPlay && this.lastLoadFailed && this.currentStationId) {
-                    this.currentRetryCount = 0;
-                    this.setTrack(this.currentStationId, { isRetry: true });
-                }
-            });
+                this.player.setAttribute('data-player-listeners-attached', 'true');
+            }
 
             this.registerMediaSessionHandlers();
-        }
-
-        createSilentKeepAliveAudio() {
-            try {
-                // Tiny valid 1-second 8kHz mono 8-bit unsigned PCM WAV (value 128 = exact silence)
-                const sampleRate = 8000;
-                const numSamples = 8000;
-                const buffer = new ArrayBuffer(44 + numSamples);
-                const view = new DataView(buffer);
-                const writeStr = (offset, str) => {
-                    for (let i = 0; i < str.length; i++) {
-                        view.setUint8(offset + i, str.charCodeAt(i));
-                    }
-                };
-                writeStr(0, 'RIFF');
-                view.setUint32(4, 36 + numSamples, true);
-                writeStr(8, 'WAVE');
-                writeStr(12, 'fmt ');
-                view.setUint32(16, 16, true);
-                view.setUint16(20, 1, true); // PCM
-                view.setUint16(22, 1, true); // mono
-                view.setUint32(24, sampleRate, true);
-                view.setUint32(28, sampleRate, true);
-                view.setUint16(32, 1, true);
-                view.setUint16(34, 8, true);
-                writeStr(36, 'data');
-                view.setUint32(40, numSamples, true);
-                new Uint8Array(buffer, 44).fill(128);
-
-                const blob = new Blob([buffer], { type: 'audio/wav' });
-                const audio = new Audio();
-                audio.src = URL.createObjectURL(blob);
-                audio.loop = true;
-                audio.preload = 'auto';
-                audio.playsInline = true;
-                audio.muted = false;
-                audio.volume = 1;
-                audio.setAttribute('aria-hidden', 'true');
-                return audio;
-            } catch (err) {
-                console.warn('Could not initialize silent keep-alive audio:', err);
-                return null;
-            }
-        }
-
-        startKeepAlive(releaseAfterMs = 0) {
-            if (!this.keepAliveAudio || !this.userWantsPlay) return;
-            this.clearKeepAliveReleaseTimer();
-            if (this.keepAliveAudio.paused) {
-                const p = this.keepAliveAudio.play();
-                if (p && typeof p.catch === 'function') {
-                    p.catch(() => {});
-                }
-            }
-            if ('mediaSession' in navigator) {
-                try {
-                    navigator.mediaSession.playbackState = 'playing';
-                } catch (_) {}
-            }
-            if (releaseAfterMs > 0) {
-                this.keepAliveReleaseTimer = setTimeout(() => {
-                    if (this.lastLoadFailed && this.player.paused) {
-                        this.stopKeepAlive();
-                        if ('mediaSession' in navigator) {
-                            try {
-                                navigator.mediaSession.playbackState = 'paused';
-                            } catch (_) {}
-                        }
-                    }
-                }, releaseAfterMs);
-            }
-        }
-
-        stopKeepAlive() {
-            this.clearKeepAliveReleaseTimer();
-            if (this.keepAliveAudio && !this.keepAliveAudio.paused) {
-                try {
-                    this.keepAliveAudio.pause();
-                } catch (_) {}
-            }
-        }
-
-        clearKeepAliveReleaseTimer() {
-            if (this.keepAliveReleaseTimer) {
-                clearTimeout(this.keepAliveReleaseTimer);
-                this.keepAliveReleaseTimer = null;
-            }
-        }
-
-        clearConnectTimer() {
-            if (this.connectTimer) {
-                clearTimeout(this.connectTimer);
-                this.connectTimer = null;
-            }
-        }
-
-        clearRetryTimer() {
-            if (this.retryTimer) {
-                clearTimeout(this.retryTimer);
-                this.retryTimer = null;
-            }
-        }
-
-        armConnectTimeout(station, generation, timeoutMs = 12000) {
-            this.clearConnectTimer();
-            this.connectTimer = setTimeout(() => {
-                this.connectTimer = null;
-                if (generation !== this.selectionGeneration || !this.userWantsPlay) return;
-                if (this.player.paused || this.player.readyState < 2) {
-                    this.handleStreamFailure(station, generation, 'timeout');
-                }
-            }, timeoutMs);
         }
 
         buildArtworkList(rawSrc) {
@@ -872,110 +751,49 @@ document.addEventListener('DOMContentLoaded', function () {
             bind('nexttrack', () => this.nextTrack());
             bind('play', () => {
                 this.userWantsPlay = true;
-                if (!this.hasLoadedStream || this.lastLoadFailed || !this.player.getAttribute('src')) {
+                if ((!this.hasLoadedStream || this.lastLoadFailed || !this.player.getAttribute('src')) && !this.hls) {
                     if (this.currentStationId) {
-                        this.setTrack(this.currentStationId, { isRetry: true });
+                        this.setTrack(this.currentStationId);
                     }
                     return;
                 }
-                this.startKeepAlive();
-                this.player.play().catch(() => {
-                    this.handleStreamFailure(this.currentStation, this.selectionGeneration, 'play-rejected');
+                this.player.play().catch(err => {
+                    if (err?.name !== 'AbortError') {
+                        this.handleStreamFailure(this.currentStation, this.selectionGeneration);
+                    }
                 });
                 this.syncMediaPlaybackState();
                 togglePlayPause();
             });
             bind('pause', () => {
                 this.userWantsPlay = false;
-                this.clearConnectTimer();
-                this.clearRetryTimer();
-                this.stopKeepAlive();
                 this.player.pause();
                 this.syncMediaPlaybackState();
                 togglePlayPause();
             });
             bind('stop', () => {
                 this.userWantsPlay = false;
-                this.clearConnectTimer();
-                this.clearRetryTimer();
-                this.stopKeepAlive();
                 this.player.pause();
                 this.syncMediaPlaybackState();
                 togglePlayPause();
             });
         }
 
-        handleStreamFailure(station, generation, reason = 'error') {
+        handleStreamFailure(station, generation) {
             if (generation !== this.selectionGeneration) return;
             // Deduplicate simultaneous <video error> + play() rejection for the same selection
             if (this.failedGeneration === generation) return;
             this.failedGeneration = generation;
-            this.clearConnectTimer();
-            this.clearRetryTimer();
             this.isSwitchingStream = false;
+            this.clearPendingNowPlayingTimer();
+            this.pendingNowPlayingStation = null;
+            this.pendingNowPlayingGeneration = -1;
 
             const activeStation = station || this.currentStation;
             const stationName = activeStation?.title || 'Station';
 
-            // One quick silent retry for transient hiccups on direct selection (skip retry when auto-skipping via Next/Prev)
-            if (
-                this.userWantsPlay &&
-                navigator.onLine !== false &&
-                this.navDirection === 0 &&
-                this.currentRetryCount < 1 &&
-                (reason === 'media-error' || reason === 'timeout' || reason === 'hls-fatal') &&
-                activeStation?.id
-            ) {
-                this.currentRetryCount++;
-                this.startKeepAlive(90000);
-                this.retryTimer = setTimeout(() => {
-                    this.retryTimer = null;
-                    if (generation === this.selectionGeneration && this.userWantsPlay) {
-                        this.setTrack(activeStation.id, { isRetry: true, preserveRetryCount: true });
-                    }
-                }, 1200);
-                return;
-            }
-
-            if (activeStation?.id) {
-                this.failedStationIds.add(Number(activeStation.id));
-            }
-
-            // When navigating via Next/Prev, auto-skip dead channels (capped to avoid infinite loops)
-            const allPlayable = this.getNavigableStationIds();
-            const maxAutoSkips = Math.min(18, Math.max(1, allPlayable.length - 1));
-            const hasWorkingCandidate = allPlayable.some(id => !this.failedStationIds.has(id));
-            if (
-                this.navDirection !== 0 &&
-                this.userWantsPlay &&
-                navigator.onLine !== false &&
-                hasWorkingCandidate &&
-                this.consecutiveAutoSkips < maxAutoSkips
-            ) {
-                const skipDirection = this.navDirection;
-                this.consecutiveAutoSkips++;
-                this.startKeepAlive(90000);
-                notifyPlayerWarning(
-                    tr('toast.stream_skipped', `"${stationName}" is unavailable — skipped to the next station.`, { name: stationName })
-                );
-                this.retryTimer = setTimeout(() => {
-                    this.retryTimer = null;
-                    if (generation === this.selectionGeneration && this.userWantsPlay) {
-                        this.stepTrack(skipDirection, { isAutoSkip: true });
-                    }
-                }, 180);
-                return;
-            }
-
-            this.navDirection = 0;
-            this.consecutiveAutoSkips = 0;
             this.lastLoadFailed = true;
             this.player.dispatchEvent(new CustomEvent('streamerror'));
-
-            // Keep the OS/phone MediaSession player visible & responsive for 90s so Next/Prev keep working
-            if (this.userWantsPlay) {
-                this.startKeepAlive(90000);
-            }
 
             const failedHint = tr('player.stream_failed_hint', 'Stream unavailable · Tap Next/Prev or Play to retry');
             this.applySongTitleText(failedHint, false, failedHint);
@@ -1033,7 +851,14 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
 
-        syncActiveStationWithUi(station) {
+        clearPendingNowPlayingTimer() {
+            if (this.nowPlayingDelayTimer) {
+                clearTimeout(this.nowPlayingDelayTimer);
+                this.nowPlayingDelayTimer = null;
+            }
+        }
+
+        syncActiveStationWithUi(station, options = {}) {
             if (!station) return;
 
             this.currentStation = station;
@@ -1065,7 +890,30 @@ document.addEventListener('DOMContentLoaded', function () {
             this.applyMediaSessionMetadata(stationTitle, categoryText, station.imageUrl);
             this.lastSyncedGeneration = this.selectionGeneration;
 
-            this.fetchAndApplyNowPlaying(station, this.selectionGeneration);
+            const fallbackText = this.getStationFallbackSubtitle(station);
+            this.applySongTitleText(fallbackText, false, fallbackText);
+
+            this.clearPendingNowPlayingTimer();
+            this.pendingNowPlayingStation = null;
+            this.pendingNowPlayingGeneration = -1;
+
+            if (!options.skipMetadataFetch) {
+                const expectedGen = this.selectionGeneration;
+                this.pendingNowPlayingStation = station;
+                this.pendingNowPlayingGeneration = expectedGen;
+                this.nowPlayingDelayTimer = setTimeout(() => {
+                    this.nowPlayingDelayTimer = null;
+                    if (
+                        this.pendingNowPlayingStation === station &&
+                        this.pendingNowPlayingGeneration === expectedGen &&
+                        expectedGen === this.selectionGeneration &&
+                        this.currentStationId === station.id
+                    ) {
+                        this.pendingNowPlayingStation = null;
+                        this.fetchAndApplyNowPlaying(station, expectedGen);
+                    }
+                }, 1500);
+            }
             this.startNowPlayingPolling(station);
         }
 
@@ -1353,107 +1201,62 @@ document.addEventListener('DOMContentLoaded', function () {
         syncMediaPlaybackState() {
             if (!('mediaSession' in navigator)) return;
             try {
-                const keepAliveRunning = this.keepAliveAudio && !this.keepAliveAudio.paused;
-                navigator.mediaSession.playbackState = (!video.paused || keepAliveRunning) ? 'playing' : 'paused';
+                navigator.mediaSession.playbackState = !video.paused ? 'playing' : 'paused';
             } catch (_) {}
         }
 
-        async diagnoseProxySource(station, streamUrl, generation) {
-            const endpointSummary = {
-                stationId: station?.id ?? null,
-                stationTitle: station?.title ?? 'Unknown station',
-                requestedUrl: streamUrl,
-                timestamp: new Date().toISOString(),
-                expectedProxyOrWorker: Boolean(
-                    streamUrl && (
-                        streamUrl.includes('proxy.iradio.ma') ||
-                        streamUrl.includes('.workers.dev')
-                    )
-                )
-            };
-
-            console.group(`[Station source diagnostics] ${station?.title ?? 'Unknown'} (${station?.id ?? 'n/a'})`);
-            console.info('[Source candidate]', endpointSummary);
-
+        async resolveProxyStream(streamUrl) {
             const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 8000);
-
+            const timeoutId = setTimeout(() => controller.abort(), 6000);
             try {
                 const res = await fetch(streamUrl, { method: 'GET', signal: controller.signal });
-                const contentType = res.headers.get('content-type') || 'unknown';
-                const normalizedType = contentType.toLowerCase();
+                if (!res.ok) {
+                    return { ok: false, streamUrl, isHls: false };
+                }
+                const contentType = (res.headers.get('content-type') || '').toLowerCase();
+                const isDirectBinaryMedia =
+                    contentType.includes('audio') ||
+                    contentType.includes('video') ||
+                    contentType.includes('application/octet-stream');
 
-                // Never buffer an infinite live audio/video stream into memory via res.text()
-                const isDirectBinaryMedia = normalizedType.includes('audio') || normalizedType.includes('video') || normalizedType.includes('application/octet-stream');
-                let body = '';
                 if (isDirectBinaryMedia) {
                     try { await res.body?.cancel(); } catch (_) {}
-                } else {
-                    body = await res.text();
+                    return { ok: true, streamUrl, isHls: false };
                 }
 
-                endpointSummary.httpStatus = `${res.status} ${res.statusText}`;
-                endpointSummary.contentType = contentType;
-                endpointSummary.bodyLength = body.length;
-                endpointSummary.preview = body.slice(0, 80);
-
-                if (res.ok) {
-                    console.info('[Source reached]', `${station?.title ?? 'Station'} reached ${streamUrl} => ${res.status} ${res.statusText} (${contentType})`, endpointSummary);
-                } else {
-                    console.warn('[Source did not reach]', `${station?.title ?? 'Station'} failed ${streamUrl} => ${res.status} ${res.statusText} (${contentType})`, endpointSummary);
+                const text = (await res.text()).trim();
+                if (text.startsWith('http://') || text.startsWith('https://')) {
+                    return { ok: true, streamUrl: normalizeSafeAssetOrStreamUrl(text, streamUrl), isHls: false };
                 }
-
-                if (generation !== this.selectionGeneration) {
-                    console.warn('[Source diagnostics ignored] a newer station selection is already active; this response is stale.', { generation, activeGeneration: this.selectionGeneration });
+                if (text.startsWith('#EXTM3U') || contentType.includes('mpegurl')) {
+                    return { ok: true, streamUrl, isHls: true };
                 }
-
-                console.groupEnd();
-                return { res, contentType, text: body, isDirectBinaryMedia };
-            } catch (error) {
-                endpointSummary.error = error?.message ?? String(error);
-                console.warn('[Source diagnostics failed]', `${station?.title ?? 'Station'} source probe threw for ${streamUrl}`, endpointSummary);
-                console.groupEnd();
-                throw error;
+                return { ok: false, streamUrl, isHls: false };
             } finally {
                 clearTimeout(timeoutId);
             }
         }
 
-        async setTrack(stationId, options = {}) {
+        async setTrack(stationId) {
             const generation = ++this.selectionGeneration;
             this.failedGeneration = -1;
             const normalizedStationId = Number(stationId);
 
             if (!Number.isInteger(normalizedStationId) || normalizedStationId <= 0) {
-                console.warn('Invalid station id requested for playback:', stationId);
                 return;
             }
 
             const station = stationLookup.get(normalizedStationId) || allStations.find(s => s.id === normalizedStationId);
             if (!station) {
-                console.warn('Station metadata can not be resolved for station id:', normalizedStationId);
                 return;
             }
 
             const anchor = document.querySelector(`#${this.playlistId} li a[data-id="${normalizedStationId}"]`);
             const newTrack = anchor ? anchor.closest('li') : null;
 
-            this.clearConnectTimer();
-            this.clearRetryTimer();
-            if (!options.preserveRetryCount) {
-                this.currentRetryCount = 0;
-            }
-            if (!options.isNav) {
-                this.navDirection = 0;
-                this.consecutiveAutoSkips = 0;
-            }
-
             this.userWantsPlay = true;
             this.lastLoadFailed = false;
             this.isSwitchingStream = true;
-
-            // Keep OS/phone MediaSession player alive during the transition between stations
-            this.startKeepAlive();
 
             this.currentStation = station;
             this.currentStationId = station.id;
@@ -1470,7 +1273,7 @@ document.addEventListener('DOMContentLoaded', function () {
             this.hasLoadedStream = true;
             saveLastStationId(station.id);
 
-            let trackHref = anchor ? anchor.getAttribute('href') : normalizeSafeAssetOrStreamUrl(station.streamUrl, '');
+            const trackHref = anchor ? anchor.getAttribute('href') : normalizeSafeAssetOrStreamUrl(station.streamUrl, '');
             const ext = (trackHref || '').split('.').pop().split('?')[0].toLowerCase();
 
             if (this.hls) {
@@ -1481,19 +1284,8 @@ document.addEventListener('DOMContentLoaded', function () {
             if (this.lastObjectUrl) {
                 try {
                     URL.revokeObjectURL(this.lastObjectUrl);
-                } catch (error) {
-                    console.warn('Could not revoke a previous object URL.', error);
-                }
+                } catch (_) {}
                 this.lastObjectUrl = null;
-            }
-
-            this.player.pause();
-            this.player.removeAttribute('src');
-            this.player.load();
-
-            if (generation !== this.selectionGeneration) {
-                console.warn('Ignoring stale station selection because a newer station selection has already been requested.');
-                return;
             }
 
             document.querySelectorAll(`.${this.currentClass}`).forEach(el => el.classList.remove(this.currentClass));
@@ -1508,92 +1300,55 @@ document.addEventListener('DOMContentLoaded', function () {
 
             let streamUrl = (trackHref || '').split('#')[0];
             if (!streamUrl) {
-                this.handleStreamFailure(station, generation, 'missing-url');
+                this.player.pause();
+                this.player.removeAttribute('src');
+                this.handleStreamFailure(station, generation);
                 return;
             }
+
             let proxyPlaylistDetected = false;
-
             if (streamUrl.includes('proxy.iradio.ma') || streamUrl.includes('.workers.dev')) {
-                const isProxyHlsPlaylistStation = streamUrl.includes('proxy.iradio.ma') && (streamUrl.includes('/live') || streamUrl.includes('/radio2m'));
-
-                if (isProxyHlsPlaylistStation) {
+                const isProxyHlsDirect = streamUrl.includes('proxy.iradio.ma') && (streamUrl.includes('/live') || streamUrl.includes('/radio2m'));
+                if (isProxyHlsDirect) {
                     proxyPlaylistDetected = true;
-                    console.info('[Proxy HLS direct handoff] keeping the radio proxy source as the HLS source contract.', {
-                        stationId: station.id,
-                        stationTitle: station.title,
-                        streamUrl,
-                        reason: 'HLS content type known from the station contract; browser can resolve that source directly'
-                    });
                 } else {
                     try {
-                        const { res, contentType, text, isDirectBinaryMedia } = await this.diagnoseProxySource(station, streamUrl, generation);
-
-                        if (generation !== this.selectionGeneration) {
-                            console.warn('Ignoring stale proxy stream response for station selection.', generation, this.selectionGeneration);
+                        const resolved = await this.resolveProxyStream(streamUrl);
+                        if (generation !== this.selectionGeneration) return;
+                        if (!resolved.ok) {
+                            this.player.pause();
+                            this.player.removeAttribute('src');
+                            this.handleStreamFailure(station, generation);
                             return;
                         }
-
-                        if (!res.ok) {
-                            this.handleStreamFailure(station, generation, 'proxy-http-error');
-                            return;
-                        }
-
-                        const normalizedContentType = (contentType || '').toLowerCase();
-                        const bodyLooksLikePlaylist = typeof text === 'string' && text.trim().startsWith('#EXTM3U');
-                        const contentTypeLooksLikePlaylist = normalizedContentType.includes('mpegurl') || normalizedContentType.includes('x-mpegurl') || normalizedContentType.includes('application/vnd.apple.mpegurl');
-
-                        if (!isDirectBinaryMedia && (text.startsWith('http://') || text.startsWith('https://'))) {
-                            streamUrl = normalizeSafeAssetOrStreamUrl(text.trim(), streamUrl);
-                        } else if (bodyLooksLikePlaylist || contentTypeLooksLikePlaylist) {
-                            proxyPlaylistDetected = true;
-                            console.info('[HLS proxy playlist] preserving direct HLS source URL instead of wrapping proxy body as a blob source.', {
-                                stationId: station.id,
-                                stationTitle: station.title,
-                                proxyUrl: streamUrl,
-                                contentType,
-                                bodyLength: text.length,
-                                bodyPreview: text.slice(0, 80)
-                            });
-                        } else if (isDirectBinaryMedia) {
-                            // Stream directly from the URL so the browser plays live bytes without buffering infinitely
-                            console.info('[Direct media response] passing live proxy stream URL directly to player.', {
-                                stationId: station.id,
-                                stationTitle: station.title,
-                                contentType
-                            });
-                        } else {
-                            this.handleStreamFailure(station, generation, 'invalid-proxy-format');
-                            return;
-                        }
+                        streamUrl = resolved.streamUrl;
+                        proxyPlaylistDetected = resolved.isHls;
                     } catch (err) {
-                        console.warn('Error fetching proxy/worker tokenized stream:', err);
-                        this.handleStreamFailure(station, generation, err?.name === 'AbortError' ? 'timeout' : 'proxy-error');
+                        if (generation !== this.selectionGeneration) return;
+                        console.warn('Could not resolve proxy stream for:', station.title, err?.message || err);
+                        this.player.pause();
+                        this.player.removeAttribute('src');
+                        this.handleStreamFailure(station, generation);
                         return;
                     }
                 }
             }
 
-            if (generation !== this.selectionGeneration) {
-                console.warn('Stopping stale station stream handoff before src activation.');
-                return;
-            }
+            if (generation !== this.selectionGeneration) return;
 
             this.isSwitchingStream = false;
-            this.armConnectTimeout(station, generation, 12000);
 
-            let isHls = streamUrl.match(/\.m3u8(\?|$)/i) || streamUrl.match(/\.m3u(\?|$)/i) || (streamUrl.startsWith('blob:') && (ext === 'm3u8' || ext === 'm3u')) || streamUrl.includes('playlist?id=') || proxyPlaylistDetected || streamUrl.includes('proxy.iradio.ma/radio2m/live');
-            console.info('[HLS source branch decision]', {
-                station: station.title,
-                stationId: station.id,
-                streamUrl,
-                isHls,
-                hlsSupported: Boolean(typeof Hls !== 'undefined' && Hls.isSupported && Hls.isSupported()),
-                canPlayMpegUrl: Boolean(this.player.canPlayType('application/vnd.apple.mpegurl')),
-                canPlayXMime: Boolean(this.player.canPlayType('application/x-mpegurl'))
-            });
+            const isHls = Boolean(
+                streamUrl.match(/\.m3u8(\?|$)/i) ||
+                streamUrl.match(/\.m3u(\?|$)/i) ||
+                (streamUrl.startsWith('blob:') && (ext === 'm3u8' || ext === 'm3u')) ||
+                streamUrl.includes('playlist?id=') ||
+                proxyPlaylistDetected
+            );
 
             if (typeof Hls !== 'undefined' && Hls.isSupported() && isHls) {
-                console.info('[HLS branch selected] handing stream through Hls.js', { station: station.title, streamUrl });
+                this.player.pause();
+                this.player.removeAttribute('src');
                 this.hls = new Hls({
                     enableWorker: true,
                     backBufferLength: 30,
@@ -1601,50 +1356,19 @@ document.addEventListener('DOMContentLoaded', function () {
                 });
                 let mediaRecoveryAttempts = 0;
                 let networkRecoveryAttempts = 0;
-
                 this.hls.on(Hls.Events.ERROR, (event, data) => {
-                    if (generation !== this.selectionGeneration) return;
-                    if (!data?.fatal) {
-                        console.debug('[HLS.js recoverable event]', {
-                            station: station.title,
-                            stationId: station.id,
-                            type: data?.type,
-                            details: data?.details
-                        });
-                        return;
-                    }
-
+                    if (generation !== this.selectionGeneration || !data?.fatal) return;
                     if (data.type === Hls.ErrorTypes.MEDIA_ERROR && mediaRecoveryAttempts < 2) {
                         mediaRecoveryAttempts++;
-                        console.warn('[HLS.js media recovery]', {
-                            station: station.title,
-                            details: data?.details,
-                            attempt: mediaRecoveryAttempts
-                        });
                         this.hls?.recoverMediaError();
                         return;
                     }
-
                     if (data.type === Hls.ErrorTypes.NETWORK_ERROR && networkRecoveryAttempts < 1) {
                         networkRecoveryAttempts++;
-                        console.warn('[HLS.js network recovery]', {
-                            station: station.title,
-                            details: data?.details
-                        });
                         this.hls?.startLoad();
                         return;
                     }
-
-                    console.warn('[HLS.js fatal error]', {
-                        station: station.title,
-                        stationId: station.id,
-                        type: data?.type,
-                        details: data?.details,
-                        url: data?.url,
-                        response: data?.response,
-                        err: data?.err?.message || data?.err || null
-                    });
-                    this.handleStreamFailure(station, generation, 'hls-fatal');
+                    this.handleStreamFailure(station, generation);
                 });
                 this.hls.loadSource(streamUrl);
                 this.hls.attachMedia(this.player);
@@ -1652,33 +1376,24 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (generation !== this.selectionGeneration) return;
                     this.player.play().catch(err => {
                         if (err?.name !== 'AbortError' && generation === this.selectionGeneration) {
-                            this.handleStreamFailure(station, generation, 'hls-play-rejected');
+                            this.handleStreamFailure(station, generation);
                         }
                     });
                 });
             } else if ((this.player.canPlayType('application/vnd.apple.mpegurl') || this.player.canPlayType('application/x-mpegurl')) && isHls) {
-                console.info('[Native HLS branch selected]', { station: station.title, streamUrl });
                 this.player.src = streamUrl;
-                this.player.addEventListener('loadedmetadata', () => {
-                    if (generation !== this.selectionGeneration) return;
-                    this.player.play().catch(err => {
-                        if (err?.name !== 'AbortError' && generation === this.selectionGeneration) {
-                            this.handleStreamFailure(station, generation, 'native-hls-play-rejected');
-                        }
-                    });
-                }, { once: true });
-            } else {
-                console.warn('[Direct source branch selected] Video element receives a direct source fallback.', {
-                    station: station.title,
-                    streamUrl,
-                    isHls,
-                    hlsSupported: Boolean(typeof Hls !== 'undefined' && Hls.isSupported && Hls.isSupported())
+                this.player.play().catch(err => {
+                    if (err?.name !== 'AbortError' && generation === this.selectionGeneration) {
+                        this.handleStreamFailure(station, generation);
+                    }
                 });
+            } else {
+                this.player.preload = 'auto';
                 this.player.src = streamUrl;
                 this.player.play().catch(err => {
                     if (err?.name !== 'AbortError' && generation === this.selectionGeneration) {
                         console.warn('Playback unavailable for station:', station.title, err?.message || err);
-                        this.handleStreamFailure(station, generation, 'direct-play-rejected');
+                        this.handleStreamFailure(station, generation);
                     }
                 });
             }
@@ -1687,9 +1402,6 @@ document.addEventListener('DOMContentLoaded', function () {
         playPause() {
             if (!video.paused) {
                 this.userWantsPlay = false;
-                this.clearConnectTimer();
-                this.clearRetryTimer();
-                this.stopKeepAlive();
                 video.pause();
                 this.syncMediaPlaybackState();
                 togglePlayPause();
@@ -1697,15 +1409,14 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             this.userWantsPlay = true;
-            if ((!this.hasLoadedStream || this.lastLoadFailed || !video.getAttribute('src')) && this.currentStationId) {
-                this.setTrack(this.currentStationId, { isRetry: true });
+            if ((!this.hasLoadedStream || this.lastLoadFailed || !video.getAttribute('src')) && !this.hls && this.currentStationId) {
+                this.setTrack(this.currentStationId);
                 return;
             }
 
-            this.startKeepAlive();
             video.play().catch(err => {
                 if (err?.name !== 'AbortError') {
-                    this.handleStreamFailure(this.currentStation, this.selectionGeneration, 'play-rejected');
+                    this.handleStreamFailure(this.currentStation, this.selectionGeneration);
                 }
             });
             this.syncMediaPlaybackState();
@@ -1735,10 +1446,9 @@ document.addEventListener('DOMContentLoaded', function () {
             return playable.length ? playable : list;
         }
 
-        async stepTrack(direction, options = {}) {
+        async stepTrack(direction) {
             const navIds = this.getNavigableStationIds();
             if (!navIds.length) {
-                console.warn('Cannot navigate tracks: no playable stations available.');
                 return;
             }
 
@@ -1749,26 +1459,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 currentPos = Math.max(0, Math.min(this.lastStableTrackPos, navIds.length - 1));
             }
 
-            // Pick the next playable station in direction, skipping session-failed stations unless all failed
-            let stationId = null;
-            for (let step = 1; step <= navIds.length; step++) {
-                const candidate = navIds[(currentPos + dir * step + navIds.length * step) % navIds.length];
-                if (!this.failedStationIds.has(candidate)) {
-                    stationId = candidate;
-                    break;
-                }
-            }
-            if (!stationId) {
-                stationId = navIds[(currentPos + dir + navIds.length) % navIds.length];
-            }
-
-            this.navDirection = dir;
-            if (!options.isAutoSkip) {
-                this.consecutiveAutoSkips = 0;
-            }
-            this.userWantsPlay = true;
-            this.startKeepAlive();
-            await this.setTrack(stationId, { isNav: true });
+            const stationId = navIds[(currentPos + dir + navIds.length) % navIds.length];
+            await this.setTrack(stationId);
         }
 
         recoverFromPlaybackError() {
@@ -1831,15 +1523,10 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function togglePlayPause() {
-        if (playlistManager?.lastLoadFailed) {
+        if (playlistManager?.lastLoadFailed || video.paused) {
             playPauseBtnImg.src = './image/play.png';
-            return;
-        }
-        const keepAliveActive = Boolean(playlistManager?.keepAliveAudio && !playlistManager.keepAliveAudio.paused);
-        if (!video.paused || (playlistManager?.userWantsPlay && keepAliveActive)) {
-            playPauseBtnImg.src = './image/pause.png';
         } else {
-            playPauseBtnImg.src = './image/play.png';
+            playPauseBtnImg.src = './image/pause.png';
         }
     }
 
@@ -1853,7 +1540,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     video.addEventListener('pause', () => {
-        // Keep MediaSession playbackState aligned with silent keep-alive while transitioning or failing
         togglePlayPause();
         if (playlistManager) {
             playlistManager.syncMediaPlaybackState();

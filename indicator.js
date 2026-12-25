@@ -75,8 +75,8 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        // Live audio streams frequently stay at readyState === 3 (HAVE_FUTURE_DATA) while playing
-        if (videoPlayer.readyState >= 3) {
+        // Live audio streams can play smoothly starting at readyState === 2 (HAVE_CURRENT_DATA)
+        if (videoPlayer.readyState >= 2) {
             applyState('playing');
         } else {
             applyState('buffering');
@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     videoPlayer.addEventListener('stalled', () => {
-        if (!videoPlayer.paused && !hasError) {
+        if (!videoPlayer.paused && !hasError && videoPlayer.readyState < 3) {
             applyState('buffering');
         }
     });
@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     videoPlayer.addEventListener('canplay', () => {
         hasError = false;
-        if (!videoPlayer.paused && !videoPlayer.ended && videoPlayer.readyState >= 3) {
+        if (!videoPlayer.paused && !videoPlayer.ended && videoPlayer.readyState >= 2) {
             applyState('playing');
         }
     });
