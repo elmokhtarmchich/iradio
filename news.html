@@ -3,29 +3,28 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Morocco News — Automated Live Feed | iRadio.ma</title>
+  <title>Morocco News — Automated Live Feed | news.iradio.ma</title>
   <meta name="description" content="Latest Moroccan news automatically aggregated from trusted Arabic, French, and English sources. Filter by language, category, source, or keyword on news.iradio.ma." />
-  <meta property="og:title" content="Morocco News — iRadio.ma" />
+  <meta property="og:title" content="Morocco News — news.iradio.ma" />
   <meta property="og:description" content="Automated Moroccan news headlines across politics, economy, sports, culture, and society." />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=JetBrains+Mono:wght@400;500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link href="./nav.css?v=1" rel="stylesheet" />
-  <link href="./news-broadside.css?v=4" rel="stylesheet" />
-  <script src="./nav.js?v=1" defer></script>
-  <script src="./news.js?v=3" defer></script>
+  <link href="/news-broadside.css?v=6" rel="stylesheet" />
+  <script src="/news-nav.js?v=2" defer></script>
+  <script src="/news.js?v=4" defer></script>
 </head>
-<body class="news-broadside" data-nav-page="news">
+<body class="news-broadside" data-news-page="feed">
   <div class="nb-shell">
     <!-- Newspaper Broadside Masthead -->
     <header class="nb-header">
       <div class="nb-topline">
-        <a class="nb-topline-brand" href="index.html">
-          <span>iRadio.ma</span>
+        <a class="nb-topline-brand" href="/news.html">
+          <span>news.iradio.ma</span>
           <span aria-hidden="true">·</span>
-          <span id="news-topline-edition">news.iradio.ma</span>
+          <span id="news-topline-edition">الأرشيف المباشر</span>
         </a>
         <span class="nb-topline-accent" id="news-topline-updated" data-t="toplineFeed">تغطية RSS مباشرة</span>
       </div>
@@ -44,7 +43,7 @@
             <button type="button" class="nb-lang-btn" data-set-lang="fr">FR</button>
             <button type="button" class="nb-lang-btn" data-set-lang="en">EN</button>
           </div>
-          <a class="nb-listen-btn" href="index.html" data-t="navBack">استمع الآن ←</a>
+          <a class="nb-listen-btn" href="https://iradio.ma/" target="_blank" rel="noopener noreferrer" data-t="navBack">iRadio.ma ↗</a>
         </div>
       </div>
     </header>
@@ -93,17 +92,16 @@
       </section>
     </main>
 
-    <!-- Broadside Footer -->
+    <!-- Standalone Broadside Footer -->
     <footer class="nb-footer">
       <div id="news-footer-status">news.iradio.ma</div>
       <div class="nb-footer-links">
-        <a href="index.html" data-t="footRadio">إذاعات</a>
-        <a href="world.html" data-t="footWorld">العالم</a>
-        <a href="events.html" data-t="footEvents">فعاليات</a>
-        <a href="submit-channel.html" data-t="footSubmit">إضافة قناة</a>
-        <a href="faq.html">FAQ</a>
-        <a href="legal.html" data-t="footLegal">قانوني</a>
-        <span>© 2020–2026 iRadio.ma</span>
+        <a href="news.html" data-t="footFeed">الأخبار</a>
+        <a href="news.html#news-archive-section" data-t="footArchive">الأرشيف</a>
+        <a href="news-legal.html" data-t="footLegal">قانوني والخصوصية</a>
+        <a href="https://events.iradio.ma/" target="_blank" rel="noopener noreferrer" dir="ltr">events.iradio.ma ↗</a>
+        <a href="https://iradio.ma/" target="_blank" rel="noopener noreferrer" dir="ltr">iRadio.ma ↗</a>
+        <span dir="ltr">© 2020–2026 news.iradio.ma</span>
       </div>
     </footer>
   </div>

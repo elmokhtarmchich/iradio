@@ -2,7 +2,12 @@
   const LANG_KEY = 'iradio_lang';
   const I18N = {
     en: {
-      navBack: 'Listen Live',
+      badge: 'MA · EVENTS',
+      crumb: 'CALENDAR',
+      navBack: 'iRadio.ma ↗',
+      footList: 'List',
+      footCal: 'Calendar',
+      footLegal: 'Legal & Privacy',
       kicker: 'events.iradio.ma · Live Cultural Calendar',
       title: 'Morocco Events',
       subtitle: 'Track Morocco’s flagship festivals, concerts, film screenings, tech summits, marathons, and latest event announcements—filterable by city and category.',
@@ -16,13 +21,19 @@
       details: 'Details →',
       highlight: 'Annual Highlight',
       newsEvent: 'Event News',
-      showing: (n) => `${n} events`,
+      showing: (n) => (n === 1 ? '1 event' : `${n} events`),
       empty: 'No events matched your filters.',
       error: 'Unable to load events right now.',
-      updated: (d) => `Updated ${d}`
+      updated: (d) => `Updated ${d}`,
+      dows: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
     },
     fr: {
-      navBack: 'Écouter',
+      badge: 'MA · ÉVÉNEMENTS',
+      crumb: 'CALENDRIER',
+      navBack: 'iRadio.ma ↗',
+      footList: 'Liste',
+      footCal: 'Calendrier',
+      footLegal: 'Légal & Confidentialité',
       kicker: 'events.iradio.ma · Calendrier Culturel',
       title: 'Événements au Maroc',
       subtitle: 'Suivez les festivals, concerts, salons, marathons et annonces culturelles partout au Maroc. Filtrez par ville et catégorie.',
@@ -36,13 +47,19 @@
       details: 'Détails →',
       highlight: 'Rendez-vous annuel',
       newsEvent: 'Actu événement',
-      showing: (n) => `${n} événements`,
+      showing: (n) => (n <= 1 ? `${n} événement` : `${n} événements`),
       empty: 'Aucun événement ne correspond à vos filtres.',
       error: 'Impossible de charger les événements.',
-      updated: (d) => `Mis à jour ${d}`
+      updated: (d) => `Mis à jour ${d}`,
+      dows: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam']
     },
     ar: {
-      navBack: 'استمع الآن',
+      badge: 'المغرب · فعاليات',
+      crumb: 'التقويم',
+      navBack: 'iRadio.ma ↗',
+      footList: 'القائمة',
+      footCal: 'التقويم',
+      footLegal: 'قانوني والخصوصية',
       kicker: 'events.iradio.ma · أجندة الفعاليات',
       title: 'فعاليات المغرب',
       subtitle: 'تابع أبرز المهرجانات والحفلات والمعارض والملتقيات والأخبار الثقافية في مختلف المدن المغربية.',
@@ -59,7 +76,8 @@
       showing: (n) => `${n} فعالية`,
       empty: 'لا توجد فعاليات مطابقة للبحث.',
       error: 'تعذر تحميل الفعاليات حالياً.',
-      updated: (d) => `آخر تحديث: ${d}`
+      updated: (d) => `آخر تحديث: ${d}`,
+      dows: ['أحد', 'اثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت']
     }
   };
 
@@ -69,7 +87,7 @@
     city: 'all',
     category: 'All',
     query: '',
-    view: 'list',
+    view: new URLSearchParams(window.location.search).get('view') === 'calendar' ? 'calendar' : 'list',
     calYear: now.getFullYear(),
     calMonth: now.getMonth(),
     items: [],
@@ -202,7 +220,7 @@
     list.forEach((cat) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'sp-chip' + (state.category === cat ? ' is-active' : '');
+      btn.className = 'et-chip' + (state.category === cat ? ' is-active' : '');
       btn.textContent = cat === 'All' ? t('allCats') : cat;
       btn.addEventListener('click', () => {
         state.category = cat;
@@ -224,7 +242,7 @@
     els.calTitle.textContent = firstDay.toLocaleDateString(getLocale(), { month: 'long', year: 'numeric' });
     els.calGrid.innerHTML = '';
 
-    const dows = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const dows = t('dows');
     dows.forEach((dw) => {
       const el = document.createElement('div');
       el.className = 'event-cal-dow';
@@ -283,8 +301,7 @@
     els.grid.innerHTML = '';
     if (filtered.length === 0) {
       const empty = document.createElement('div');
-      empty.className = 'sp-empty';
-      empty.style.gridColumn = '1 / -1';
+      empty.className = 'et-state';
       empty.textContent = t('empty');
       els.grid.appendChild(empty);
       return;
@@ -293,7 +310,7 @@
     filtered.forEach((ev) => {
       const href = safeHttpUrl(ev.url);
       const card = document.createElement('article');
-      card.className = 'sp-card event-card';
+      card.className = 'et-card event-card';
       if (ev.lang === 'ar') card.setAttribute('dir', 'rtl');
 
       const top = document.createElement('div');
@@ -311,11 +328,10 @@
       dateBox.appendChild(day);
 
       const metaWrap = document.createElement('div');
-      metaWrap.style.minWidth = '0';
-      metaWrap.style.flex = '1';
+      metaWrap.className = 'et-card-meta-wrap';
 
       const title = document.createElement('h3');
-      title.className = 'news-card-title';
+      title.className = 'et-card-title';
       if (href) {
         const a = document.createElement('a');
         a.href = href;
@@ -328,24 +344,21 @@
       }
 
       const badges = document.createElement('div');
-      badges.className = 'world-station-tags';
-      badges.style.marginTop = '8px';
+      badges.className = 'et-card-tags';
 
       const cityTag = document.createElement('span');
-      cityTag.className = 'sp-meta-tag sp-meta-tag-accent';
+      cityTag.className = 'et-meta-tag et-meta-tag-accent';
       cityTag.textContent = ev.city || 'Morocco';
       badges.appendChild(cityTag);
 
       const catTag = document.createElement('span');
-      catTag.className = 'sp-meta-tag';
+      catTag.className = 'et-meta-tag';
       catTag.textContent = ev.category || 'Event';
       badges.appendChild(catTag);
 
       if (ev.isFeatured) {
         const feat = document.createElement('span');
-        feat.className = 'sp-meta-tag';
-        feat.style.background = 'rgba(245, 158, 11, 0.2)';
-        feat.style.color = '#fde68a';
+        feat.className = 'et-meta-tag et-meta-tag-highlight';
         feat.textContent = `★ ${t('highlight')}`;
         badges.appendChild(feat);
       }
@@ -358,21 +371,21 @@
 
       if (ev.summary) {
         const p = document.createElement('p');
-        p.className = 'news-card-excerpt';
+        p.className = 'et-card-excerpt';
         p.textContent = ev.summary;
         card.appendChild(p);
       }
 
       const footer = document.createElement('div');
-      footer.className = 'news-card-footer';
+      footer.className = 'et-card-footer';
       const venue = document.createElement('span');
-      venue.className = 'sp-hint';
+      venue.className = 'et-card-venue';
       venue.textContent = ev.venue || ev.source || (ev.isFeatured ? t('highlight') : t('newsEvent'));
       footer.appendChild(venue);
 
       if (href) {
         const link = document.createElement('a');
-        link.className = 'news-read-link';
+        link.className = 'et-read-link';
         link.href = href;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
@@ -397,7 +410,7 @@
   }
 
   async function loadEvents() {
-    els.grid.innerHTML = `<div class="sp-loading" style="grid-column:1/-1">Loading…</div>`;
+    els.grid.innerHTML = `<div class="et-state">Loading…</div>`;
     let payload = null;
     try {
       const res = await fetch('/api/events');
@@ -412,7 +425,7 @@
     }
 
     if (!payload || !Array.isArray(payload.items)) {
-      els.grid.innerHTML = `<div class="sp-empty" style="grid-column:1/-1">${t('error')}</div>`;
+      els.grid.innerHTML = `<div class="et-state">${t('error')}</div>`;
       return;
     }
 
@@ -436,8 +449,16 @@
 
   els.search.addEventListener('input', () => { state.query = els.search.value; renderAll(); });
   els.city.addEventListener('change', () => { state.city = els.city.value; renderAll(); });
-  els.viewList.addEventListener('click', () => { state.view = 'list'; renderAll(); });
-  els.viewCal.addEventListener('click', () => { state.view = 'calendar'; renderAll(); });
+  els.viewList.addEventListener('click', () => {
+    state.view = 'list';
+    renderAll();
+    window.dispatchEvent(new CustomEvent('events:viewchange', { detail: { view: 'list' } }));
+  });
+  els.viewCal.addEventListener('click', () => {
+    state.view = 'calendar';
+    renderAll();
+    window.dispatchEvent(new CustomEvent('events:viewchange', { detail: { view: 'calendar' } }));
+  });
   els.calPrev.addEventListener('click', () => {
     state.calMonth -= 1;
     if (state.calMonth < 0) { state.calMonth = 11; state.calYear -= 1; }

@@ -3,103 +3,119 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Morocco Events Calendar — Festivals, Concerts &amp; Expos | iRadio.ma</title>
+  <title>Morocco Events Calendar — Festivals, Concerts &amp; Expos | events.iradio.ma</title>
   <meta name="description" content="Explore upcoming festivals, concerts, conferences, marathons, and cultural events across Morocco. Filter by city and category with both list and calendar views." />
-  <meta property="og:title" content="Morocco Events Calendar — iRadio.ma" />
+  <meta property="og:title" content="Morocco Events Calendar — events.iradio.ma" />
   <meta property="og:description" content="Automated calendar of concerts, festivals, expos, and sports events in Morocco." />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link href="./nav.css?v=1" rel="stylesheet" />
-  <link href="./subpages.css?v=3" rel="stylesheet" />
-  <script src="./nav.js?v=1" defer></script>
-  <script src="./events.js?v=1" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="/events-terminal.css?v=4" rel="stylesheet" />
+  <script src="/events-nav.js?v=2" defer></script>
+  <script src="/events.js?v=4" defer></script>
 </head>
-<body class="subpage-body" data-nav-page="events">
-  <header class="sp-topbar">
-    <a class="sp-topbar-brand" href="index.html" aria-label="iRadio.ma Home">
-      <img class="sp-brand-icon" src="./favicon_io/android-chrome-192x192.png" alt="iRadio.ma" />
-      <img class="sp-brand-word" src="./icon/logotext.png" alt="iRadio.ma" />
-    </a>
-    <div class="sp-topbar-actions">
-      <div class="sp-lang-group" role="group" aria-label="Language">
-        <button type="button" class="sp-lang-btn" data-set-lang="ar">AR</button>
-        <button type="button" class="sp-lang-btn" data-set-lang="fr">FR</button>
-        <button type="button" class="sp-lang-btn" data-set-lang="en">EN</button>
+<body class="events-terminal" data-events-page="events">
+  <div class="et-shell">
+    <header class="et-topbar">
+      <div class="et-topbar-left">
+        <a class="et-mobile-brand" href="/events.html" aria-label="events.iradio.ma Home">
+          <img src="/favicon_io/android-chrome-192x192.png" alt="events.iradio.ma" />
+          <span>events.iradio.ma</span>
+        </a>
+        <div class="et-breadcrumbs" aria-label="Breadcrumb">
+          <a href="/events.html" dir="ltr">EVENTS.IRADIO.MA</a>
+          <span>/</span>
+          <span class="is-active" data-t="crumb">CALENDAR</span>
+        </div>
       </div>
-      <a class="sp-topbar-link" href="index.html" data-t="navBack">Listen Live</a>
-    </div>
-  </header>
 
-  <main class="sp-shell">
-    <section class="sp-hero">
-      <div class="sp-hero-row">
-        <div>
-          <span class="sp-kicker" data-t="kicker">events.iradio.ma · Live Cultural Calendar</span>
-          <h1 data-t="title">Morocco Events</h1>
+      <div class="et-topbar-actions">
+        <div class="et-lang-group" role="group" aria-label="Language">
+          <button type="button" class="et-lang-btn" data-set-lang="ar">AR</button>
+          <button type="button" class="et-lang-btn" data-set-lang="fr">FR</button>
+          <button type="button" class="et-lang-btn" data-set-lang="en">EN</button>
+        </div>
+        <a class="et-topbar-link" href="https://iradio.ma/" target="_blank" rel="noopener noreferrer" data-t="navBack">iRadio.ma ↗</a>
+      </div>
+    </header>
+
+    <main class="et-main">
+      <section class="et-hero">
+        <div class="et-hero-copy">
+          <span class="et-kicker" data-t="kicker">events.iradio.ma · Live Cultural Calendar</span>
+          <h1 class="et-display-title" data-t="title">Morocco Events</h1>
           <p data-t="subtitle">Track Morocco’s flagship festivals, concerts, film screenings, tech summits, marathons, and latest event announcements—filterable by city and category.</p>
         </div>
-        <div class="sp-hero-stats">
-          <div class="sp-stat-box">
-            <span class="sp-stat-value" id="ev-stat-count">0</span>
-            <span class="sp-stat-label" data-t="statEvents">Events</span>
+        <div class="et-hero-stats">
+          <div class="et-stat-box">
+            <span class="et-stat-value" id="ev-stat-count">0</span>
+            <span class="et-stat-label" data-t="statEvents">Events</span>
           </div>
-          <div class="sp-stat-box">
-            <span class="sp-stat-value" id="ev-stat-cities">0</span>
-            <span class="sp-stat-label" data-t="statCities">Cities</span>
+          <div class="et-stat-box">
+            <span class="et-stat-value" id="ev-stat-cities">0</span>
+            <span class="et-stat-label" data-t="statCities">Cities</span>
           </div>
         </div>
+      </section>
+
+      <section class="et-filter-matrix" aria-label="Filter Morocco events">
+        <div class="et-toolbar">
+          <div class="et-search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input class="et-input" id="ev-search" type="search" placeholder="Search festivals, concerts, cities..." autocomplete="off" data-t-ph="searchPh" />
+          </div>
+          <select class="et-select" id="ev-city" aria-label="Filter by city">
+            <option value="all" data-t="allCities">All Cities</option>
+          </select>
+          <div class="et-view-toggle" role="group" aria-label="View mode">
+            <button type="button" id="ev-view-list" class="is-active" data-t="viewList">List</button>
+            <button type="button" id="ev-view-calendar" data-t="viewCal">Calendar</button>
+          </div>
+        </div>
+
+        <div class="et-chips" id="ev-categories" role="group" aria-label="Filter by category"></div>
+      </section>
+
+      <div class="et-result-meta">
+        <span id="ev-result-text">Loading Morocco events…</span>
+        <span id="ev-updated-text"></span>
       </div>
-    </section>
 
-    <section class="sp-toolbar" aria-label="Filter Morocco events">
-      <div class="sp-search-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" />
-          <path d="m20 20-3.5-3.5" />
-        </svg>
-        <input class="sp-input" id="ev-search" type="search" placeholder="Search festivals, concerts, cities..." autocomplete="off" data-t-ph="searchPh" />
-      </div>
-      <select class="sp-select" id="ev-city" aria-label="Filter by city">
-        <option value="all" data-t="allCities">All Cities</option>
-      </select>
-      <div class="events-view-toggle" role="group" aria-label="View mode">
-        <button type="button" id="ev-view-list" class="is-active" data-t="viewList">List</button>
-        <button type="button" id="ev-view-calendar" data-t="viewCal">Calendar</button>
-      </div>
-    </section>
+      <section id="ev-calendar-wrap" class="et-calendar-panel" hidden>
+        <div class="et-cal-header">
+          <button type="button" class="et-cal-nav-btn" id="ev-cal-prev" aria-label="Previous month">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <h2 id="ev-cal-title">Month</h2>
+          <button type="button" class="et-cal-nav-btn" id="ev-cal-next" aria-label="Next month">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+        <div class="et-cal-grid" id="ev-cal-grid"></div>
+      </section>
 
-    <div class="sp-chips" id="ev-categories" role="group" aria-label="Filter by category"></div>
+      <section id="ev-grid" class="et-grid-events" aria-live="polite"></section>
+    </main>
 
-    <div class="sp-result-meta">
-      <span id="ev-result-text">Loading Morocco events…</span>
-      <span id="ev-updated-text"></span>
-    </div>
-
-    <section id="ev-calendar-wrap" class="event-calendar-panel" hidden>
-      <div class="event-cal-header">
-        <button type="button" class="sp-btn" id="ev-cal-prev" aria-label="Previous month">‹</button>
-        <h2 id="ev-cal-title">Month</h2>
-        <button type="button" class="sp-btn" id="ev-cal-next" aria-label="Next month">›</button>
-      </div>
-      <div class="event-cal-grid" id="ev-cal-grid"></div>
-    </section>
-
-    <section id="ev-grid" class="sp-grid-events" aria-live="polite"></section>
-
-    <footer class="sp-footer">
-      <span>© 2020–2026 iRadio.ma · Automated events calendar</span>
-      <div class="sp-footer-links">
-        <a href="index.html">Radio</a>
-        <a href="world.html">World</a>
-        <a href="news.html">News</a>
-        <a href="submit-channel.html">Submit Channel</a>
-        <a href="faq.html">FAQ</a>
-        <a href="legal.html">Legal</a>
+    <footer class="et-footer">
+      <span dir="ltr">© 2020–2026 events.iradio.ma · Automated events calendar</span>
+      <div class="et-footer-links">
+        <a href="/events.html" data-t="footList">List</a>
+        <a href="/events.html?view=calendar" data-t="footCal">Calendar</a>
+        <a href="/events-legal.html" data-t="footLegal">Legal &amp; Privacy</a>
+        <a href="https://news.iradio.ma/" target="_blank" rel="noopener noreferrer" dir="ltr">news.iradio.ma ↗</a>
+        <a href="https://iradio.ma/" target="_blank" rel="noopener noreferrer" dir="ltr">iRadio.ma ↗</a>
       </div>
     </footer>
-  </main>
+  </div>
 </body>
 </html>

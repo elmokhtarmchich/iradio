@@ -11,46 +11,48 @@
     <link rel="icon" type="image/png" sizes="16x16" href="./favicon_io/favicon-16x16.png">
     <link rel="manifest" href="./manifest.webmanifest">
 
-    <link href="./style.css?v=10" rel="stylesheet">
+    <link href="./style.css?v=11" rel="stylesheet">
     <link href="./topnav.css?v=4" rel="stylesheet">
     <link href="./contact.css?v=4" rel="stylesheet">
-    <link href="./nav.css?v=1" rel="stylesheet">
+    <link href="./nav.css?v=2" rel="stylesheet">
+    <link href="./subpages.css?v=4" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <script src="i18n.js?v=7"></script>
     <script src="header.js?v=3" defer></script>
-    <script src="nav.js?v=1" defer></script>
+    <script src="nav.js?v=3" defer></script>
+    <script src="webbtn.js?v=3" defer></script>
 </head>
-<body class="subpage" data-i18n-page="contact">
+<body class="subpage subpage-unified" data-nav-page="contact" data-i18n-page="contact">
 
     <header class="topnav" id="myTopnav">
       <div class="topnav-brand">
-        <a class="topnav-logo-icon" href="index.html" target="_blank" rel="noopener noreferrer" aria-label="iRadio.ma Home" data-i18n-aria="nav.home_aria">
+        <a class="topnav-logo-icon" href="index.html" aria-label="iRadio.ma Home" data-i18n-aria="nav.home_aria">
           <img alt="iRadio.ma" src="./favicon_io/android-chrome-192x192.png" class="logoimg">
         </a>
-        <a class="topnav-logo-text" href="index.html" target="_blank" rel="noopener noreferrer" aria-label="iRadio.ma Home" data-i18n-aria="nav.home_aria">
+        <a class="topnav-logo-text" href="index.html" aria-label="iRadio.ma Home" data-i18n-aria="nav.home_aria">
           <img alt="iRadio.ma" class="logo" src="./icon/logotext.png">
         </a>
       </div>
       <nav class="topnav-actions" aria-label="Primary navigation" data-i18n-aria="nav.primary_aria">
-        <a class="topnav-btn topnav-support-btn" href="./donate.html" target="_blank" rel="noopener noreferrer" title="Support iRadio.ma" aria-label="Support iRadio.ma" data-i18n-title="nav.support_title" data-i18n-aria="nav.support_title">
+        <a class="topnav-btn topnav-support-btn topnav-desktop-action" href="donate.html" title="Support iRadio.ma" aria-label="Support iRadio.ma" data-i18n-title="nav.support_title" data-i18n-aria="nav.support_title">
           <svg class="topnav-heart-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
           </svg>
           <span class="topnav-label" data-i18n="nav.support">Support</span>
         </a>
-        <button class="topnav-btn" type="button" id="notify-btn" onclick="notifyMe()" title="Notifications" aria-label="Enable notifications" data-i18n-title="nav.alerts_title" data-i18n-aria="nav.alerts_aria">
+        <button class="topnav-btn topnav-desktop-action" type="button" id="notify-btn" onclick="notifyMe()" title="Notifications" aria-label="Enable notifications" data-i18n-title="nav.alerts_title" data-i18n-aria="nav.alerts_aria">
           <img alt="" class="img" src="./icon/bell.svg">
           <span class="topnav-label" data-i18n="nav.alerts">Alerts</span>
         </button>
-        <a class="topnav-btn" href="#webapp" title="Add as Web App" aria-label="Add as Web App" data-i18n-title="nav.app_title" data-i18n-aria="nav.app_title">
+        <a class="topnav-btn topnav-desktop-action" href="#webapp" title="Add as Web App" aria-label="Add as Web App" data-i18n-title="nav.app_title" data-i18n-aria="nav.app_title">
           <img alt="" class="img" src="./icon/app.svg">
           <span class="topnav-label" data-i18n="nav.app">App</span>
         </a>
-        <a class="topnav-btn" href="https://blog.iradio.ma/" target="_blank" rel="noopener noreferrer" title="Blog" aria-label="Blog" data-i18n-title="nav.blog_title" data-i18n-aria="nav.blog_title">
+        <a class="topnav-btn topnav-desktop-action" href="https://blog.iradio.ma/" target="_blank" rel="noopener noreferrer" title="Blog" aria-label="Blog" data-i18n-title="nav.blog_title" data-i18n-aria="nav.blog_title">
           <img alt="" class="img" src="./icon/blog.svg">
           <span class="topnav-label" data-i18n="nav.blog">Blog</span>
         </a>
@@ -87,128 +89,142 @@
       </nav>
     </header>
 
-    <div class="container content-card">
-        <h1 data-i18n="contact.title">اتصل بنا</h1>
-        <p data-i18n="contact.subtitle">لديك سؤال أو ملاحظة؟ املأ النموذج أدناه للتواصل معنا.</p>
-        
-        <form id="contact-form">
+    <main class="sp-shell">
+      <div class="sp-page-stack">
+        <div class="container content-card">
+          <h1 data-i18n="contact.title">اتصل بنا</h1>
+          <p data-i18n="contact.subtitle">لديك سؤال أو ملاحظة؟ املأ النموذج أدناه للتواصل معنا.</p>
+
+          <form id="contact-form">
             <div class="form-group">
-                <label for="name" data-i18n="contact.name">الاسم</label>
-                <input type="text" id="name" name="name" required>
+              <label for="name" data-i18n="contact.name">الاسم</label>
+              <input type="text" id="name" name="name" required>
             </div>
             <div class="form-group">
-                <label for="email" data-i18n="contact.email">البريد الإلكتروني</label>
-                <input type="email" id="email" name="email" required>
+              <label for="email" data-i18n="contact.email">البريد الإلكتروني</label>
+              <input type="email" id="email" name="email" required>
             </div>
             <div class="form-group">
-                <label for="message" data-i18n="contact.message">الرسالة</label>
-                <textarea id="message" name="message" rows="6" required></textarea>
+              <label for="message" data-i18n="contact.message">الرسالة</label>
+              <textarea id="message" name="message" rows="6" required></textarea>
             </div>
             <div class="form-group recaptcha-container">
-                <div class="g-recaptcha" data-sitekey="6LccTNUrAAAAAA4CzAiK_U2nnpD8YYdhoNdcFmCl"></div>
+              <div class="g-recaptcha" data-sitekey="6LccTNUrAAAAAA4CzAiK_U2nnpD8YYdhoNdcFmCl"></div>
             </div>
             <div class="form-group">
-                <button type="submit" class="submit-button" data-i18n="contact.submit">إرسال</button>
+              <button type="submit" class="submit-button" data-i18n="contact.submit">إرسال</button>
             </div>
-        </form>
-        <div id="form-status"></div>
-    </div>
+          </form>
+          <div id="form-status"></div>
+        </div>
 
-    <div class="container" id="webapp">
-      <h1 data-i18n="webapp.title">
-        إضافة على شكل تطبيق ⓘ
-      </h1>
-        <p class="info" data-i18n="webapp.info">هذا الموقع يدعم خاصية التنزيل على شكل تطبيق للويب. يمكنك إضافة تطبيق الويب من خلال النقر على زر في الأسفل</p>
-        <input class="add-button" type="button" value="Add Web App" data-i18n-value="webapp.btn">
-      </div>
-      
-           <!-- socialmedia buttons	-->
-      <div class="container" id="socialmedia">
-        <h1 data-i18n="social.title">تابعنا على وسائل التواصل الاجتماعي</h1>
-        <p class="info" data-i18n="social.info">يمكنك متابعة آخر الأخبار والتحديثات من خلال وسائل التواصل الاجتماعي الخاصة بنا.</p>
-        <div class="social-icons">
+        <div class="container" id="webapp">
+          <h1 data-i18n="webapp.title">إضافة على شكل تطبيق ⓘ</h1>
+          <p class="info" data-i18n="webapp.info">هذا الموقع يدعم خاصية التنزيل على شكل تطبيق للويب. يمكنك إضافة تطبيق الويب من خلال النقر على زر في الأسفل</p>
+          <input class="add-button" type="button" value="Add Web App" data-i18n-value="webapp.btn">
+        </div>
+
+        <div class="container" id="socialmedia">
+          <h1 data-i18n="social.title">تابعنا على وسائل التواصل الاجتماعي</h1>
+          <p class="info" data-i18n="social.info">يمكنك متابعة آخر الأخبار والتحديثات من خلال وسائل التواصل الاجتماعي الخاصة بنا.</p>
+          <div class="social-icons">
             <a href="https://www.facebook.com/iradio.maroc" target="_blank" rel="noopener noreferrer"><img src="./icon/facebook.svg" alt="Facebook" width="32" height="32"></a>
             <a href="https://www.instagram.com/iradio.ma/" target="_blank" rel="noopener noreferrer"><img src="./icon/instagram.svg" alt="Instagram" width="32" height="32"></a>
             <a href="https://www.youtube.com/channel/UCV8b4k5f3Z9c7g6v8e5d2wQ" target="_blank" rel="noopener noreferrer"><img src="./icon/youtube.svg" alt="YouTube" width="32" height="32"></a>
+          </div>
         </div>
       </div>
-         <!-- socialmedia buttons	-->
+    </main>
+
     <footer>
-        <div class="footer-logo-container">
-            <img src="./icon/logotm.png" alt="iRadio Logo" class="footer-logo">
+      <div class="footer-logo-container">
+        <img src="./icon/logotm.png" alt="iRadio Logo" class="footer-logo" />
+      </div>
+      <div class="footer-container">
+        <div class="footer-section">
+          <p class="footer-description" data-i18n="footer.description">وجهتك الوحيدة لكل ما يتعلق بالراديو.</p>
         </div>
-        <div class="footer-container">
-            <div class="footer-section">
-                <p class="footer-description" data-i18n="footer.description">وجهتك الوحيدة لكل ما يتعلق بالراديو.</p>
-            </div>
-            <div class="footer-links-grid">
-                <div class="footer-menu">
-                    <h4 class="footer-heading" data-i18n="footer.menu">القائمة</h4>
-                    <ul class="footer-list">
-                        <li><a href="index.html" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footer.home">الرئيسية</a></li>
-                        <li><a href="about.html" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footer.about">من نحن</a></li>
-                        <li><a href="contact.html" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footer.contact">اتصل بنا</a></li>
-                    </ul>
-                </div>
-                <div class="footer-support">
-                    <h4 class="footer-heading" data-i18n="footer.support">الدعم</h4>
-                    <ul class="footer-list">
-                        <li><a href="donate.html" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footer.donate">التبرع</a></li>
-                        <li><a href="privacy.html" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footer.privacy">سياسة الخصوصية</a></li>
-                    </ul>
-                </div>
-            </div>
+        <div class="footer-links-grid">
+          <div class="footer-menu">
+            <h4 class="footer-heading" data-i18n="footer.menu">القائمة</h4>
+            <ul class="footer-list">
+              <li><a href="index.html" class="footer-link" data-i18n="footer.home">الرئيسية</a></li>
+              <li><a href="world.html" class="footer-link">World Radio</a></li>
+              <li><a href="https://news.iradio.ma/" target="_blank" rel="noopener noreferrer" class="footer-link">News ↗</a></li>
+              <li><a href="https://events.iradio.ma/" target="_blank" rel="noopener noreferrer" class="footer-link">Events ↗</a></li>
+              <li><a href="submit-channel.html" class="footer-link">Submit Channel</a></li>
+            </ul>
+          </div>
+          <div class="footer-support">
+            <h4 class="footer-heading" data-i18n="footer.support">الدعم</h4>
+            <ul class="footer-list">
+              <li><a href="about.html" class="footer-link" data-i18n="footer.about">من نحن</a></li>
+              <li><a href="faq.html" class="footer-link">FAQ</a></li>
+              <li><a href="contact.html" class="footer-link" data-i18n="footer.contact">اتصل بنا</a></li>
+              <li><a href="donate.html" class="footer-link" data-i18n="footer.donate">التبرع</a></li>
+              <li><a href="legal.html" class="footer-link">Legal</a></li>
+              <li><a href="privacy.html" class="footer-link" data-i18n="footer.privacy">سياسة الخصوصية</a></li>
+            </ul>
+          </div>
         </div>
-        <div class="footer-bottom">
-            <p class="footer-copyright">
-                © 2020-2026 <span class="iradio-font">iRadio.ma</span>. <span data-i18n="footer.rights">جميع الحقوق محفوظة.</span>
-            </p>
-        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          © 2020-2026 <span class="iradio-font">iRadio.ma</span>. <span data-i18n="footer.rights">جميع الحقوق محفوظة.</span>
+        </p>
+      </div>
     </footer>
 
     <script>
+      (function () {
+        const shell = document.querySelector('.sp-shell');
+        function syncDir(lang) {
+          if (shell) shell.setAttribute('dir', String(lang || 'en').startsWith('ar') ? 'rtl' : 'ltr');
+        }
+        window.addEventListener('iradio:langchange', (e) => syncDir(e?.detail?.lang));
+        syncDir(window.i18n?.lang || localStorage.getItem('iradio_lang') || 'en');
+
         const form = document.getElementById('contact-form');
         const statusDiv = document.getElementById('form-status');
         const tr = (key, fallback) => (window.i18n ? window.i18n.t(key) : fallback);
 
         form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            statusDiv.textContent = tr('contact.wait', 'Please wait...');
-            statusDiv.className = '';
-            statusDiv.style.display = 'block';
+          e.preventDefault();
+          statusDiv.textContent = tr('contact.wait', 'Please wait...');
+          statusDiv.className = '';
+          statusDiv.style.display = 'block';
 
-            const formData = new FormData(form);
-            const data = Object.fromEntries(formData.entries());
-            data['g-recaptcha-response'] = typeof grecaptcha !== 'undefined' ? grecaptcha.getResponse() : '';
+          const formData = new FormData(form);
+          const data = Object.fromEntries(formData.entries());
+          data['g-recaptcha-response'] = typeof grecaptcha !== 'undefined' ? grecaptcha.getResponse() : '';
 
-            try {
-                const response = await fetch('https://iradio.ma/api/contact', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(data)
-                });
+          try {
+            const response = await fetch('https://iradio.ma/api/contact', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(data)
+            });
 
-                const result = await response.json().catch(() => null);
+            const result = await response.json().catch(() => null);
 
-                if (response.ok && result && result.success) {
-                    statusDiv.textContent = tr('contact.success', 'Your message has been sent successfully!');
-                    statusDiv.className = 'success';
-                    form.reset();
-                    if (typeof grecaptcha !== 'undefined') grecaptcha.reset();
-                } else {
-                    const errText = result && typeof result.message === 'string'
-                        ? result.message
-                        : tr('contact.fail_default', 'Could not send message.');
-                    statusDiv.textContent = `${tr('contact.fail_prefix', 'Failed to send: ')}${errText}`;
-                    statusDiv.className = 'error';
-                }
-            } catch (error) {
-                statusDiv.textContent = tr('contact.error', 'An error occurred while submitting the form.');
-                statusDiv.className = 'error';
+            if (response.ok && result && result.success) {
+              statusDiv.textContent = tr('contact.success', 'Your message has been sent successfully!');
+              statusDiv.className = 'success';
+              form.reset();
+              if (typeof grecaptcha !== 'undefined') grecaptcha.reset();
+            } else {
+              const errText = result && typeof result.message === 'string'
+                ? result.message
+                : tr('contact.fail_default', 'Could not send message.');
+              statusDiv.textContent = `${tr('contact.fail_prefix', 'Failed to send: ')}${errText}`;
+              statusDiv.className = 'error';
             }
+          } catch (error) {
+            statusDiv.textContent = tr('contact.error', 'An error occurred while submitting the form.');
+            statusDiv.className = 'error';
+          }
         });
+      })();
     </script>
 
 </body>

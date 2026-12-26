@@ -5,7 +5,7 @@
 
   const I18N = {
     ar: {
-      navBack: 'استمع الآن ←',
+      navBack: 'iRadio.ma ↗',
       toplineFeed: 'تغطية إخبارية تلقائية',
       editionLabel: (count) => `الأرشيف المباشر · ${count} خبر`,
       title: 'أخبار المغرب',
@@ -30,11 +30,9 @@
       loading: 'جارٍ تحميل الأخبار…',
       empty: 'لا توجد أخبار مطابقة لهذه الفلاتر.',
       error: 'تعذر تحميل الأخبار حالياً.',
-      footRadio: 'إذاعات',
-      footWorld: 'العالم',
-      footEvents: 'فعاليات',
-      footSubmit: 'إضافة قناة',
-      footLegal: 'قانوني',
+      footFeed: 'الأخبار',
+      footArchive: 'الأرشيف',
+      footLegal: 'قانوني والخصوصية',
       cats: {
         All: 'الكل',
         Politics: 'سياسة',
@@ -46,7 +44,7 @@
       }
     },
     fr: {
-      navBack: 'Écouter →',
+      navBack: 'iRadio.ma ↗',
       toplineFeed: 'Flux RSS automatisé',
       editionLabel: (count) => `Édition Maroc · ${count} articles`,
       title: 'Actualités du Maroc',
@@ -71,11 +69,9 @@
       loading: 'Chargement des actualités…',
       empty: 'Aucun article ne correspond à ces filtres.',
       error: 'Impossible de charger les actualités.',
-      footRadio: 'Radio',
-      footWorld: 'Monde',
-      footEvents: 'Événements',
-      footSubmit: 'Proposer',
-      footLegal: 'Légal',
+      footFeed: 'Fil',
+      footArchive: 'Archives',
+      footLegal: 'Légal & Confidentialité',
       cats: {
         All: 'Tout',
         Politics: 'Politique',
@@ -87,7 +83,7 @@
       }
     },
     en: {
-      navBack: 'Listen Live →',
+      navBack: 'iRadio.ma ↗',
       toplineFeed: 'Automated RSS Feed',
       editionLabel: (count) => `Morocco Edition · ${count} stories`,
       title: 'Moroccan News',
@@ -112,11 +108,9 @@
       loading: 'Loading Moroccan news…',
       empty: 'No news articles match these filters.',
       error: 'Unable to load news right now.',
-      footRadio: 'Radio',
-      footWorld: 'World',
-      footEvents: 'Events',
-      footSubmit: 'Submit Channel',
-      footLegal: 'Legal',
+      footFeed: 'Feed',
+      footArchive: 'Archive',
+      footLegal: 'Legal & Privacy',
       cats: {
         All: 'All',
         Politics: 'Politics',
@@ -216,7 +210,7 @@
     const box = document.createElement('div');
     box.className = 'nb-media-fallback';
     const title = document.createElement('span');
-    title.textContent = source || 'iRadio.ma';
+    title.textContent = source || 'news.iradio.ma';
     const sub = document.createElement('small');
     sub.textContent = catLabel(category || 'Morocco');
     box.appendChild(title);

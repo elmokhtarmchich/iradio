@@ -1,11 +1,49 @@
 (function () {
+  const NEWS_LOGO_SVG =
+    '<svg class="iradio-app-logo iradio-app-logo-news" viewBox="0 0 32 32" fill="none" aria-hidden="true">' +
+      '<rect x="1" y="1" width="30" height="30" rx="6" fill="#FCFAF7" stroke="#1B1A17" stroke-width="2"/>' +
+      '<rect x="1" y="1" width="30" height="8" rx="5" fill="#9A2C18"/>' +
+      '<rect x="1" y="5" width="30" height="4" fill="#9A2C18"/>' +
+      '<line x1="1" y1="9" x2="31" y2="9" stroke="#1B1A17" stroke-width="1.5"/>' +
+      '<rect x="5.5" y="12.5" width="9" height="12" rx="1" fill="#1B1A17"/>' +
+      '<text x="10" y="21.5" text-anchor="middle" fill="#FCFAF7" font-family="Georgia, serif" font-weight="700" font-size="9">N</text>' +
+      '<line x1="17.5" y1="14" x2="26.5" y2="14" stroke="#1B1A17" stroke-width="2" stroke-linecap="square"/>' +
+      '<line x1="17.5" y1="18" x2="26.5" y2="18" stroke="#5C5A54" stroke-width="1.6" stroke-linecap="square"/>' +
+      '<line x1="17.5" y1="21.5" x2="24" y2="21.5" stroke="#5C5A54" stroke-width="1.6" stroke-linecap="square"/>' +
+      '<line x1="5.5" y1="27" x2="26.5" y2="27" stroke="#9A2C18" stroke-width="1.5" stroke-linecap="square"/>' +
+    '</svg>';
+
+  const EVENTS_LOGO_SVG =
+    '<svg class="iradio-app-logo iradio-app-logo-events" viewBox="0 0 32 32" fill="none" aria-hidden="true">' +
+      '<rect x="1" y="1" width="30" height="30" rx="6" fill="#0D1318" stroke="#00FFAA" stroke-width="1.8"/>' +
+      '<rect x="5.5" y="7.5" width="21" height="19" rx="2.5" fill="#111920" stroke="#00FFAA" stroke-width="1.5"/>' +
+      '<path d="M5.5 12.5h21" stroke="#00FFAA" stroke-width="1.5"/>' +
+      '<rect x="9.5" y="4.5" width="2.4" height="5" rx="1" fill="#00FFAA"/>' +
+      '<rect x="20.1" y="4.5" width="2.4" height="5" rx="1" fill="#00FFAA"/>' +
+      '<rect x="9.5" y="16" width="3.2" height="3.2" rx="0.6" fill="#00FFAA"/>' +
+      '<rect x="14.4" y="16" width="3.2" height="3.2" rx="0.6" fill="#E6EDF3"/>' +
+      '<rect x="19.3" y="16" width="3.2" height="3.2" rx="0.6" fill="#E6EDF3" fill-opacity="0.45"/>' +
+      '<rect x="9.5" y="21" width="3.2" height="3.2" rx="0.6" fill="#E6EDF3" fill-opacity="0.45"/>' +
+      '<rect x="14.4" y="21" width="3.2" height="3.2" rx="0.6" fill="#00FFAA"/>' +
+      '<rect x="19.3" y="21" width="3.2" height="3.2" rx="0.6" fill="#E6EDF3"/>' +
+    '</svg>';
+
+  const EXTERNAL_ARROW_SVG =
+    '<svg class="iradio-app-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M5 11L11 5M6.5 5H11v4.5"/>' +
+    '</svg>';
+
+  const SECTION_LABELS = {
+    apps: { en: 'Apps', fr: 'Apps', ar: 'تطبيقات' }
+  };
+
   const NAV_ITEMS = [
     {
       id: 'morocco',
       href: 'index.html',
       labels: { en: 'Radio', fr: 'Radio', ar: 'إذاعات' },
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8l9-4"/><circle cx="8.5" cy="14" r="2.2"/><path d="M14 12.5h4M14 15.5h4"/></svg>',
-      primary: true,
+      group: 'radio',
       bottom: true
     },
     {
@@ -13,7 +51,7 @@
       href: 'index.html?view=featured',
       labels: { en: 'Best', fr: 'Sélection', ar: 'المميزة' },
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2.5 14.9 8.6 21.6 9.5 16.7 14.1 17.9 20.8 12 17.5 6.1 20.8 7.3 14.1 2.4 9.5 9.1 8.6 12 2.5"/></svg>',
-      primary: true,
+      group: 'radio',
       bottom: false
     },
     {
@@ -21,23 +59,7 @@
       href: 'world.html',
       labels: { en: 'World', fr: 'Monde', ar: 'العالم' },
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19"/></svg>',
-      primary: true,
-      bottom: true
-    },
-    {
-      id: 'news',
-      href: 'news.html',
-      labels: { en: 'News', fr: 'Actus', ar: 'أخبار' },
-      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13a1 1 0 0 1 1 1v13H6a2 2 0 0 1-2-2V5z"/><path d="M18 9h2a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2h-1"/><path d="M8 9h6M8 13h6M8 16h3"/></svg>',
-      primary: true,
-      bottom: true
-    },
-    {
-      id: 'events',
-      href: 'events.html',
-      labels: { en: 'Events', fr: 'Événements', ar: 'فعاليات' },
-      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg>',
-      primary: true,
+      group: 'radio',
       bottom: true
     },
     {
@@ -45,7 +67,29 @@
       href: 'submit-channel.html',
       labels: { en: 'Submit', fr: 'Proposer', ar: 'إضافة قناة' },
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 8v8M8 12h8"/></svg>',
-      primary: true,
+      group: 'radio',
+      bottom: true
+    },
+    {
+      id: 'news',
+      href: 'https://news.iradio.ma/',
+      labels: { en: 'News', fr: 'Actus', ar: 'أخبار' },
+      domain: 'news.iradio.ma',
+      icon: NEWS_LOGO_SVG,
+      group: 'apps',
+      isApp: true,
+      external: true,
+      bottom: true
+    },
+    {
+      id: 'events',
+      href: 'https://events.iradio.ma/',
+      labels: { en: 'Events', fr: 'Événements', ar: 'فعاليات' },
+      domain: 'events.iradio.ma',
+      icon: EVENTS_LOGO_SVG,
+      group: 'apps',
+      isApp: true,
+      external: true,
       bottom: true
     },
     {
@@ -53,7 +97,7 @@
       href: 'faq.html',
       labels: { en: 'FAQ', fr: 'FAQ', ar: 'الأسئلة' },
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.5a2.6 2.6 0 1 1 4.2 2c-.9.7-1.6 1.2-1.6 2.3"/><path d="M12 17h.01"/></svg>',
-      primary: false,
+      group: 'meta',
       bottom: false
     },
     {
@@ -61,7 +105,7 @@
       href: 'legal.html',
       labels: { en: 'Legal', fr: 'Légal', ar: 'قانوني' },
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.6-3 8.4-7 9.5-4-1.1-7-4.9-7-9.5V6l7-3z"/><path d="M9.5 12.2l1.8 1.8 3.4-3.8"/></svg>',
-      primary: false,
+      group: 'meta',
       bottom: false
     }
   ];
@@ -96,10 +140,11 @@
     const activeId = detectActiveId();
     const lang = getLang();
     const isIndexPlayer = body.dataset.i18nPage === 'index';
+    const appsHeading = SECTION_LABELS.apps[lang] || SECTION_LABELS.apps.en;
 
     body.classList.add('has-iradio-rail');
 
-    // 1. Desktop Google Fonts-style slim left rail
+    // 1. Desktop left navigation rail
     let rail = document.getElementById('iradio-rail');
     if (!rail) {
       rail = document.createElement('nav');
@@ -109,27 +154,37 @@
       body.appendChild(rail);
     }
 
-    const primaryItems = NAV_ITEMS.filter(i => i.primary);
-    const secondaryItems = NAV_ITEMS.filter(i => !i.primary);
+    const radioItems = NAV_ITEMS.filter(i => i.group === 'radio');
+    const appItems = NAV_ITEMS.filter(i => i.group === 'apps');
+    const metaItems = NAV_ITEMS.filter(i => i.group === 'meta');
 
     const buildRailLink = (item) => {
       const label = labelFor(item, lang);
       const isActive = item.id === activeId;
-      return `<a class="iradio-rail-item${isActive ? ' is-active' : ''}" href="${item.href}"${isActive ? ' aria-current="page"' : ''} title="${label}">` +
-        `<span class="iradio-rail-icon-wrap">${item.icon}</span>` +
-        `<span class="iradio-rail-label">${label}</span>` +
+      const appClass = item.isApp ? ` is-app is-app-${item.id}` : '';
+      const title = item.domain ? `${label} — ${item.domain}` : label;
+      const textHtml = item.isApp
+        ? `<span class="iradio-rail-text"><span class="iradio-rail-label">${label}</span><span class="iradio-rail-domain" dir="ltr">${item.domain}</span></span>${EXTERNAL_ARROW_SVG}`
+        : `<span class="iradio-rail-label">${label}</span>`;
+
+      const extAttrs = item.external || item.isApp ? ' target="_blank" rel="noopener noreferrer"' : '';
+      return `<a class="iradio-rail-item${appClass}${isActive ? ' is-active' : ''}" href="${item.href}"${extAttrs}${isActive ? ' aria-current="page"' : ''} title="${title}">` +
+        `<span class="iradio-rail-icon-wrap${item.isApp ? ' is-app-logo-wrap' : ''}">${item.icon}</span>` +
+        textHtml +
         `</a>`;
     };
 
     rail.innerHTML =
-      `<div class="iradio-rail-group">${primaryItems.map(buildRailLink).join('')}</div>` +
+      `<div class="iradio-rail-group iradio-rail-group-radio">${radioItems.map(buildRailLink).join('')}</div>` +
+      `<div class="iradio-rail-divider" aria-hidden="true"></div>` +
+      `<div class="iradio-rail-section-label">${appsHeading}</div>` +
+      `<div class="iradio-rail-group iradio-rail-group-apps" role="group" aria-label="${appsHeading}">${appItems.map(buildRailLink).join('')}</div>` +
       `<div class="iradio-rail-spacer"></div>` +
       `<div class="iradio-rail-divider" aria-hidden="true"></div>` +
-      `<div class="iradio-rail-group">${secondaryItems.map(buildRailLink).join('')}</div>`;
+      `<div class="iradio-rail-group iradio-rail-group-meta">${metaItems.map(buildRailLink).join('')}</div>`;
 
     // 2. Mobile navigation
     if (isIndexPlayer) {
-      // On index.html, inject a compact scrollable strip right inside #main so bottom sticky player is unobstructed
       const mainEl = document.getElementById('main');
       if (mainEl) {
         let strip = document.getElementById('iradio-mobile-section-strip');
@@ -140,14 +195,20 @@
           strip.setAttribute('aria-label', 'Explore sections');
           mainEl.insertBefore(strip, mainEl.firstChild);
         }
-        strip.innerHTML = NAV_ITEMS.filter(i => i.id !== 'featured').map(item => {
+        const stripLink = (item) => {
           const label = labelFor(item, lang);
           const isActive = item.id === activeId;
-          return `<a class="iradio-strip-link${isActive ? ' is-active' : ''}" href="${item.href}"${isActive ? ' aria-current="page"' : ''}>${item.icon}<span>${label}</span></a>`;
-        }).join('');
+          const extAttrs = item.external || item.isApp ? ' target="_blank" rel="noopener noreferrer"' : '';
+          return `<a class="iradio-strip-link${item.isApp ? ` is-app is-app-${item.id}` : ''}${isActive ? ' is-active' : ''}" href="${item.href}"${extAttrs}${isActive ? ' aria-current="page"' : ''}>${item.icon}<span>${label}</span></a>`;
+        };
+        strip.innerHTML =
+          radioItems.filter(i => i.id !== 'featured').map(stripLink).join('') +
+          `<span class="iradio-strip-sep" aria-hidden="true"></span>` +
+          appItems.map(stripLink).join('') +
+          `<span class="iradio-strip-sep" aria-hidden="true"></span>` +
+          metaItems.map(stripLink).join('');
       }
 
-      // Also inject all section links into the mobile slide-in drawer
       const drawer = document.getElementById('mobile-menu-drawer');
       if (drawer) {
         let grid = document.getElementById('mobile-drawer-nav-grid');
@@ -163,14 +224,26 @@
             drawer.appendChild(grid);
           }
         }
-        grid.innerHTML = NAV_ITEMS.map(item => {
+        const drawerLink = (item) => {
           const label = labelFor(item, lang);
           const isActive = item.id === activeId;
+          if (item.isApp) {
+            return `<a class="mobile-drawer-nav-link is-app is-app-${item.id}${isActive ? ' is-active' : ''}" href="${item.href}" target="_blank" rel="noopener noreferrer"${isActive ? ' aria-current="page"' : ''}>` +
+              `${item.icon}` +
+              `<span class="mobile-drawer-app-meta"><strong>${label}</strong><small dir="ltr">${item.domain}</small></span>` +
+              `${EXTERNAL_ARROW_SVG}` +
+              `</a>`;
+          }
           return `<a class="mobile-drawer-nav-link${isActive ? ' is-active' : ''}" href="${item.href}"${isActive ? ' aria-current="page"' : ''}>${item.icon}<span>${label}</span></a>`;
-        }).join('');
+        };
+        grid.innerHTML =
+          radioItems.map(drawerLink).join('') +
+          `<div class="mobile-drawer-section-label">${appsHeading}</div>` +
+          appItems.map(drawerLink).join('') +
+          `<div class="mobile-drawer-divider" aria-hidden="true"></div>` +
+          metaItems.map(drawerLink).join('');
       }
     } else {
-      // On content pages (world/news/events/submit/faq/legal/etc.), use fixed bottom tab bar on mobile
       body.classList.add('has-bottom-nav');
       let bottomNav = document.getElementById('iradio-mobile-bottom-nav');
       if (!bottomNav) {
@@ -183,7 +256,8 @@
       bottomNav.innerHTML = NAV_ITEMS.filter(i => i.bottom).map(item => {
         const label = labelFor(item, lang);
         const isActive = item.id === activeId;
-        return `<a class="iradio-bottom-item${isActive ? ' is-active' : ''}" href="${item.href}"${isActive ? ' aria-current="page"' : ''}>${item.icon}<span>${label}</span></a>`;
+        const extAttrs = item.external || item.isApp ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return `<a class="iradio-bottom-item${item.isApp ? ` is-app is-app-${item.id}` : ''}${isActive ? ' is-active' : ''}" href="${item.href}"${extAttrs}${isActive ? ' aria-current="page"' : ''}>${item.icon}<span>${label}</span></a>`;
       }).join('');
     }
   }

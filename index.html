@@ -31,7 +31,7 @@
 <link href="./topnav.css?v=4" rel="stylesheet">
 <link href="./contact.css?v=4" rel="stylesheet">
 <link href="./playerstyle.css?v=6" rel="stylesheet">
-<link href="./nav.css?v=1" rel="stylesheet">
+<link href="./nav.css?v=2" rel="stylesheet">
 
 
 <!-- External scripts commented out for local testing -->
@@ -42,7 +42,7 @@
 <script src="webbtn.js?v=3" defer></script>
 <script src="header.js?v=3" defer></script>
 <script src="scrollhint.js?v=3" defer></script>
-<script src="nav.js?v=1" defer></script>
+<script src="nav.js?v=3" defer></script>
 <script async src="https://js.stripe.com/v3/buy-button.js"></script>
 
 
@@ -350,8 +350,8 @@
                     <ul class="footer-list">
                         <li><a href="index.html" class="footer-link" data-i18n="footer.home">الرئيسية</a></li>
                         <li><a href="world.html" class="footer-link">World Radio</a></li>
-                        <li><a href="news.html" class="footer-link">News</a></li>
-                        <li><a href="events.html" class="footer-link">Events</a></li>
+                        <li><a href="https://news.iradio.ma/" target="_blank" rel="noopener noreferrer" class="footer-link">News ↗</a></li>
+                        <li><a href="https://events.iradio.ma/" target="_blank" rel="noopener noreferrer" class="footer-link">Events ↗</a></li>
                         <li><a href="submit-channel.html" class="footer-link">Submit Channel</a></li>
                     </ul>
                 </div>
@@ -427,7 +427,7 @@
     // Register the service worker for aggressive offline/asset caching
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', function() {
-            navigator.serviceWorker.register('/sw.js?v=32').catch(function(err) {
+            navigator.serviceWorker.register('/sw.js?v=36').catch(function(err) {
                 console.warn('ServiceWorker registration failed:', err);
             });
         });

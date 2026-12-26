@@ -190,12 +190,14 @@
     renderStations();
   }
 
-  function applyLang(lang) {
-    state.lang = lang;
-    localStorage.setItem(LANG_KEY, lang);
-    document.documentElement.setAttribute('lang', lang);
-    document.documentElement.setAttribute('data-lang', lang);
-    document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  function applyLang(lang, fromEvent = false) {
+    const normalized = lang === 'ar' || lang === 'fr' ? lang : 'en';
+    state.lang = normalized;
+    if (!fromEvent) {
+      localStorage.setItem(LANG_KEY, normalized);
+    }
+    const shell = document.querySelector('.sp-shell');
+    if (shell) shell.setAttribute('dir', normalized === 'ar' ? 'rtl' : 'ltr');
 
     document.querySelectorAll('[data-set-lang]').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.setLang === lang);
@@ -214,7 +216,6 @@
     }
     renderTagChips();
     renderStations();
-    window.dispatchEvent(new CustomEvent('iradio:langchange', { detail: { lang } }));
   }
 
   function renderTagChips() {
@@ -596,12 +597,13 @@
     loadStations(true);
   });
 
-  document.querySelectorAll('[data-set-lang]').forEach((btn) => {
-    btn.addEventListener('click', () => applyLang(btn.dataset.setLang));
+  window.addEventListener('iradio:langchange', (e) => {
+    const next = (e?.detail?.lang || '').slice(0, 2).toLowerCase();
+    if (next && next !== state.lang) applyLang(next, true);
   });
 
   // Init
-  applyLang(state.lang);
+  applyLang(window.i18n?.lang || state.lang, true);
   loadCountries();
   loadStations(false);
 })();

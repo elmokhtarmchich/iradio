@@ -1241,3 +1241,359 @@ html[dir="rtl"] .sp-form-card {
     transition: none !important;
   }
 }
+
+/* ================================================================
+   Unified iRadio Core Subpage Shell (matches index.html exactly)
+   Applies fixed 52px .topnav, 74px #iradio-rail, matte dark-forest
+   cards (#161b22 / #263b2d / #317066 / #43a38c), and homepage footer.
+   ================================================================ */
+body.subpage-unified {
+  min-height: 100vh;
+  margin: 0;
+  padding-top: 52px;
+  display: flex;
+  flex-direction: column;
+  background-color: #0b1910;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px;
+  background-repeat: repeat, repeat;
+  background-attachment: fixed;
+  color: #eef3f5;
+  font-family: "Roboto", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+body.subpage-unified .sp-shell {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 26px 24px 48px;
+}
+
+/* Override legacy contact.css bright cards cleanly on unified pages */
+body.subpage-unified.subpage .container {
+  max-width: 780px;
+  width: calc(100% - 48px);
+  margin: 24px auto 0;
+  padding: 26px 28px;
+  border-radius: 12px;
+  background-color: #161b22;
+  border: 1px solid #263b2d;
+  color: #eef3f5;
+  box-shadow: none;
+}
+
+body.subpage-unified.subpage .container:first-of-type {
+  margin-top: 0;
+}
+
+body.subpage-unified.subpage .container.content-card {
+  background-color: #161b22;
+  border: 1px solid #263b2d;
+  border-top: 3px solid #317066;
+  color: #eef3f5;
+  box-shadow: none;
+}
+
+body.subpage-unified.subpage .container h1 {
+  margin: 0 0 12px;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: start;
+}
+
+body.subpage-unified.subpage .container p,
+body.subpage-unified.subpage .container li {
+  color: #b7c6c2;
+  font-size: 0.96rem;
+  line-height: 1.72;
+}
+
+body.subpage-unified.subpage .container a {
+  color: #56c9ab;
+}
+
+body.subpage-unified.subpage .privacy-card h1,
+body.subpage-unified.subpage .privacy-section h2 {
+  color: #ffffff;
+}
+
+body.subpage-unified.subpage .privacy-updated {
+  color: #8a9e99;
+}
+
+body.subpage-unified.subpage .privacy-section p,
+body.subpage-unified.subpage .privacy-section li {
+  color: #b7c6c2;
+}
+
+body.subpage-unified.subpage .container.content-card.privacy-card {
+  max-width: 780px;
+  text-align: start;
+}
+
+/* Contact form dark-forest styling */
+body.subpage-unified .form-group label {
+  color: #eef3f5;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+body.subpage-unified .form-group input[type="text"],
+body.subpage-unified .form-group input[type="email"],
+body.subpage-unified .form-group textarea {
+  background-color: #0e1a13;
+  border: 1px solid #2e3b35;
+  border-radius: 8px;
+  color: #eef3f5;
+  font-size: 0.95rem;
+}
+
+body.subpage-unified .form-group input[type="text"]:focus,
+body.subpage-unified .form-group input[type="email"]:focus,
+body.subpage-unified .form-group textarea:focus {
+  border-color: #43a38c;
+  outline: 2px solid rgba(67, 163, 140, 0.22);
+}
+
+body.subpage-unified .submit-button {
+  background-color: #1c862e;
+  border: 1px solid #269c39;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+body.subpage-unified .submit-button:hover {
+  background-color: #239936;
+}
+
+/* Restrained matte Web App, Social & Support cards (no yellow/neon clash) */
+body.subpage-unified #webapp,
+body.subpage-unified #socialmedia,
+body.subpage-unified #support {
+  background-color: #1b2421;
+  border: 1px solid #263b2d;
+  border-radius: 12px;
+  color: #eef3f5;
+  box-shadow: none;
+  margin: 18px auto 0;
+  padding: 20px 24px;
+  width: 100%;
+  max-width: 780px;
+}
+
+body.subpage-unified #webapp h1,
+body.subpage-unified #socialmedia h1,
+body.subpage-unified #support h1 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 6px;
+}
+
+body.subpage-unified #webapp .info,
+body.subpage-unified #socialmedia .info,
+body.subpage-unified #support .info {
+  font-size: 0.9rem;
+  color: #b7c6c2;
+  margin-bottom: 14px;
+}
+
+body.subpage-unified .add-button {
+  background-color: #1c862e;
+  border: 1px solid #269c39;
+  color: #ffffff;
+  padding: 0 18px;
+  height: 38px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+body.subpage-unified .add-button:hover {
+  background-color: #239936;
+}
+
+body.subpage-unified .social-icons {
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+body.subpage-unified .social-icons a {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 10px;
+  background-color: #101714;
+  border: 1px solid #263b2d;
+  overflow: hidden;
+}
+
+body.subpage-unified .social-icons a img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: block;
+}
+
+body.subpage-unified .social-icons a:hover {
+  background-color: #1c3326;
+  border-color: #43a38c;
+}
+
+body.subpage-unified #form-status {
+  color: #eef3f5;
+  background-color: #101714;
+  border: 1px solid #263b2d;
+}
+
+body.subpage-unified #form-status.success {
+  color: #6ee7b7;
+  background-color: #0e241b;
+  border-color: #2f7a59;
+}
+
+body.subpage-unified #form-status.error {
+  color: #fca5a5;
+  background-color: #2a1414;
+  border-color: #7f2d2d;
+}
+
+body.subpage-unified .support-divider {
+  color: #8a9e99;
+}
+
+body.subpage-unified .support-divider::before,
+body.subpage-unified .support-divider::after {
+  background-color: #263b2d;
+}
+
+body.subpage-unified .paypal-powered-by {
+  color: #b7c6c2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+body.subpage-unified .paypal-powered-by img {
+  background: #f4f6f8;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+body.subpage-unified .paypal-donate-form > img {
+  background: #f4f6f8;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+body.subpage-unified .sp-hero {
+  padding: 22px 24px;
+  border-radius: 12px;
+  background-color: #161b22;
+  border: 1px solid #263b2d;
+  border-top: 3px solid #317066;
+  margin-bottom: 16px;
+}
+
+body.subpage-unified .sp-hero h1 {
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  margin: 0 0 6px;
+}
+
+body.subpage-unified .sp-hero p {
+  font-size: 0.93rem;
+}
+
+body.subpage-unified footer {
+  width: 100%;
+  margin-top: auto;
+  border-top: 2px solid #317066;
+  background-color: #161b22;
+  padding: 30px 24px 26px;
+}
+
+body.subpage-unified footer::after {
+  display: none;
+}
+
+/* On subpages, show the standard mobile search/lang/home actions smoothly */
+@media (max-width: 900px) {
+  body.subpage-unified {
+    padding-top: 52px;
+  }
+
+  body.subpage-unified .sp-shell {
+    padding: 16px 14px 36px;
+  }
+
+  body.subpage-unified.subpage .container,
+  body.subpage-unified #webapp,
+  body.subpage-unified #socialmedia,
+  body.subpage-unified #support {
+    width: 100%;
+    padding: 18px 16px;
+  }
+
+  body.subpage-unified footer {
+    padding: 24px 16px 24px;
+  }
+}
+
+/* Keep Arabic script readable inside unified subpages */
+.sp-shell[dir="rtl"] .sp-card,
+.sp-shell[dir="rtl"] .sp-prose-card,
+.sp-shell[dir="rtl"] .sp-form-card,
+.sp-shell[dir="rtl"] .sp-hero,
+.sp-shell[dir="rtl"] .sp-faq-item,
+.sp-shell[dir="rtl"] .container {
+  text-align: right;
+  font-family: "Amiri", "Roboto", sans-serif;
+}
+
+.sp-shell[dir="rtl"] .sp-input,
+.sp-shell[dir="rtl"] .sp-select,
+.sp-shell[dir="rtl"] .sp-textarea,
+.sp-shell[dir="rtl"] .sp-chip,
+.sp-shell[dir="rtl"] .sp-btn,
+.sp-shell[dir="rtl"] .world-play-btn {
+  font-family: "Roboto", "Segoe UI", sans-serif;
+}
+
+.sp-shell[dir="rtl"] .sp-search-wrap svg {
+  left: auto;
+  right: 12px;
+}
+
+.sp-shell[dir="rtl"] .sp-search-wrap .sp-input {
+  padding-left: 12px;
+  padding-right: 36px;
+}
+
+/* Clear any old legacy footer-margin when unified footer sits inside body */
+body.subpage-unified .sp-page-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+body.subpage-unified .sp-page-stack > .container {
+  width: 100%;
+  margin: 0;
+}
+
+/* Compact topnav desktop action visibility on subpages */
+@media (max-width: 760px) {
+  body.subpage-unified .topnav-desktop-action {
+    display: none;
+  }
+}
+
