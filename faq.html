@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ — Frequently Asked Questions | iRadio.ma</title>
+  <meta name="description" content="Find answers to common questions about listening to Moroccan and world radio stations on iRadio.ma, submitting stations, buffering, favorites, and privacy." />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="./nav.css?v=1" rel="stylesheet" />
+  <link href="./subpages.css?v=3" rel="stylesheet" />
+  <script src="./nav.js?v=1" defer></script>
+</head>
+<body class="subpage-body" data-nav-page="faq">
+  <header class="sp-topbar">
+    <a class="sp-topbar-brand" href="index.html" aria-label="iRadio.ma Home">
+      <img class="sp-brand-icon" src="./favicon_io/android-chrome-192x192.png" alt="iRadio.ma" />
+      <img class="sp-brand-word" src="./icon/logotext.png" alt="iRadio.ma" />
+    </a>
+    <div class="sp-topbar-actions">
+      <div class="sp-lang-group" role="group" aria-label="Language">
+        <button type="button" class="sp-lang-btn" data-set-lang="ar">AR</button>
+        <button type="button" class="sp-lang-btn" data-set-lang="fr">FR</button>
+        <button type="button" class="sp-lang-btn" data-set-lang="en">EN</button>
+      </div>
+      <a class="sp-topbar-link" href="index.html">Listen Live</a>
+    </div>
+  </header>
+
+  <main class="sp-shell">
+    <section class="sp-hero">
+      <span class="sp-kicker">Help Center</span>
+      <h1>Frequently Asked Questions</h1>
+      <p>Everything you need to know about streaming Moroccan &amp; world radio on iRadio.ma, troubleshooting playback, submitting stations, and managing your preferences.</p>
+    </section>
+
+    <section class="sp-toolbar" aria-label="Search FAQ">
+      <div class="sp-search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input class="sp-input" id="faq-search" type="search" placeholder="Search questions (e.g. buffering, submit, app, favorites)..." autocomplete="off" />
+      </div>
+    </section>
+
+    <div class="sp-chips" id="faq-cats" role="group" aria-label="FAQ categories">
+      <button type="button" class="sp-chip is-active" data-cat="all">All</button>
+      <button type="button" class="sp-chip" data-cat="listening">Listening &amp; Audio</button>
+      <button type="button" class="sp-chip" data-cat="features">World, News &amp; Events</button>
+      <button type="button" class="sp-chip" data-cat="broadcasters">Broadcasters</button>
+      <button type="button" class="sp-chip" data-cat="privacy">Privacy &amp; App</button>
+    </div>
+
+    <section id="faq-list" class="sp-faq-list">
+      <details class="sp-faq-item" data-cat="listening" open>
+        <summary>Is iRadio.ma free to use?</summary>
+        <div class="sp-faq-answer">Yes. iRadio.ma is 100% free with no account required to listen to Moroccan FM/AM stations or browse the World Radio directory.</div>
+      </details>
+
+      <details class="sp-faq-item" data-cat="listening">
+        <summary>Why does a radio station sometimes take a few seconds to start or show Offline?</summary>
+        <div class="sp-faq-answer">Audio streams come directly from each broadcaster’s live server. iRadio.ma uses fast-start playback optimization and HLS live buffering to minimize startup delay, but occasional station maintenance, network firewalls, or geo-restrictions from the broadcaster can temporarily interrupt playback.</div>
+      </details>
+
+      <details class="sp-faq-item" data-cat="listening">
+        <summary>Do you display raw stream URLs when hovering over station tiles?</summary>
+        <div class="sp-faq-answer">No. Station tiles handle stream addresses internally so your interface stays clean and uncluttered without exposing raw stream URLs in the browser status bar.</div>
+      </details>
+
+      <details class="sp-faq-item" data-cat="features">
+        <summary>What is the Featured / Best Channels (“الأكثر تميزاً”) section?</summary>
+        <div class="sp-faq-answer">It highlights our most popular and flagship Moroccan stations across news, music, sports, culture, and spirituality right at the top of the home player so you can start listening in one tap.</div>
+      </details>
+
+      <details class="sp-faq-item" data-cat="features">
+        <summary>Where do World Radio stations come from?</summary>
+        <div class="sp-faq-answer">The <a href="world.html">World Radio</a> explorer connects to the community-maintained open-source Radio Browser directory, letting you filter thousands of global stations by country, category, language, or popularity.</div>
+      </details>
+
+      <details class="sp-faq-item" data-cat="features">
+        <summary>How are Moroccan News and Events updated?</summary>
+        <div class="sp-faq-answer">Our automated pipeline aggregates public headlines from Moroccan Arabic, French, and English RSS sources alongside major annual cultural and festival highlights. Updates run automatically on a scheduled workflow so fresh articles and event announcements appear continuously.</div>
+      </details>
+
+      <details class="sp-faq-item" data-cat="broadcasters">
+        <summary>How can I add my radio station or update an existing stream URL?</summary>
+        <div class="sp-faq-answer">Visit the <a href="submit-channel.html">Submit Channel</a> page, choose <strong>New Channel</strong>, <strong>Update Info</strong>, or <strong>Broken Link</strong>, and provide the stream URL, category, region, and contact email. Our team reviews every request.</div>
+      </details>
+
+      <details class="sp-faq-item" data-cat="broadcasters">
+        <summary>How do broadcasters request a takedown or ownership change?</summary>
+        <div class="sp-faq-answer">Please reach out via <a href="contact.html">Contact</a> or review our broadcaster rights policy on the <a href="legal.html">Legal</a> page. Verified requests are processed promptly.</div>
+      </details>
+
+      <details class="sp-faq-item" data-cat="privacy">
+        <summary>Where are my favorites, language choice, and last played station stored?</summary>
+        <div class="sp-faq-answer">Your preferences are stored locally in your browser using <code>localStorage</code>. We do not require registration or upload your listening favorites to a personal account.</div>
+      </details>
+
+      <details class="sp-faq-item" data-cat="privacy">
+        <summary>Can I install iRadio.ma as an app on my phone or computer?</summary>
+        <div class="sp-faq-answer">Yes! iRadio.ma supports Progressive Web App (PWA) installation. Use your browser’s “Install App” or “Add to Home Screen” option—or click the App button on the main player page—for instant one-tap access.</div>
+      </details>
+    </section>
+
+    <footer class="sp-footer">
+      <span>© 2020–2026 iRadio.ma · Help &amp; FAQ</span>
+      <div class="sp-footer-links">
+        <a href="index.html">Radio</a>
+        <a href="world.html">World</a>
+        <a href="news.html">News</a>
+        <a href="events.html">Events</a>
+        <a href="submit-channel.html">Submit Channel</a>
+        <a href="legal.html">Legal</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const LANG_KEY = 'iradio_lang';
+      let activeCat = 'all';
+      const searchEl = document.getElementById('faq-search');
+      const items = Array.from(document.querySelectorAll('#faq-list .sp-faq-item'));
+
+      function filter() {
+        const q = (searchEl.value || '').trim().toLowerCase();
+        items.forEach((el) => {
+          const catOk = activeCat === 'all' || el.dataset.cat === activeCat;
+          const textOk = !q || el.textContent.toLowerCase().includes(q);
+          el.hidden = !(catOk && textOk);
+          if (q && catOk && textOk) el.open = true;
+        });
+      }
+
+      document.querySelectorAll('#faq-cats .sp-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          document.querySelectorAll('#faq-cats .sp-chip').forEach((b) => b.classList.toggle('is-active', b === btn));
+          filter();
+        });
+      });
+      searchEl.addEventListener('input', filter);
+
+      function applyLang(lang) {
+        localStorage.setItem(LANG_KEY, lang);
+        document.documentElement.setAttribute('lang', lang);
+        document.documentElement.setAttribute('data-lang', lang);
+        document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+        document.querySelectorAll('[data-set-lang]').forEach((b) => b.classList.toggle('is-active', b.dataset.setLang === lang));
+        window.dispatchEvent(new CustomEvent('iradio:langchange', { detail: { lang } }));
+      }
+      document.querySelectorAll('[data-set-lang]').forEach((b) => b.addEventListener('click', () => applyLang(b.dataset.setLang)));
+      const saved = (localStorage.getItem(LANG_KEY) || 'en').slice(0, 2).toLowerCase();
+      applyLang(saved === 'ar' || saved === 'fr' ? saved : 'en');
+    })();
+  </script>
+</body>
+</html>

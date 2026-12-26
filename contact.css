@@ -29,7 +29,7 @@ body.subpage .container.content-card {
 .form-group label {
     margin-bottom: 0.5rem;
     font-weight: bold;
-    color: #fefefe;
+    color: #1f242c;
 }
 
 .form-group input[type="text"],
@@ -141,7 +141,7 @@ body.subpage .container.content-card {
     font-family: 'Amiri', serif;
     font-weight: bold;
     color: #181414;
-    background: linear-gradient(135deg, rgba(255, 245, 224, 0.94), rgba(220, 248, 236, 0.94));
+    background-color: #f3efe4;
     width: 95%;
     margin: 30px auto 60px;
     border-radius: 20px;

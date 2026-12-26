@@ -85,6 +85,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const MAX_RECENT = 12;
     const FAVORITES_CAT = '__favorites__';
     const RECENT_CAT = '__recent__';
+    const FEATURED_CAT = '__featured__';
+    const FEATURED_STATION_IDS = [20, 15, 17, 18, 40, 14, 13, 36, 37, 50, 35, 34, 11, 10, 38, 12];
 
     let activeCategory = 'All';
     let activeCountry = 'All';
@@ -161,7 +163,25 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    function trFeaturedLabel() {
+        const lang = (document.documentElement.getAttribute('data-lang') || document.documentElement.getAttribute('lang') || 'en').slice(0, 2).toLowerCase();
+        if (lang === 'ar') return 'الأكثر تميزاً';
+        if (lang === 'fr') return 'Sélection';
+        return 'Featured';
+    }
+
+    function trFeaturedSubtitle() {
+        const lang = (document.documentElement.getAttribute('data-lang') || document.documentElement.getAttribute('lang') || 'en').slice(0, 2).toLowerCase();
+        if (lang === 'ar') return 'أشهر القنوات المغربية استماعاً';
+        if (lang === 'fr') return 'Les stations marocaines incontournables';
+        return 'Top Moroccan live stations';
+    }
+
     function updateSpecialCategoryCounts() {
+        const featuredBtn = document.querySelector(`.category-button[data-category="${FEATURED_CAT}"]`);
+        if (featuredBtn) {
+            featuredBtn.textContent = `★ ${trFeaturedLabel()}`;
+        }
         const favBtn = document.querySelector(`.category-button[data-category="${FAVORITES_CAT}"]`);
         if (favBtn) {
             const count = favoriteIds.filter(id => stationLookup.has(id)).length;
@@ -273,7 +293,17 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             }
 
-            const initialQuery = new URLSearchParams(window.location.search).get('q');
+            const params = new URLSearchParams(window.location.search);
+            const initialView = params.get('view');
+            if (initialView === 'featured') {
+                activeCategory = FEATURED_CAT;
+                document.querySelectorAll('.category-button').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.category === FEATURED_CAT);
+                });
+                renderPlaylist(activeCategory, activeCountry);
+            }
+
+            const initialQuery = params.get('q');
             if (initialQuery && searchInput) {
                 searchInput.value = initialQuery;
                 searchInput.dispatchEvent(new Event('input', { bubbles: true }));
@@ -320,7 +350,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!categoryButtonsElement) return;
 
         const uniqueCats = [...new Set(stations.flatMap(s => Array.isArray(s.category) ? s.category : [s.category]).filter(Boolean))];
-        const categories = ['All', FAVORITES_CAT, RECENT_CAT, ...uniqueCats];
+        const categories = ['All', FEATURED_CAT, FAVORITES_CAT, RECENT_CAT, ...uniqueCats];
         const fragment = document.createDocumentFragment();
 
         categories.forEach(category => {
@@ -328,8 +358,9 @@ document.addEventListener('DOMContentLoaded', function () {
             button.type = 'button';
             button.className = `category-button${category === activeCategory ? ' active' : ''}`;
             if (category === FAVORITES_CAT) button.classList.add('category-button-special');
+            if (category === FEATURED_CAT) button.classList.add('category-button-featured');
             button.dataset.category = category;
-            button.textContent = trCat(category);
+            button.textContent = category === FEATURED_CAT ? `★ ${trFeaturedLabel()}` : trCat(category);
             button.addEventListener('click', function () {
                 activeCategory = this.dataset.category;
                 renderPlaylist(activeCategory, activeCountry);
@@ -413,7 +444,9 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         let filteredStations;
-        if (category === FAVORITES_CAT) {
+        if (category === FEATURED_CAT) {
+            filteredStations = FEATURED_STATION_IDS.map(id => stationLookup.get(id)).filter(Boolean);
+        } else if (category === FAVORITES_CAT) {
             filteredStations = favoriteIds.map(id => stationLookup.get(id)).filter(Boolean);
         } else if (category === RECENT_CAT) {
             filteredStations = recentIds.map(id => stationLookup.get(id)).filter(Boolean);
@@ -431,7 +464,9 @@ document.addEventListener('DOMContentLoaded', function () {
             filteredStations = filteredStations.filter(station => (station.country || 'Morocco') === country);
         }
 
-        const useFlatOrder = category === FAVORITES_CAT || category === RECENT_CAT;
+        renderFeaturedShelf();
+
+        const useFlatOrder = category === FEATURED_CAT || category === FAVORITES_CAT || category === RECENT_CAT;
         const bundles = useFlatOrder ? {} : identifyBundles(filteredStations);
         const renderedMainStations = new Set();
 
@@ -440,14 +475,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
         function createStationCard(station, liClass, bundleOptions = null) {
             const li = document.createElement('li');
-            if (liClass) li.className = liClass;
+            const classTokens = [];
+            if (liClass) classTokens.push(liClass);
+            if (bundleOptions?.isMainBundle) classTokens.push('is-bundle-main');
+            if (classTokens.length) li.className = classTokens.join(' ');
             if (bundleOptions?.bundleMainId) {
                 li.setAttribute('data-bundle-main', String(bundleOptions.bundleMainId));
             }
 
+            // Intentionally omit href so browsers never reveal internal stream URLs at bottom-left on hover
             const link = document.createElement('a');
             link.dataset.id = String(station.id);
-            link.href = normalizeSafeAssetOrStreamUrl(station.streamUrl, '#');
+            link.setAttribute('role', 'button');
+            link.setAttribute('tabindex', '0');
+            link.setAttribute('aria-label', station.title || 'Play radio station');
 
             const isComingSoon = station.status === 'coming soon';
             const container = document.createElement('div');
@@ -467,14 +508,26 @@ document.addEventListener('DOMContentLoaded', function () {
             titleSpan.className = 'radiotitle';
             titleSpan.textContent = station.title || '';
 
-            container.appendChild(img);
-            container.appendChild(titleSpan);
-
             if (bundleOptions?.isMainBundle) {
+                const brandWrap = document.createElement('div');
+                brandWrap.className = 'bundle-brand-side';
+                brandWrap.appendChild(img);
+                brandWrap.appendChild(titleSpan);
+                container.appendChild(brandWrap);
+
                 const indicatorDiv = document.createElement('div');
                 indicatorDiv.className = 'bundle-indicator';
-                indicatorDiv.addEventListener('click', (event) => {
+                indicatorDiv.setAttribute('role', 'button');
+                indicatorDiv.setAttribute('tabindex', '0');
+                indicatorDiv.setAttribute('aria-label', `Toggle ${station.title} bundle`);
+                const handleToggle = (event) => {
                     toggleInlineBundle(station.id, event);
+                };
+                indicatorDiv.addEventListener('click', handleToggle);
+                indicatorDiv.addEventListener('keydown', (event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        handleToggle(event);
+                    }
                 });
 
                 const bundleNameDiv = document.createElement('div');
@@ -487,20 +540,137 @@ document.addEventListener('DOMContentLoaded', function () {
                 bundleCountDiv.dataset.stationCount = String(bundleOptions.stationCount);
                 bundleCountDiv.textContent = tr('bundle.count', `${bundleOptions.stationCount} stations`, { count: bundleOptions.stationCount });
 
+                const metaRow = document.createElement('div');
+                metaRow.className = 'bundle-meta-row';
+                metaRow.appendChild(bundleCountDiv);
+
                 const arrowSpan = document.createElement('span');
                 arrowSpan.className = bundleOptions.isExpandedByDefault ? 'bundle-arrow expanded' : 'bundle-arrow';
                 arrowSpan.id = `bundle-arrow-${station.id}`;
                 arrowSpan.textContent = '▶';
+                metaRow.appendChild(arrowSpan);
 
-                indicatorDiv.appendChild(bundleNameDiv);
-                indicatorDiv.appendChild(bundleCountDiv);
-                indicatorDiv.appendChild(arrowSpan);
+                if (Array.isArray(bundleOptions.subStations) && bundleOptions.subStations.length > 0) {
+                    const previewRow = document.createElement('div');
+                    previewRow.className = 'bundle-mini-previews';
+                    bundleOptions.subStations.slice(0, 3).forEach(sub => {
+                        const miniImg = document.createElement('img');
+                        miniImg.src = normalizeSafeAssetOrStreamUrl(sub.imageUrl, './image/defaultplayerimg.webp');
+                        miniImg.alt = '';
+                        miniImg.loading = 'lazy';
+                        previewRow.appendChild(miniImg);
+                    });
+                    if (bundleOptions.subStations.length > 3) {
+                        const moreSpan = document.createElement('span');
+                        moreSpan.className = 'bundle-mini-more';
+                        moreSpan.textContent = `+${bundleOptions.subStations.length - 3}`;
+                        previewRow.appendChild(moreSpan);
+                    }
+                    indicatorDiv.appendChild(bundleNameDiv);
+                    indicatorDiv.appendChild(previewRow);
+                    indicatorDiv.appendChild(metaRow);
+                } else {
+                    indicatorDiv.appendChild(bundleNameDiv);
+                    indicatorDiv.appendChild(metaRow);
+                }
+
                 container.appendChild(indicatorDiv);
+            } else {
+                container.appendChild(img);
+                container.appendChild(titleSpan);
             }
 
             link.appendChild(container);
             li.appendChild(link);
             return li;
+        }
+
+        function renderFeaturedShelf() {
+            const mainEl = document.getElementById('main');
+            const playlistEl = document.getElementById('playlist');
+            if (!mainEl || !playlistEl) return;
+
+            let shelf = document.getElementById('featured-channels-section');
+            const query = searchInput ? searchInput.value.trim() : '';
+            const showShelf = activeCategory === 'All' && activeCountry === 'All' && !query;
+
+            if (!showShelf) {
+                if (shelf) shelf.hidden = true;
+                return;
+            }
+
+            if (!shelf) {
+                shelf = document.createElement('section');
+                shelf.id = 'featured-channels-section';
+                shelf.className = 'featured-shelf';
+                shelf.setAttribute('aria-label', 'Featured Moroccan channels');
+                mainEl.insertBefore(shelf, playlistEl);
+            }
+
+            const featuredStations = FEATURED_STATION_IDS.slice(0, 10)
+                .map(id => stationLookup.get(id))
+                .filter(Boolean);
+
+            const header = document.createElement('div');
+            header.className = 'featured-shelf-header';
+            const titleWrap = document.createElement('div');
+            const heading = document.createElement('h2');
+            heading.className = 'featured-shelf-title';
+            heading.textContent = trFeaturedLabel();
+            const sub = document.createElement('span');
+            sub.className = 'featured-shelf-sub';
+            sub.textContent = trFeaturedSubtitle();
+            titleWrap.appendChild(heading);
+            titleWrap.appendChild(sub);
+
+            const seeAllBtn = document.createElement('button');
+            seeAllBtn.type = 'button';
+            seeAllBtn.className = 'featured-shelf-all';
+            const uiLang = (document.documentElement.getAttribute('data-lang') || 'en').slice(0, 2);
+            seeAllBtn.textContent = uiLang === 'ar' ? 'عرض الكل ←' : uiLang === 'fr' ? 'Voir tout →' : 'View all →';
+            seeAllBtn.setAttribute('aria-label', trFeaturedLabel());
+            seeAllBtn.addEventListener('click', () => {
+                activeCategory = FEATURED_CAT;
+                document.querySelectorAll('.category-button').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.category === FEATURED_CAT);
+                });
+                renderPlaylist(activeCategory, activeCountry);
+            });
+
+            header.appendChild(titleWrap);
+            header.appendChild(seeAllBtn);
+
+            const track = document.createElement('div');
+            track.className = 'featured-shelf-track';
+            featuredStations.forEach(st => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'featured-card';
+                btn.dataset.stationId = String(st.id);
+                if (playlistManager?.currentStationId === st.id) {
+                    btn.classList.add('is-active');
+                }
+                const logo = document.createElement('img');
+                logo.src = normalizeSafeAssetOrStreamUrl(st.imageUrl, './image/defaultplayerimg.webp');
+                logo.alt = st.title || '';
+                logo.loading = 'lazy';
+                const name = document.createElement('span');
+                name.className = 'featured-card-title';
+                name.textContent = st.title || '';
+                btn.appendChild(logo);
+                btn.appendChild(name);
+                btn.addEventListener('click', async () => {
+                    if (playlistManager) {
+                        await playlistManager.setTrackByStationId(st.id);
+                        togglePlayPause();
+                        track.querySelectorAll('.featured-card').forEach(c => c.classList.toggle('is-active', Number(c.dataset.stationId) === st.id));
+                    }
+                });
+                track.appendChild(btn);
+            });
+
+            shelf.replaceChildren(header, track);
+            shelf.hidden = false;
         }
 
         const currentActiveId = playlistManager?.currentStationId || null;
@@ -522,6 +692,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 fragment.appendChild(createStationCard(station, liClass, {
                     isMainBundle: true,
                     stationCount,
+                    subStations: bundle.subStations,
                     isExpandedByDefault
                 }));
 
@@ -818,7 +989,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         attachEventListeners() {
             document.querySelectorAll(`#${this.playlistId} li a`).forEach((element) => {
-                element.addEventListener('click', async (e) => {
+                const activate = async (e) => {
                     e.preventDefault();
 
                     const listItem = element.closest('li');
@@ -837,6 +1008,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
                     await this.setTrackByStationId(stationId);
                     togglePlayPause();
+                };
+
+                element.addEventListener('click', activate);
+                element.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        activate(e);
+                    }
                 });
             });
         }
@@ -1274,7 +1452,7 @@ document.addEventListener('DOMContentLoaded', function () {
             this.hasLoadedStream = true;
             saveLastStationId(station.id);
 
-            const trackHref = anchor ? anchor.getAttribute('href') : normalizeSafeAssetOrStreamUrl(station.streamUrl, '');
+            const trackHref = normalizeSafeAssetOrStreamUrl(station.streamUrl, '');
             const ext = (trackHref || '').split('.').pop().split('?')[0].toLowerCase();
 
             if (this.hls) {
@@ -2021,22 +2199,33 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         const filterEmpty = document.getElementById('playlist-filter-empty-state');
+        const featuredShelf = document.getElementById('featured-channels-section');
         if (rawTerm) {
             if (filterEmpty) filterEmpty.hidden = true;
+            if (featuredShelf) featuredShelf.hidden = true;
             updateEmptySearchState(visibleCount, rawTerm);
         } else {
             updateEmptySearchState(visibleCount, '');
             updateFilterEmptyState(visibleCount);
+            if (featuredShelf && activeCategory === 'All' && activeCountry === 'All') {
+                featuredShelf.hidden = false;
+            }
         }
     }
 
     function refreshPlayerTranslations() {
         document.querySelectorAll('.category-button').forEach(btn => {
             if (btn.dataset.category) {
-                btn.textContent = trCat(btn.dataset.category);
+                btn.textContent = btn.dataset.category === FEATURED_CAT
+                    ? `★ ${trFeaturedLabel()}`
+                    : trCat(btn.dataset.category);
             }
         });
         updateSpecialCategoryCounts();
+        const featHeading = document.querySelector('#featured-channels-section .featured-shelf-title');
+        const featSub = document.querySelector('#featured-channels-section .featured-shelf-sub');
+        if (featHeading) featHeading.textContent = trFeaturedLabel();
+        if (featSub) featSub.textContent = trFeaturedSubtitle();
 
         const counts = new Map();
         allStations.forEach(st => {

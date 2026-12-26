@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" data-lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morocco News — Automated Live Feed | iRadio.ma</title>
+  <meta name="description" content="Latest Moroccan news automatically aggregated from trusted Arabic, French, and English sources. Filter by language, category, source, or keyword on news.iradio.ma." />
+  <meta property="og:title" content="Morocco News — iRadio.ma" />
+  <meta property="og:description" content="Automated Moroccan news headlines across politics, economy, sports, culture, and society." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=JetBrains+Mono:wght@400;500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="./nav.css?v=1" rel="stylesheet" />
+  <link href="./news-broadside.css?v=4" rel="stylesheet" />
+  <script src="./nav.js?v=1" defer></script>
+  <script src="./news.js?v=3" defer></script>
+</head>
+<body class="news-broadside" data-nav-page="news">
+  <div class="nb-shell">
+    <!-- Newspaper Broadside Masthead -->
+    <header class="nb-header">
+      <div class="nb-topline">
+        <a class="nb-topline-brand" href="index.html">
+          <span>iRadio.ma</span>
+          <span aria-hidden="true">·</span>
+          <span id="news-topline-edition">news.iradio.ma</span>
+        </a>
+        <span class="nb-topline-accent" id="news-topline-updated" data-t="toplineFeed">تغطية RSS مباشرة</span>
+      </div>
+
+      <div class="nb-header-main">
+        <div class="nb-title-block">
+          <h1 class="nb-masthead-title" data-t="title">أخبار المغرب</h1>
+          <span class="nb-masthead-kicker">news.iradio.ma</span>
+        </div>
+
+        <p class="nb-masthead-summary" data-t="subtitle">أحدث الأخبار المغربية مجمعة تلقائياً من مصادر عربية وفرنسية وإنجليزية موثوقة بروابط مباشرة وتغطية متواصلة.</p>
+
+        <div class="nb-header-actions">
+          <div class="nb-lang-switch" role="group" aria-label="Language">
+            <button type="button" class="nb-lang-btn is-active" data-set-lang="ar">AR</button>
+            <button type="button" class="nb-lang-btn" data-set-lang="fr">FR</button>
+            <button type="button" class="nb-lang-btn" data-set-lang="en">EN</button>
+          </div>
+          <a class="nb-listen-btn" href="index.html" data-t="navBack">استمع الآن ←</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Broadside Filter Deck -->
+    <section class="nb-filter-deck" aria-label="Filter Moroccan news">
+      <div class="nb-search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input class="nb-search-input" id="news-search" type="search" placeholder="ابحث في العناوين، المواضيع، والمدن..." autocomplete="off" data-t-ph="searchPh" />
+      </div>
+
+      <div class="nb-categories" id="news-categories" role="group" aria-label="News categories"></div>
+
+      <div class="nb-selects">
+        <select class="nb-select" id="news-lang-filter" aria-label="Filter by article language">
+          <option value="all" data-t="allLangs">جميع اللغات</option>
+          <option value="ar">العربية (AR)</option>
+          <option value="fr">Français (FR)</option>
+          <option value="en">English (EN)</option>
+        </select>
+        <select class="nb-select" id="news-source-filter" aria-label="Filter by source">
+          <option value="all" data-t="allSources">جميع المصادر</option>
+        </select>
+      </div>
+    </section>
+
+    <main>
+      <!-- Primary 3-Column Editorial Spread -->
+      <section class="nb-spread" id="news-spread" aria-live="polite">
+        <div class="nb-state-box" data-t="loading">جارٍ تحميل الأخبار…</div>
+      </section>
+
+      <!-- Full Archive Ledger (remaining articles) -->
+      <section class="nb-archive-section" id="news-archive-section" hidden>
+        <div class="nb-archive-header">
+          <h2 class="nb-archive-title" data-t="archiveTitle">المزيد من الأخبار</h2>
+          <span class="nb-archive-meta" id="news-archive-meta"></span>
+        </div>
+        <div class="nb-archive-grid" id="news-archive-grid"></div>
+        <div class="nb-archive-actions" id="news-archive-actions" hidden>
+          <button type="button" class="nb-load-more-btn" id="news-load-more" data-t="loadMore">عرض المزيد</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Broadside Footer -->
+    <footer class="nb-footer">
+      <div id="news-footer-status">news.iradio.ma</div>
+      <div class="nb-footer-links">
+        <a href="index.html" data-t="footRadio">إذاعات</a>
+        <a href="world.html" data-t="footWorld">العالم</a>
+        <a href="events.html" data-t="footEvents">فعاليات</a>
+        <a href="submit-channel.html" data-t="footSubmit">إضافة قناة</a>
+        <a href="faq.html">FAQ</a>
+        <a href="legal.html" data-t="footLegal">قانوني</a>
+        <span>© 2020–2026 iRadio.ma</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -447,49 +447,47 @@ button.frozen-lake-close[hidden] {
 
 button.frozen-lake-close {
     position: absolute;
-    top: -9px;
-    left: -9px;
+    top: 6px;
+    left: 6px;
     z-index: 6;
-    width: 28px;
-    height: 28px;
+    width: 20px;
+    height: 20px;
     margin: 0;
     padding: 0;
     border-radius: 50%;
-    border: 1.5px solid rgba(220, 245, 255, 0.92);
-    background: linear-gradient(145deg, rgba(20, 56, 82, 0.92), rgba(10, 30, 46, 0.95));
-    color: #f0f9ff;
+    border: none;
+    background: rgba(240, 249, 255, 0.86);
+    color: #0f2e44;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     pointer-events: auto;
-    box-shadow:
-        0 4px 12px rgba(4, 20, 34, 0.48),
-        inset 0 1px 0 rgba(255, 255, 255, 0.35);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    transition: opacity 0.22s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s ease, border-color 0.18s ease;
+    box-shadow: 0 2px 6px rgba(4, 22, 36, 0.28);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transition: opacity 0.2s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease, color 0.16s ease;
 }
 
 /* Generous invisible tap halo for comfortable mobile taps */
 button.frozen-lake-close::after {
     content: "";
     position: absolute;
-    inset: -8px;
+    inset: -10px;
     border-radius: 50%;
 }
 
 button.frozen-lake-close svg {
-    width: 13px;
-    height: 13px;
+    width: 10px;
+    height: 10px;
     display: block;
     pointer-events: none;
 }
 
 button.frozen-lake-close:hover {
-    background: linear-gradient(145deg, rgba(30, 86, 124, 0.96), rgba(16, 48, 72, 0.98));
-    border-color: #ffffff;
-    transform: scale(1.08);
+    background: #ffffff;
+    color: #062133;
+    transform: scale(1.1);
 }
 
 button.frozen-lake-close:active {

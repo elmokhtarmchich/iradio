@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submit or Update a Radio Channel | iRadio.ma</title>
+  <meta name="description" content="Broadcasters, organizations, and listeners can submit a new radio station, request updates, or report a broken stream link to iRadio.ma." />
+  <meta property="og:title" content="Submit a Radio Channel — iRadio.ma" />
+  <meta property="og:description" content="Add your station, update metadata, or report a broken stream on iRadio.ma." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="./nav.css?v=1" rel="stylesheet" />
+  <link href="./subpages.css?v=3" rel="stylesheet" />
+  <script src="./nav.js?v=1" defer></script>
+</head>
+<body class="subpage-body" data-nav-page="submit">
+  <header class="sp-topbar">
+    <a class="sp-topbar-brand" href="index.html" aria-label="iRadio.ma Home">
+      <img class="sp-brand-icon" src="./favicon_io/android-chrome-192x192.png" alt="iRadio.ma" />
+      <img class="sp-brand-word" src="./icon/logotext.png" alt="iRadio.ma" />
+    </a>
+    <div class="sp-topbar-actions">
+      <div class="sp-lang-group" role="group" aria-label="Language">
+        <button type="button" class="sp-lang-btn" data-set-lang="ar">AR</button>
+        <button type="button" class="sp-lang-btn" data-set-lang="fr">FR</button>
+        <button type="button" class="sp-lang-btn" data-set-lang="en">EN</button>
+      </div>
+      <a class="sp-topbar-link" href="index.html" data-t="navBack">Listen Live</a>
+    </div>
+  </header>
+
+  <main class="sp-shell">
+    <section class="sp-hero">
+      <div class="sp-hero-row">
+        <div>
+          <span class="sp-kicker" data-t="kicker">Broadcaster &amp; Community Directory</span>
+          <h1 data-t="title">Submit Your Radio Channel</h1>
+          <p data-t="subtitle">Run a station or know a Moroccan or international stream that belongs on iRadio.ma? Send a new channel, update station details, or report a broken link below.</p>
+        </div>
+      </div>
+    </section>
+
+    <form id="submit-channel-form" class="sp-form-card" novalidate>
+      <div class="sp-form-grid">
+        <div class="sp-form-field is-full">
+          <span class="sp-label" data-t="typeLabel">Request Type *</span>
+          <div class="sp-radio-row">
+            <label class="sp-radio-option">
+              <input type="radio" name="requestType" value="new" checked />
+              <span data-t="typeNew">New Channel</span>
+            </label>
+            <label class="sp-radio-option">
+              <input type="radio" name="requestType" value="update" />
+              <span data-t="typeUpdate">Update Info</span>
+            </label>
+            <label class="sp-radio-option">
+              <input type="radio" name="requestType" value="broken" />
+              <span data-t="typeBroken">Broken Link</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="sp-form-field">
+          <label class="sp-label" for="ch-name" data-t="nameLabel">Channel Name *</label>
+          <input class="sp-input" id="ch-name" name="channelName" type="text" required maxlength="120" placeholder="e.g. Radio Atlas FM" />
+        </div>
+
+        <div class="sp-form-field">
+          <label class="sp-label" for="ch-category" data-t="catLabel">Category *</label>
+          <select class="sp-select" style="width:100%" id="ch-category" name="category" required>
+            <option value="">Select category…</option>
+            <option value="General">General / News</option>
+            <option value="Music">Music &amp; Hits</option>
+            <option value="Sports">Sports</option>
+            <option value="Quran & Spirituality">Quran &amp; Spirituality</option>
+            <option value="Culture & Amazigh">Culture &amp; Amazigh</option>
+            <option value="Economy & Talk">Economy &amp; Talk</option>
+            <option value="Regional">Regional / Local</option>
+            <option value="International">International</option>
+            <option value="Web Radio">Web Radio / Podcast</option>
+          </select>
+        </div>
+
+        <div class="sp-form-field">
+          <label class="sp-label" for="ch-country" data-t="countryLabel">Country</label>
+          <input class="sp-input" id="ch-country" name="country" type="text" maxlength="80" value="Morocco" />
+        </div>
+
+        <div class="sp-form-field">
+          <label class="sp-label" for="ch-region" data-t="regionLabel">Region / City *</label>
+          <select class="sp-select" style="width:100%" id="ch-region" name="region" required>
+            <option value="">Select region…</option>
+            <option value="National">National (All Morocco)</option>
+            <option value="Casablanca-Settat">Casablanca-Settat</option>
+            <option value="Rabat-Salé-Kénitra">Rabat-Salé-Kénitra</option>
+            <option value="Tanger-Tétouan-Al Hoceïma">Tanger-Tétouan-Al Hoceïma</option>
+            <option value="Fès-Meknès">Fès-Meknès</option>
+            <option value="Marrakech-Safi">Marrakech-Safi</option>
+            <option value="Oriental">Oriental (Oujda / Nador)</option>
+            <option value="Souss-Massa">Souss-Massa (Agadir)</option>
+            <option value="Béni Mellal-Khénifra">Béni Mellal-Khénifra</option>
+            <option value="Drâa-Tafilalet">Drâa-Tafilalet</option>
+            <option value="Guelmim-Oued Noun">Guelmim-Oued Noun</option>
+            <option value="Laâyoune-Sakia El Hamra">Laâyoune-Sakia El Hamra</option>
+            <option value="Dakhla-Oued Ed-Dahab">Dakhla-Oued Ed-Dahab</option>
+            <option value="International / Diaspora">International / Diaspora</option>
+          </select>
+        </div>
+
+        <div class="sp-form-field">
+          <label class="sp-label" for="ch-language" data-t="langLabel">Broadcast Language</label>
+          <input class="sp-input" id="ch-language" name="language" type="text" maxlength="60" placeholder="Arabic, French, Amazigh, English…" />
+        </div>
+
+        <div class="sp-form-field">
+          <label class="sp-label" for="ch-freq" data-t="freqLabel">FM / AM Frequency (optional)</label>
+          <input class="sp-input" id="ch-freq" name="frequency" type="text" maxlength="60" placeholder="e.g. 92.5 FM Casablanca" />
+        </div>
+
+        <div class="sp-form-field is-full">
+          <label class="sp-label" for="ch-stream" id="ch-stream-label" data-t="streamLabel">Live Stream URL (MP3 / AAC / HLS .m3u8) *</label>
+          <input class="sp-input" id="ch-stream" name="streamUrl" type="url" maxlength="500" placeholder="https://stream.example.com/live.mp3" />
+          <span class="sp-hint" data-t="streamHint">Only public http:// or https:// audio stream URLs are accepted. Required for new channels and updates.</span>
+        </div>
+
+        <div class="sp-form-field">
+          <label class="sp-label" for="ch-website" data-t="webLabel">Official Website URL</label>
+          <input class="sp-input" id="ch-website" name="websiteUrl" type="url" maxlength="500" placeholder="https://example.ma" />
+        </div>
+
+        <div class="sp-form-field">
+          <label class="sp-label" for="ch-logo" data-t="logoLabel">Logo Image URL</label>
+          <input class="sp-input" id="ch-logo" name="logoUrl" type="url" maxlength="500" placeholder="https://example.ma/logo.png" />
+        </div>
+
+        <div class="sp-form-field">
+          <label class="sp-label" for="ch-contact-name" data-t="contactNameLabel">Your Name / Organization</label>
+          <input class="sp-input" id="ch-contact-name" name="contactName" type="text" maxlength="120" placeholder="Station manager or listener" />
+        </div>
+
+        <div class="sp-form-field">
+          <label class="sp-label" for="ch-contact-email" data-t="contactEmailLabel">Contact Email *</label>
+          <input class="sp-input" id="ch-contact-email" name="contactEmail" type="email" required maxlength="254" placeholder="you@station.ma" />
+        </div>
+
+        <div class="sp-form-field is-full">
+          <label class="sp-label" for="ch-notes" data-t="notesLabel">Additional Details / Notes</label>
+          <textarea class="sp-textarea" id="ch-notes" name="notes" rows="4" maxlength="2000" placeholder="Share program description, corrected URLs, ownership confirmation, or playback issue details…"></textarea>
+        </div>
+
+        <div class="sp-form-field is-full">
+          <button class="sp-btn sp-btn-primary" id="submit-btn" type="submit" data-t="submitBtn">Send Submission</button>
+          <div id="submit-status" class="sp-status-banner" hidden role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </form>
+
+    <footer class="sp-footer">
+      <span>© 2020–2026 iRadio.ma · Community &amp; Broadcaster Desk</span>
+      <div class="sp-footer-links">
+        <a href="index.html">Radio</a>
+        <a href="world.html">World</a>
+        <a href="news.html">News</a>
+        <a href="events.html">Events</a>
+        <a href="faq.html">FAQ</a>
+        <a href="legal.html">Legal</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const LANG_KEY = 'iradio_lang';
+      const T = {
+        en: {
+          navBack: 'Listen Live',
+          kicker: 'Broadcaster & Community Directory',
+          title: 'Submit Your Radio Channel',
+          subtitle: 'Run a station or know a Moroccan or international stream that belongs on iRadio.ma? Send a new channel, update station details, or report a broken link below.',
+          typeLabel: 'Request Type *',
+          typeNew: 'New Channel',
+          typeUpdate: 'Update Info',
+          typeBroken: 'Broken Link',
+          nameLabel: 'Channel Name *',
+          catLabel: 'Category *',
+          countryLabel: 'Country',
+          regionLabel: 'Region / City *',
+          langLabel: 'Broadcast Language',
+          freqLabel: 'FM / AM Frequency (optional)',
+          streamLabel: 'Live Stream URL (MP3 / AAC / HLS .m3u8) *',
+          streamOptional: 'Stream URL (optional for broken link reports)',
+          streamHint: 'Only public http:// or https:// audio stream URLs are accepted. Required for new channels and updates.',
+          webLabel: 'Official Website URL',
+          logoLabel: 'Logo Image URL',
+          contactNameLabel: 'Your Name / Organization',
+          contactEmailLabel: 'Contact Email *',
+          notesLabel: 'Additional Details / Notes',
+          submitBtn: 'Send Submission',
+          sending: 'Sending…'
+        },
+        fr: {
+          navBack: 'Écouter',
+          kicker: 'Annuaire Diffuseurs & Communauté',
+          title: 'Proposer une station radio',
+          subtitle: 'Vous représentez une radio ou souhaitez mettre à jour un flux ou signaler un lien hors service ? Utilisez ce formulaire.',
+          typeLabel: 'Type de demande *',
+          typeNew: 'Nouvelle station',
+          typeUpdate: 'Mise à jour',
+          typeBroken: 'Lien cassé',
+          nameLabel: 'Nom de la station *',
+          catLabel: 'Catégorie *',
+          countryLabel: 'Pays',
+          regionLabel: 'Région / Ville *',
+          langLabel: 'Langue de diffusion',
+          freqLabel: 'Fréquence FM / AM (optionnel)',
+          streamLabel: 'URL du flux direct (MP3 / AAC / HLS .m3u8) *',
+          streamOptional: 'URL du flux (optionnelle pour lien cassé)',
+          streamHint: 'Seules les URLs publiques http:// ou https:// sont acceptées.',
+          webLabel: 'Site web officiel',
+          logoLabel: 'URL du logo',
+          contactNameLabel: 'Votre nom / Organisation',
+          contactEmailLabel: 'E-mail de contact *',
+          notesLabel: 'Informations complémentaires',
+          submitBtn: 'Envoyer la demande',
+          sending: 'Envoi…'
+        },
+        ar: {
+          navBack: 'استمع الآن',
+          kicker: 'بوابة الإذاعات والمجتمع',
+          title: 'أضف أو حدّث قناة إذاعية',
+          subtitle: 'هل تدير إذاعة أو ترغب في اقتراح محطة جديدة أو تحديث بيانات أو الإبلاغ عن رابط لا يعمل؟ أرسل التفاصيل أدناه.',
+          typeLabel: 'نوع الطلب *',
+          typeNew: 'قناة جديدة',
+          typeUpdate: 'تحديث بيانات',
+          typeBroken: 'رابط لا يعمل',
+          nameLabel: 'اسم القناة *',
+          catLabel: 'الفئة *',
+          countryLabel: 'الدولة',
+          regionLabel: 'الجهة / المدينة *',
+          langLabel: 'لغة البث',
+          freqLabel: 'التردد FM / AM (اختياري)',
+          streamLabel: 'رابط البث المباشر (MP3 / AAC / HLS .m3u8) *',
+          streamOptional: 'رابط البث (اختياري عند الإبلاغ عن رابط معطل)',
+          streamHint: 'يتم قبول روابط http:// أو https:// العامة فقط.',
+          webLabel: 'الموقع الرسمي',
+          logoLabel: 'رابط الشعار',
+          contactNameLabel: 'الاسم / المؤسسة',
+          contactEmailLabel: 'البريد الإلكتروني *',
+          notesLabel: 'ملاحظات إضافية',
+          submitBtn: 'إرسال الطلب',
+          sending: 'جارٍ الإرسال…'
+        }
+      };
+
+      let lang = (localStorage.getItem(LANG_KEY) || 'en').slice(0, 2).toLowerCase();
+      if (lang !== 'ar' && lang !== 'fr') lang = 'en';
+
+      const form = document.getElementById('submit-channel-form');
+      const statusBox = document.getElementById('submit-status');
+      const submitBtn = document.getElementById('submit-btn');
+      const streamInput = document.getElementById('ch-stream');
+      const streamLabel = document.getElementById('ch-stream-label');
+
+      function applyLang(next) {
+        lang = next;
+        localStorage.setItem(LANG_KEY, lang);
+        document.documentElement.setAttribute('lang', lang);
+        document.documentElement.setAttribute('data-lang', lang);
+        document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+        document.querySelectorAll('[data-set-lang]').forEach((b) => b.classList.toggle('is-active', b.dataset.setLang === lang));
+        document.querySelectorAll('[data-t]').forEach((el) => {
+          if (T[lang][el.dataset.t]) el.textContent = T[lang][el.dataset.t];
+        });
+        syncStreamRequirement();
+        window.dispatchEvent(new CustomEvent('iradio:langchange', { detail: { lang } }));
+      }
+
+      function syncStreamRequirement() {
+        const selected = form.querySelector('input[name="requestType"]:checked')?.value || 'new';
+        const isBroken = selected === 'broken';
+        streamInput.required = !isBroken;
+        streamLabel.textContent = isBroken ? T[lang].streamOptional : T[lang].streamLabel;
+      }
+
+      function showStatus(ok, message) {
+        statusBox.hidden = false;
+        statusBox.className = 'sp-status-banner ' + (ok ? 'is-success' : 'is-error');
+        statusBox.textContent = message;
+      }
+
+      form.querySelectorAll('input[name="requestType"]').forEach((r) => r.addEventListener('change', syncStreamRequirement));
+      document.querySelectorAll('[data-set-lang]').forEach((b) => b.addEventListener('click', () => applyLang(b.dataset.setLang)));
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        statusBox.hidden = true;
+        const fd = new FormData(form);
+        const payload = Object.fromEntries(fd.entries());
+
+        if (!payload.channelName?.trim() || !payload.category || !payload.region || !payload.contactEmail?.trim()) {
+          showStatus(false, 'Please complete all required fields marked with *.');
+          return;
+        }
+        if (payload.requestType !== 'broken' && !payload.streamUrl?.trim()) {
+          showStatus(false, 'Please provide a valid http:// or https:// stream URL.');
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = T[lang].sending;
+        try {
+          const res = await fetch('/api/submit-channel', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.success) {
+            showStatus(false, data.message || 'Submission could not be saved. Please check your entries.');
+          } else {
+            showStatus(true, data.message || 'Thank you! Your submission has been received.');
+            form.reset();
+            syncStreamRequirement();
+          }
+        } catch (_) {
+          showStatus(false, 'Network error. Please try again shortly.');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = T[lang].submitBtn;
+        }
+      });
+
+      applyLang(lang);
+    })();
+  </script>
+</body>
+</html>

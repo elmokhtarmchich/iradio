@@ -1,0 +1,38 @@
+name: Update News & Events Feeds
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-content:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch Moroccan news and events
+        run: |
+          node scripts/fetch-news.js
+          node scripts/fetch-events.js
+
+      - name: Commit updated feeds if changed
+        run: |
+          git config user.name "iradio-content-bot"
+          git config user.email "bot@iradio.ma"
+          git add data/news.json data/events.json
+          if git diff --cached --quiet; then
+            echo "No content updates detected."
+          else
+            git commit -m "chore(content): update Moroccan news and events feeds"
+            git push
+          fi

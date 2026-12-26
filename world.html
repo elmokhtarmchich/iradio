@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Radio — Live Global Stations | iRadio.ma</title>
+  <meta name="description" content="Explore thousands of free live radio stations worldwide powered by the open-source Radio Browser directory. Filter by country, genre, language, and favorites on iRadio.ma." />
+  <meta property="og:title" content="World Radio — Live Global Stations | iRadio.ma" />
+  <meta property="og:description" content="Stream live international radio stations by country and category on iRadio.ma." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="./nav.css?v=1" rel="stylesheet" />
+  <link href="./subpages.css?v=3" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js" crossorigin="anonymous" defer></script>
+  <script src="./nav.js?v=1" defer></script>
+  <script src="./world.js?v=2" defer></script>
+</head>
+<body class="subpage-body" data-nav-page="world">
+  <header class="sp-topbar">
+    <a class="sp-topbar-brand" href="index.html" aria-label="iRadio.ma Home">
+      <img class="sp-brand-icon" src="./favicon_io/android-chrome-192x192.png" alt="iRadio.ma" />
+      <img class="sp-brand-word" src="./icon/logotext.png" alt="iRadio.ma" />
+    </a>
+    <div class="sp-topbar-actions">
+      <div class="sp-lang-group" role="group" aria-label="Language">
+        <button type="button" class="sp-lang-btn" data-set-lang="ar">AR</button>
+        <button type="button" class="sp-lang-btn" data-set-lang="fr">FR</button>
+        <button type="button" class="sp-lang-btn" data-set-lang="en">EN</button>
+      </div>
+      <a class="sp-topbar-link" href="index.html" data-t="navBack">Listen Live</a>
+    </div>
+  </header>
+
+  <main class="sp-shell">
+    <section class="sp-hero">
+      <div class="sp-hero-row">
+        <div>
+          <span class="sp-kicker" data-t="kicker">Open-Source Global Directory · Radio Browser</span>
+          <h1 data-t="title">World Radio</h1>
+          <p data-t="subtitle">Discover and stream thousands of live FM, AM, and web radio stations from across the globe. Filter by country, genre, or save your personal world favorites.</p>
+        </div>
+        <div class="sp-hero-stats">
+          <div class="sp-stat-box">
+            <span class="sp-stat-value" id="world-stat-countries">—</span>
+            <span class="sp-stat-label" data-t="statCountries">Countries</span>
+          </div>
+          <div class="sp-stat-box">
+            <span class="sp-stat-value" id="world-stat-loaded">0</span>
+            <span class="sp-stat-label" data-t="statLoaded">Loaded</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sp-toolbar" aria-label="Filter world stations">
+      <div class="sp-search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input class="sp-input" id="world-search" type="search" placeholder="Search stations by name..." autocomplete="off" data-t-ph="searchPh" />
+      </div>
+      <select class="sp-select" id="world-country" aria-label="Filter by country">
+        <option value="">All Countries</option>
+      </select>
+      <select class="sp-select" id="world-order" aria-label="Sort stations">
+        <option value="clickcount" data-t="sortPopular">Most Popular</option>
+        <option value="votes" data-t="sortVotes">Top Voted</option>
+        <option value="bitrate" data-t="sortBitrate">Highest Bitrate</option>
+        <option value="name" data-t="sortName">A – Z</option>
+      </select>
+      <button type="button" class="sp-btn sp-btn-ghost" id="world-fav-filter" data-t="favoritesOnly">♥ Favorites</button>
+    </section>
+
+    <div class="sp-chips" id="world-tags" role="group" aria-label="Filter by category"></div>
+
+    <div class="sp-result-meta">
+      <span id="world-result-text">Loading world stations…</span>
+      <span id="world-source-note" data-t="sourceNote">Streams handled securely inside player</span>
+    </div>
+
+    <section id="world-grid" class="sp-grid-stations" aria-live="polite"></section>
+
+    <div class="sp-load-more-wrap">
+      <button type="button" class="sp-btn" id="world-load-more" hidden data-t="loadMore">Load more stations</button>
+    </div>
+
+    <footer class="sp-footer">
+      <span>© 2020–2026 iRadio.ma · Powered by open Radio Browser directory</span>
+      <div class="sp-footer-links">
+        <a href="index.html">Radio</a>
+        <a href="news.html">News</a>
+        <a href="events.html">Events</a>
+        <a href="submit-channel.html">Submit Channel</a>
+        <a href="faq.html">FAQ</a>
+        <a href="legal.html">Legal</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </footer>
+  </main>
+
+  <audio id="world-audio" preload="none"></audio>
+  <aside id="world-dock" class="world-dock-player" hidden aria-label="World Radio Player">
+    <img id="world-dock-logo" class="world-dock-logo" src="./image/defaultplayerimg.webp" alt="" />
+    <div class="world-dock-meta">
+      <div id="world-dock-title" class="world-dock-title">Select a station</div>
+      <div id="world-dock-sub" class="world-dock-sub">Ready</div>
+    </div>
+    <div class="world-dock-controls">
+      <input id="world-dock-volume" class="world-dock-volume" type="range" min="0" max="1" step="0.05" value="0.85" aria-label="Volume" />
+      <button type="button" id="world-dock-play" class="world-dock-btn world-dock-btn-play" aria-label="Play or Pause">▶</button>
+      <button type="button" id="world-dock-stop" class="world-dock-btn" aria-label="Stop and close">×</button>
+    </div>
+  </aside>
+</body>
+</html>

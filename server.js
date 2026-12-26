@@ -5,6 +5,9 @@ const path = require('path');
 const net = require('net');
 const dns = require('dns').promises;
 const zlib = require('zlib');
+const crypto = require('crypto');
+const { buildNewsPayload } = require('./scripts/fetch-news');
+const { buildEventsPayload } = require('./scripts/fetch-events');
 
 const port = Number(process.env.PORT) || 3000;
 
@@ -40,11 +43,24 @@ const ALLOWED_ROOT_FILES = new Set([
   'contact.html',
   'donate.html',
   'privacy.html',
+  'world.html',
+  'news.html',
+  'events.html',
+  'submit-channel.html',
+  'faq.html',
+  'legal.html',
   'style.css',
   'topnav.css',
   'contact.css',
   'playerstyle.css',
+  'nav.css',
+  'subpages.css',
+  'news-broadside.css',
   'audioPlayer.js',
+  'nav.js',
+  'world.js',
+  'news.js',
+  'events.js',
   'header.js',
   'i18n.js',
   'indicator.js',
@@ -67,6 +83,31 @@ const ALLOWED_ROOT_FILES = new Set([
 ]);
 
 const ALLOWED_PUBLIC_DIRS = new Set(['favicon_io', 'icon', 'image']);
+const ALLOWED_DATA_FILES = new Set(['news.json', 'events.json']);
+const CLEAN_ROUTES = new Map([
+  ['/world', 'world.html'],
+  ['/world/', 'world.html'],
+  ['/news', 'news.html'],
+  ['/news/', 'news.html'],
+  ['/events', 'events.html'],
+  ['/events/', 'events.html'],
+  ['/submit-channel', 'submit-channel.html'],
+  ['/submit-channel/', 'submit-channel.html'],
+  ['/submit', 'submit-channel.html'],
+  ['/faq', 'faq.html'],
+  ['/faq/', 'faq.html'],
+  ['/legal', 'legal.html'],
+  ['/legal/', 'legal.html'],
+  ['/about', 'about.html'],
+  ['/contact', 'contact.html'],
+  ['/donate', 'donate.html'],
+  ['/privacy', 'privacy.html']
+]);
+
+const RADIO_BROWSER_HOSTS = [
+  'https://all.api.radio-browser.info',
+  'https://de1.api.radio-browser.info'
+];
 
 let stationsCache = null;
 let stationsCacheMtimeMs = 0;
@@ -76,6 +117,17 @@ const MAX_STATIC_CACHE_ENTRIES = 160;
 const nowPlayingCache = new Map();
 const NOW_PLAYING_TTL_MS = 15000;
 const NOW_PLAYING_MAX_CACHE = 200;
+
+const worldCountriesCache = { data: null, timestamp: 0 };
+const worldStationsCache = new Map();
+const newsFeedCache = { data: null, timestamp: 0 };
+const eventsFeedCache = { data: null, timestamp: 0 };
+const WORLD_COUNTRIES_TTL_MS = 30 * 60 * 1000;
+const WORLD_STATIONS_TTL_MS = 5 * 60 * 1000;
+const FEED_CACHE_TTL_MS = 15 * 60 * 1000;
+const MAX_WORLD_CACHE = 80;
+const MAX_SUBMISSION_BYTES = 16 * 1024;
+const VALID_SUBMISSION_TYPES = new Set(['new', 'update', 'broken']);
 
 const COMPRESSIBLE_EXTS = new Set(['.html', '.js', '.css', '.json', '.webmanifest', '.svg', '.xml', '.txt']);
 const IMMUTABLE_MEDIA_EXTS = new Set([
@@ -580,6 +632,18 @@ function resolvePublicAssetPath(pathname) {
     return { status: 200, filePath: resolvedPath };
   }
 
+  // Only allow specific read-only public feed files inside /data (never channel-submissions.json)
+  if (segments.length === 2 && segments[0] === 'data') {
+    if (!ALLOWED_DATA_FILES.has(segments[1])) {
+      return { status: 404, filePath: null };
+    }
+    const dataRoot = path.resolve(__dirname, 'data') + path.sep;
+    if (!resolvedPath.startsWith(dataRoot)) {
+      return { status: 403, filePath: null };
+    }
+    return { status: 200, filePath: resolvedPath };
+  }
+
   if (!ALLOWED_PUBLIC_DIRS.has(segments[0])) {
     return { status: 404, filePath: null };
   }
@@ -590,6 +654,79 @@ function resolvePublicAssetPath(pathname) {
   }
 
   return { status: 200, filePath: resolvedPath };
+}
+
+function sanitizeTextField(val, maxLen, singleLine = true) {
+  if (typeof val !== 'string') return '';
+  let out = val.trim();
+  if (singleLine) {
+    out = out.replace(/[\r\n\t]+/g, ' ');
+  }
+  return out.slice(0, maxLen);
+}
+
+function sanitizeHttpUrlField(val) {
+  if (typeof val !== 'string' || !val.trim()) return '';
+  try {
+    const parsed = new URL(val.trim());
+    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+      return parsed.href.slice(0, 500);
+    }
+    return '';
+  } catch (_) {
+    return '';
+  }
+}
+
+async function fetchRadioBrowserJson(apiPath, timeoutMs = 6500) {
+  for (const base of RADIO_BROWSER_HOSTS) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(`${base}${apiPath}`, {
+        signal: controller.signal,
+        headers: {
+          'User-Agent': 'iRadioMa-WorldExplorer/1.0 (+https://iradio.ma)',
+          Accept: 'application/json'
+        }
+      });
+      if (!res.ok) continue;
+      return await res.json();
+    } catch (_) {
+      // Try next Radio Browser mirror
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return null;
+}
+
+function readJsonFileFallback(relativeFile) {
+  try {
+    const fullPath = path.join(__dirname, relativeFile);
+    if (!fs.existsSync(fullPath)) return null;
+    return JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+  } catch (_) {
+    return null;
+  }
+}
+
+function readRequestBody(req, maxBytes) {
+  return new Promise((resolve, reject) => {
+    let size = 0;
+    const chunks = [];
+    req.on('data', (chunk) => {
+      size += chunk.length;
+      if (size > maxBytes) {
+        reject(new Error('PAYLOAD_TOO_LARGE'));
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+    req.on('error', reject);
+  });
 }
 
 const server = http.createServer(async (req, res) => {
@@ -606,7 +743,17 @@ const server = http.createServer(async (req, res) => {
 
   const urlWithoutQuery = parsedReqUrl.pathname;
 
+  const cleanRouteTarget = CLEAN_ROUTES.get(urlWithoutQuery.toLowerCase());
+  const effectivePath = cleanRouteTarget ? `/${cleanRouteTarget}` : urlWithoutQuery;
+
   if (req.method === 'OPTIONS') {
+    if (urlWithoutQuery === '/api/submit-channel') {
+      res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+      res.writeHead(204);
+      res.end();
+      return;
+    }
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -615,9 +762,270 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  if (urlWithoutQuery === '/api/submit-channel') {
+    if (req.method !== 'POST') {
+      res.writeHead(405, { 'Content-Type': 'application/json; charset=utf-8', Allow: 'POST, OPTIONS' });
+      res.end(JSON.stringify({ success: false, message: 'Method not allowed' }));
+      return;
+    }
+
+    try {
+      const rawBody = await readRequestBody(req, MAX_SUBMISSION_BYTES);
+      const data = JSON.parse(rawBody || '{}');
+      const requestType = VALID_SUBMISSION_TYPES.has(data?.requestType) ? data.requestType : 'new';
+      const channelName = sanitizeTextField(data?.channelName, 120);
+      const category = sanitizeTextField(data?.category, 80);
+      const country = sanitizeTextField(data?.country, 80) || 'Morocco';
+      const region = sanitizeTextField(data?.region, 80);
+      const language = sanitizeTextField(data?.language, 60);
+      const frequency = sanitizeTextField(data?.frequency, 60);
+      const streamUrl = sanitizeHttpUrlField(data?.streamUrl);
+      const websiteUrl = sanitizeHttpUrlField(data?.websiteUrl);
+      const logoUrl = sanitizeHttpUrlField(data?.logoUrl);
+      const contactName = sanitizeTextField(data?.contactName, 120);
+      const contactEmail = sanitizeTextField(data?.contactEmail, 254);
+      const notes = sanitizeTextField(data?.notes, 2000, false);
+
+      if (!channelName || !category || !region || !contactEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ success: false, message: 'Please fill all required fields with a valid email address.' }));
+        return;
+      }
+
+      if (requestType !== 'broken' && !streamUrl) {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ success: false, message: 'Please provide a valid http:// or https:// stream URL.' }));
+        return;
+      }
+
+      const dataDir = path.join(__dirname, 'data');
+      const storePath = path.join(dataDir, 'channel-submissions.json');
+      fs.mkdirSync(dataDir, { recursive: true });
+
+      let existing = [];
+      if (fs.existsSync(storePath)) {
+        try {
+          const parsed = JSON.parse(fs.readFileSync(storePath, 'utf8'));
+          if (Array.isArray(parsed)) existing = parsed;
+        } catch (_) {
+          existing = [];
+        }
+      }
+
+      const record = {
+        id: `sub-${crypto.randomBytes(6).toString('hex')}`,
+        submittedAt: new Date().toISOString(),
+        status: 'pending',
+        requestType,
+        channelName,
+        category,
+        country,
+        region,
+        language,
+        frequency,
+        streamUrl,
+        websiteUrl,
+        logoUrl,
+        contactName,
+        contactEmail,
+        notes
+      };
+
+      existing.unshift(record);
+      fs.writeFileSync(storePath, JSON.stringify(existing.slice(0, 500), null, 2) + '\n', 'utf8');
+
+      res.writeHead(201, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(JSON.stringify({
+        success: true,
+        id: record.id,
+        message: 'Submission received! Our team will review your channel shortly.'
+      }));
+    } catch (err) {
+      const tooLarge = err && err.message === 'PAYLOAD_TOO_LARGE';
+      res.writeHead(tooLarge ? 413 : 400, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({
+        success: false,
+        message: tooLarge ? 'Submission payload is too large.' : 'Invalid JSON submission.'
+      }));
+    }
+    return;
+  }
+
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8', Allow: 'GET, HEAD, OPTIONS' });
     res.end('Method Not Allowed');
+    return;
+  }
+
+  if (urlWithoutQuery === '/api/world-countries') {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
+
+    const now = Date.now();
+    if (worldCountriesCache.data && now - worldCountriesCache.timestamp < WORLD_COUNTRIES_TTL_MS) {
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=1800' });
+      res.end(req.method === 'HEAD' ? undefined : JSON.stringify(worldCountriesCache.data));
+      return;
+    }
+
+    const raw = await fetchRadioBrowserJson('/json/countries?order=stationcount&reverse=true&limit=140');
+    const countries = Array.isArray(raw)
+      ? raw
+          .filter((c) => c && typeof c.iso_3166_1 === 'string' && c.iso_3166_1.length === 2 && Number(c.stationcount) >= 5)
+          .map((c) => ({
+            code: c.iso_3166_1.toUpperCase(),
+            name: sanitizeTextField(c.name, 80) || c.iso_3166_1.toUpperCase(),
+            stationCount: Number(c.stationcount) || 0
+          }))
+          .slice(0, 120)
+      : [];
+
+    if (countries.length > 0) {
+      worldCountriesCache.data = countries;
+      worldCountriesCache.timestamp = now;
+    }
+
+    res.writeHead(countries.length > 0 ? 200 : 502, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': countries.length > 0 ? 'public, max-age=1800' : 'no-store'
+    });
+    res.end(req.method === 'HEAD' ? undefined : JSON.stringify(countries));
+    return;
+  }
+
+  if (urlWithoutQuery === '/api/world-stations') {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
+
+    const countrycode = sanitizeTextField(parsedReqUrl.searchParams.get('countrycode') || '', 2).toUpperCase().replace(/[^A-Z]/g, '');
+    const tag = sanitizeTextField(parsedReqUrl.searchParams.get('tag') || '', 40).toLowerCase().replace(/[^a-z0-9\s-]/g, '');
+    const name = sanitizeTextField(parsedReqUrl.searchParams.get('name') || '', 60);
+    const rawOrder = sanitizeTextField(parsedReqUrl.searchParams.get('order') || 'clickcount', 20);
+    const order = ['clickcount', 'votes', 'name', 'bitrate'].includes(rawOrder) ? rawOrder : 'clickcount';
+    const limit = Math.min(60, Math.max(12, parseInt(parsedReqUrl.searchParams.get('limit') || '36', 10) || 36));
+    const offset = Math.max(0, Math.min(1000, parseInt(parsedReqUrl.searchParams.get('offset') || '0', 10) || 0));
+
+    const query = new URLSearchParams({
+      hidebroken: 'true',
+      order,
+      reverse: order === 'name' ? 'false' : 'true',
+      limit: String(limit),
+      offset: String(offset)
+    });
+    if (countrycode.length === 2) query.set('countrycode', countrycode);
+    if (tag) query.set('tag', tag);
+    if (name) query.set('name', name);
+
+    const cacheKey = query.toString();
+    const cached = worldStationsCache.get(cacheKey);
+    if (cached && Date.now() - cached.timestamp < WORLD_STATIONS_TTL_MS) {
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=300' });
+      res.end(req.method === 'HEAD' ? undefined : JSON.stringify(cached.data));
+      return;
+    }
+
+    const raw = await fetchRadioBrowserJson(`/json/stations/search?${cacheKey}`);
+    const stations = Array.isArray(raw)
+      ? raw
+          .map((s) => {
+            const streamUrl = sanitizeHttpUrlField(s?.url_resolved || s?.url || '');
+            if (!streamUrl) return null;
+            return {
+              id: sanitizeTextField(s?.stationuuid || '', 64),
+              name: sanitizeTextField(s?.name || 'Untitled Station', 110),
+              country: sanitizeTextField(s?.country || '', 70),
+              countryCode: sanitizeTextField(s?.countrycode || '', 2).toUpperCase(),
+              state: sanitizeTextField(s?.state || '', 60),
+              language: sanitizeTextField(s?.language || '', 50),
+              tags: sanitizeTextField(s?.tags || '', 120),
+              favicon: sanitizeHttpUrlField(s?.favicon || ''),
+              homepage: sanitizeHttpUrlField(s?.homepage || ''),
+              codec: sanitizeTextField(s?.codec || '', 16),
+              bitrate: Number(s?.bitrate) || 0,
+              votes: Number(s?.votes) || 0,
+              clickCount: Number(s?.clickcount) || 0,
+              hls: Number(s?.hls) === 1,
+              streamUrl
+            };
+          })
+          .filter(Boolean)
+      : [];
+
+    if (stations.length > 0) {
+      if (worldStationsCache.size >= MAX_WORLD_CACHE) {
+        const oldestKey = worldStationsCache.keys().next().value;
+        if (oldestKey !== undefined) worldStationsCache.delete(oldestKey);
+      }
+      worldStationsCache.set(cacheKey, { timestamp: Date.now(), data: stations });
+    }
+
+    res.writeHead(stations.length > 0 || Array.isArray(raw) ? 200 : 502, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'public, max-age=300'
+    });
+    res.end(req.method === 'HEAD' ? undefined : JSON.stringify(stations));
+    return;
+  }
+
+  if (urlWithoutQuery === '/api/news') {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    const now = Date.now();
+    if (newsFeedCache.data && now - newsFeedCache.timestamp < FEED_CACHE_TTL_MS) {
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=300' });
+      res.end(req.method === 'HEAD' ? undefined : JSON.stringify(newsFeedCache.data));
+      return;
+    }
+
+    const diskFallback = readJsonFileFallback('data/news.json');
+    if (diskFallback && Array.isArray(diskFallback.items) && diskFallback.items.length > 0) {
+      newsFeedCache.data = diskFallback;
+      newsFeedCache.timestamp = now;
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=300' });
+      res.end(req.method === 'HEAD' ? undefined : JSON.stringify(diskFallback));
+      return;
+    }
+
+    try {
+      const fresh = await buildNewsPayload(84);
+      newsFeedCache.data = fresh;
+      newsFeedCache.timestamp = now;
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=300' });
+      res.end(req.method === 'HEAD' ? undefined : JSON.stringify(fresh));
+    } catch (_) {
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(req.method === 'HEAD' ? undefined : JSON.stringify({ updatedAt: new Date().toISOString(), total: 0, sources: [], items: [] }));
+    }
+    return;
+  }
+
+  if (urlWithoutQuery === '/api/events') {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    const now = Date.now();
+    if (eventsFeedCache.data && now - eventsFeedCache.timestamp < FEED_CACHE_TTL_MS) {
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=300' });
+      res.end(req.method === 'HEAD' ? undefined : JSON.stringify(eventsFeedCache.data));
+      return;
+    }
+
+    const diskFallback = readJsonFileFallback('data/events.json');
+    if (diskFallback && Array.isArray(diskFallback.items) && diskFallback.items.length > 0) {
+      eventsFeedCache.data = diskFallback;
+      eventsFeedCache.timestamp = now;
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=300' });
+      res.end(req.method === 'HEAD' ? undefined : JSON.stringify(diskFallback));
+      return;
+    }
+
+    try {
+      const fresh = await buildEventsPayload(72);
+      eventsFeedCache.data = fresh;
+      eventsFeedCache.timestamp = now;
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=300' });
+      res.end(req.method === 'HEAD' ? undefined : JSON.stringify(fresh));
+    } catch (_) {
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(req.method === 'HEAD' ? undefined : JSON.stringify({ updatedAt: new Date().toISOString(), total: 0, cities: [], categories: [], items: [] }));
+    }
     return;
   }
 
@@ -667,7 +1075,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  const assetCheck = resolvePublicAssetPath(urlWithoutQuery);
+  const assetCheck = resolvePublicAssetPath(effectivePath);
   if (!assetCheck.filePath) {
     res.writeHead(assetCheck.status, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(assetCheck.status === 403 ? '<h1>403 Forbidden</h1>' : assetCheck.status === 400 ? '<h1>400 Bad Request</h1>' : '<h1>404 Not Found</h1>');
