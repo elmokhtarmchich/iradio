@@ -1,3 +1,29 @@
+const BUNDLE_STATES_KEY = 'iradio_bundle_states';
+
+function readBundleStates() {
+    try {
+        const raw = localStorage.getItem(BUNDLE_STATES_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+        return parsed;
+    } catch (_) {
+        return {};
+    }
+}
+
+function writeBundleStates(states) {
+    try {
+        localStorage.setItem(BUNDLE_STATES_KEY, JSON.stringify(states));
+    } catch (_) {}
+}
+
+function setBundleExpandedState(mainStationId, isExpanded) {
+    const states = readBundleStates();
+    states[String(mainStationId)] = Boolean(isExpanded);
+    writeBundleStates(states);
+}
+
 // Global function for inline bundle toggle
 function toggleInlineBundle(mainStationId, event) {
     if (event) {
@@ -10,10 +36,10 @@ function toggleInlineBundle(mainStationId, event) {
 
     if (!mainStationArrow) return;
 
-    const isExpanded = mainStationArrow.classList.contains('expanded');
+    const nextExpanded = !mainStationArrow.classList.contains('expanded');
 
     bundledStations.forEach(station => {
-        if (isExpanded) {
+        if (!nextExpanded) {
             station.style.display = 'none';
             station.classList.remove('bundle-station');
             station.classList.add('hidden');
@@ -24,13 +50,30 @@ function toggleInlineBundle(mainStationId, event) {
         }
     });
 
-    mainStationArrow.classList.toggle('expanded');
+    mainStationArrow.classList.toggle('expanded', nextExpanded);
+    const indicator = mainStationArrow.closest('.bundle-indicator');
+    if (indicator) {
+        indicator.setAttribute('aria-expanded', String(nextExpanded));
+    }
+    setBundleExpandedState(mainStationId, nextExpanded);
 }
 
 // Global function to close all bundles
 function closeAllBundles() {
+    const states = readBundleStates();
+    let changed = false;
+
     document.querySelectorAll('.bundle-arrow.expanded').forEach(arrow => {
         arrow.classList.remove('expanded');
+        const indicator = arrow.closest('.bundle-indicator');
+        if (indicator) {
+            indicator.setAttribute('aria-expanded', 'false');
+        }
+        const match = /^bundle-arrow-(.+)$/.exec(arrow.id || '');
+        if (match) {
+            states[match[1]] = false;
+            changed = true;
+        }
     });
 
     document.querySelectorAll('.bundle-station').forEach(station => {
@@ -38,6 +81,10 @@ function closeAllBundles() {
         station.classList.remove('bundle-station');
         station.classList.add('hidden');
     });
+
+    if (changed) {
+        writeBundleStates(states);
+    }
 }
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -520,6 +567,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 indicatorDiv.setAttribute('role', 'button');
                 indicatorDiv.setAttribute('tabindex', '0');
                 indicatorDiv.setAttribute('aria-label', `Toggle ${station.title} bundle`);
+                indicatorDiv.setAttribute('aria-expanded', String(Boolean(bundleOptions.isExpandedByDefault)));
                 const handleToggle = (event) => {
                     toggleInlineBundle(station.id, event);
                 };
@@ -687,7 +735,11 @@ document.addEventListener('DOMContentLoaded', function () {
             if (isMainBundle && bundle && bundle.subStations.length > 0) {
                 const liClass = (currentActiveId ? station.id === currentActiveId : isFirstOverall) ? 'current-video' : '';
                 const stationCount = bundle.subStations.length + 1;
-                const isExpandedByDefault = bundlePreferences.defaultExpanded;
+                const bundleStates = readBundleStates();
+                const hasSavedState = Object.prototype.hasOwnProperty.call(bundleStates, String(station.id));
+                const isExpandedByDefault = hasSavedState
+                    ? Boolean(bundleStates[String(station.id)])
+                    : bundlePreferences.defaultExpanded;
 
                 fragment.appendChild(createStationCard(station, liClass, {
                     isMainBundle: true,

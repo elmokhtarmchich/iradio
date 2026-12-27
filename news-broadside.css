@@ -1,6 +1,7 @@
 /* iRadio.ma — Editorial Broadside Design System (Variation 2) for news.html */
 
 :root {
+  color-scheme: light;
   --nb-bg: #F5F2EB;
   --nb-surface: #FCFAF7;
   --nb-surface-muted: #EFECE3;
@@ -10,12 +11,29 @@
   --nb-accent: #9A2C18;
   --nb-accent-hover: #7F2312;
   --nb-accent-soft: #F1E5E1;
+  --nb-shadow: rgba(27, 26, 23, 0.08);
+  --nb-fallback-bg: #EAE4D7;
   --nb-border-thin: 1px solid var(--nb-ink-faint);
   --nb-border-solid: 1px solid var(--nb-ink);
   --nb-font-display: 'Amiri', Georgia, serif;
   --nb-font-body: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
   --nb-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --nb-rail-w: 74px;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --nb-bg: #121110;
+  --nb-surface: #1A1816;
+  --nb-surface-muted: #24211E;
+  --nb-ink: #EDE8DE;
+  --nb-ink-dim: #B2ABA0;
+  --nb-ink-faint: #332F2A;
+  --nb-accent: #D65A42;
+  --nb-accent-hover: #E0705A;
+  --nb-accent-soft: #2E1B17;
+  --nb-shadow: rgba(0, 0, 0, 0.38);
+  --nb-fallback-bg: #221F1C;
 }
 
 /* Fix Arabic script joining and tracking across mono/uppercase chrome */
@@ -415,6 +433,38 @@ body.news-broadside {
   outline-offset: -2px;
 }
 
+.nb-theme-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: var(--nb-border-solid);
+  background: var(--nb-surface);
+  color: var(--nb-ink);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.nb-theme-btn svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+.nb-theme-btn:hover {
+  background: var(--nb-ink);
+  color: var(--nb-surface);
+}
+
+.nb-theme-btn:focus-visible {
+  outline: 2px solid var(--nb-accent);
+  outline-offset: -2px;
+}
+
 .nb-listen-btn {
   display: inline-flex;
   align-items: center;
@@ -580,7 +630,7 @@ body.news-broadside {
   padding: 20px;
   display: flex;
   flex-direction: column;
-  box-shadow: 6px 6px 0 rgba(27, 26, 23, 0.08);
+  box-shadow: 6px 6px 0 var(--nb-shadow);
   min-width: 0;
 }
 
@@ -627,7 +677,7 @@ body.news-broadside {
   gap: 8px;
   padding: 24px;
   text-align: center;
-  background-color: #EAE4D7;
+  background-color: var(--nb-fallback-bg);
   color: var(--nb-ink);
   font-family: var(--nb-font-display);
   font-size: 2rem;
@@ -1309,7 +1359,7 @@ html[dir="rtl"] .nb-media-fallback small {
 
   .nb-lead-panel {
     padding: 16px;
-    box-shadow: 4px 4px 0 rgba(27, 26, 23, 0.08);
+    box-shadow: 4px 4px 0 var(--nb-shadow);
   }
 
   .nb-center-gazette {
@@ -1345,6 +1395,7 @@ html[dir="rtl"] .nb-media-fallback small {
   .nb-rail-item,
   .nb-rail-brand,
   .nb-lang-btn,
+  .nb-theme-btn,
   .nb-listen-btn,
   .nb-cat-btn,
   .nb-story-card,

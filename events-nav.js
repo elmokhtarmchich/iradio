@@ -66,11 +66,79 @@
       '<path d="M5 11L11 5M6.5 5H11v4.5"/>' +
     '</svg>';
 
+  const THEME_STORAGE_KEY = 'iradio_events_theme';
+
+  const SUN_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="4"/>' +
+      '<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>' +
+    '</svg>';
+
+  const MOON_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>' +
+    '</svg>';
+
   const LABELS = {
-    en: { badge: 'EVENTS.IRADIO.MA', list: 'Events List', listShort: 'List', cal: 'Calendar', legal: 'Legal & Privacy', legalShort: 'Legal', apps: 'Sister Apps', radio: 'iRadio', news: 'News' },
-    fr: { badge: 'EVENTS.IRADIO.MA', list: 'Liste', listShort: 'Liste', cal: 'Calendrier', legal: 'Légal & Vie privée', legalShort: 'Légal', apps: 'Autres Apps', radio: 'iRadio', news: 'Actus' },
-    ar: { badge: 'EVENTS.IRADIO.MA', list: 'القائمة', listShort: 'قائمة', cal: 'التقويم', legal: 'قانوني والخصوصية', legalShort: 'قانوني', apps: 'تطبيقات شقيقة', radio: 'iRadio', news: 'أخبار' }
+    en: { badge: 'EVENTS.IRADIO.MA', list: 'Events List', listShort: 'List', cal: 'Calendar', legal: 'Legal & Privacy', legalShort: 'Legal', apps: 'Sister Apps', radio: 'iRadio', news: 'News', toLight: 'Switch to light mode', toDark: 'Switch to dark mode' },
+    fr: { badge: 'EVENTS.IRADIO.MA', list: 'Liste', listShort: 'Liste', cal: 'Calendrier', legal: 'Légal & Vie privée', legalShort: 'Légal', apps: 'Autres Apps', radio: 'iRadio', news: 'Actus', toLight: 'Activer le mode clair', toDark: 'Activer le mode sombre' },
+    ar: { badge: 'EVENTS.IRADIO.MA', list: 'القائمة', listShort: 'قائمة', cal: 'التقويم', legal: 'قانوني والخصوصية', legalShort: 'قانوني', apps: 'تطبيقات شقيقة', radio: 'iRadio', news: 'أخبار', toLight: 'تفعيل الوضع الفاتح', toDark: 'تفعيل الوضع الداكن' }
   };
+
+  function getStoredTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch (_) {}
+    return 'dark';
+  }
+
+  function applyTheme(theme, persist) {
+    const next = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch (_) {}
+    }
+    syncThemeButton();
+  }
+
+  function syncThemeButton() {
+    const btn = document.getElementById('et-theme-toggle');
+    if (!btn) return;
+    const lang = getLang();
+    const l = LABELS[lang];
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const label = isLight ? l.toDark : l.toLight;
+    btn.innerHTML = isLight ? MOON_ICON : SUN_ICON;
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('title', label);
+    btn.setAttribute('aria-pressed', String(isLight));
+  }
+
+  function mountThemeToggle() {
+    const actions = document.querySelector('.et-topbar-actions');
+    if (!actions) return;
+    let btn = document.getElementById('et-theme-toggle');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'et-theme-toggle';
+      btn.className = 'et-theme-btn';
+      btn.addEventListener('click', () => {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        applyTheme(isLight ? 'dark' : 'light', true);
+      });
+      const langGroup = actions.querySelector('.et-lang-group');
+      if (langGroup && langGroup.nextSibling) {
+        actions.insertBefore(btn, langGroup.nextSibling);
+      } else {
+        actions.appendChild(btn);
+      }
+    }
+    syncThemeButton();
+  }
 
   function getLang() {
     const raw = (document.documentElement.getAttribute('data-lang') || document.documentElement.getAttribute('lang') || 'en').slice(0, 2).toLowerCase();
@@ -183,10 +251,19 @@
         });
       });
     }
+
+    mountThemeToggle();
   }
+
+  applyTheme(getStoredTheme(), false);
 
   document.addEventListener('DOMContentLoaded', renderEventsNav);
   window.addEventListener('iradio:langchange', renderEventsNav);
+  window.addEventListener('storage', (e) => {
+    if (e.key === THEME_STORAGE_KEY && (e.newValue === 'light' || e.newValue === 'dark')) {
+      applyTheme(e.newValue, false);
+    }
+  });
   window.addEventListener('events:viewchange', (e) => {
     const view = e?.detail?.view || 'list';
     document.querySelectorAll('[data-ev-nav]').forEach((n) => {
