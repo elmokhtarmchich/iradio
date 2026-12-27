@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <clipPath id="news-card-clip">
+      <rect x="1" y="1" width="30" height="30" rx="5"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#news-card-clip)">
+    <rect x="1" y="1" width="30" height="30" fill="#FCFAF7"/>
+    <rect x="1" y="1" width="30" height="8.5" fill="#9A2C18"/>
+    <line x1="1" y1="9.5" x2="31" y2="9.5" stroke="#1B1A17" stroke-width="1.5"/>
+    <rect x="5" y="12.5" width="9.5" height="12" rx="0.8" fill="#1B1A17"/>
+    <path d="M7.2 21.8V15.2H8.95L11.2 19.1V15.2H12.35V21.8H10.7L8.35 17.75V21.8H7.2Z" fill="#FCFAF7"/>
+    <line x1="17.2" y1="14.2" x2="26.5" y2="14.2" stroke="#1B1A17" stroke-width="2.2" stroke-linecap="square"/>
+    <line x1="17.2" y1="18.3" x2="26.5" y2="18.3" stroke="#5C5A54" stroke-width="1.7" stroke-linecap="square"/>
+    <line x1="17.2" y1="22.1" x2="23.8" y2="22.1" stroke="#5C5A54" stroke-width="1.7" stroke-linecap="square"/>
+    <line x1="5" y1="27" x2="27" y2="27" stroke="#9A2C18" stroke-width="1.8" stroke-linecap="square"/>
+  </g>
+  <rect x="1" y="1" width="30" height="30" rx="5" stroke="#1B1A17" stroke-width="2"/>
+</svg>
