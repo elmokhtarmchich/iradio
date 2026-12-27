@@ -1,5 +1,5 @@
-const CACHE_NAME = 'iradio-cache-v36';
-const RUNTIME_CACHE_NAME = 'iradio-runtime-v36';
+const CACHE_NAME = 'iradio-cache-v37';
+const RUNTIME_CACHE_NAME = 'iradio-runtime-v37';
 
 const CORE_ASSETS = [
   '/',
@@ -11,20 +11,20 @@ const CORE_ASSETS = [
   '/playerstyle.css?v=6',
   '/nav.css?v=2',
   '/subpages.css?v=4',
-  '/news-broadside.css?v=6',
-  '/events-terminal.css?v=4',
+  '/news-broadside.css?v=7',
+  '/events-terminal.css?v=5',
   '/i18n.js?v=7',
   '/indicator.js?v=5',
   '/webbtn.js?v=3',
   '/header.js?v=3',
   '/scrollhint.js?v=3',
   '/nav.js?v=3',
-  '/news-nav.js?v=2',
-  '/events-nav.js?v=2',
+  '/news-nav.js?v=3',
+  '/events-nav.js?v=3',
   '/world.js?v=3',
   '/news.js?v=4',
   '/events.js?v=4',
-  '/audioPlayer.js?v=21',
+  '/audioPlayer.js?v=22',
   '/offline.js?v=2',
   '/favicon_io/android-chrome-192x192.png',
   '/favicon_io/favicon-32x32.png',

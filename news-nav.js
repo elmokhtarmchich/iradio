@@ -57,11 +57,79 @@
       '<path d="M9.5 12.2l1.8 1.8 3.4-3.8"/>' +
     '</svg>';
 
+  const THEME_STORAGE_KEY = 'iradio_news_theme';
+
+  const SUN_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="4"/>' +
+      '<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>' +
+    '</svg>';
+
+  const MOON_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>' +
+    '</svg>';
+
   const LABELS = {
-    ar: { feed: 'الأخبار', archive: 'الأرشيف', legal: 'قانوني', apps: 'تطبيقات', radio: 'iRadio', events: 'فعاليات' },
-    fr: { feed: 'Fil', archive: 'Archives', legal: 'Légal', apps: 'Apps', radio: 'iRadio', events: 'Événements' },
-    en: { feed: 'Feed', archive: 'Archive', legal: 'Legal', apps: 'Apps', radio: 'iRadio', events: 'Events' }
+    ar: { feed: 'الأخبار', archive: 'الأرشيف', legal: 'قانوني', apps: 'تطبيقات', radio: 'iRadio', events: 'فعاليات', toDark: 'تفعيل الوضع الداكن', toLight: 'تفعيل الوضع الفاتح' },
+    fr: { feed: 'Fil', archive: 'Archives', legal: 'Légal', apps: 'Apps', radio: 'iRadio', events: 'Événements', toDark: 'Activer le mode sombre', toLight: 'Activer le mode clair' },
+    en: { feed: 'Feed', archive: 'Archive', legal: 'Legal', apps: 'Apps', radio: 'iRadio', events: 'Events', toDark: 'Switch to dark mode', toLight: 'Switch to light mode' }
   };
+
+  function getStoredTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === 'dark' || saved === 'light') return saved;
+    } catch (_) {}
+    return 'light';
+  }
+
+  function applyTheme(theme, persist) {
+    const next = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch (_) {}
+    }
+    syncThemeButton();
+  }
+
+  function syncThemeButton() {
+    const btn = document.getElementById('nb-theme-toggle');
+    if (!btn) return;
+    const lang = getLang();
+    const l = LABELS[lang];
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const label = isDark ? l.toLight : l.toDark;
+    btn.innerHTML = isDark ? SUN_ICON : MOON_ICON;
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('title', label);
+    btn.setAttribute('aria-pressed', String(isDark));
+  }
+
+  function mountThemeToggle() {
+    const actions = document.querySelector('.nb-header-actions');
+    if (!actions) return;
+    let btn = document.getElementById('nb-theme-toggle');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'nb-theme-toggle';
+      btn.className = 'nb-theme-btn';
+      btn.addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        applyTheme(isDark ? 'light' : 'dark', true);
+      });
+      const langSwitch = actions.querySelector('.nb-lang-switch');
+      if (langSwitch && langSwitch.nextSibling) {
+        actions.insertBefore(btn, langSwitch.nextSibling);
+      } else {
+        actions.appendChild(btn);
+      }
+    }
+    syncThemeButton();
+  }
 
   function getLang() {
     const raw = (document.documentElement.getAttribute('data-lang') || document.documentElement.getAttribute('lang') || 'ar').slice(0, 2).toLowerCase();
@@ -131,8 +199,17 @@
       `<a class="nb-bottom-item${isLegal ? ' is-active' : ''}" href="/news-legal.html"${isLegal ? ' aria-current="page"' : ''}>${LEGAL_ICON}<span>${l.legal}</span></a>` +
       `<a class="nb-bottom-item is-app" href="https://events.iradio.ma/" target="_blank" rel="noopener noreferrer">${EVENTS_LOGO_SVG}<span>${l.events}</span></a>` +
       `<a class="nb-bottom-item is-app" href="https://iradio.ma/" target="_blank" rel="noopener noreferrer">${IRADIO_LOGO_SVG}<span>${l.radio}</span></a>`;
+
+    mountThemeToggle();
   }
+
+  applyTheme(getStoredTheme(), false);
 
   document.addEventListener('DOMContentLoaded', renderNewsNav);
   window.addEventListener('iradio:langchange', renderNewsNav);
+  window.addEventListener('storage', (e) => {
+    if (e.key === THEME_STORAGE_KEY && (e.newValue === 'dark' || e.newValue === 'light')) {
+      applyTheme(e.newValue, false);
+    }
+  });
 })();
