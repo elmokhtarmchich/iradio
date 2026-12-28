@@ -607,6 +607,42 @@ html[dir="rtl"] .event-date-day {
   gap: 12px;
 }
 
+.et-origin-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.et-origin-tab {
+  appearance: none;
+  background-color: var(--et-surface);
+  border: 1px solid var(--et-border);
+  color: var(--et-ink-muted);
+  font-family: var(--et-font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+html[dir="rtl"] .et-origin-tab {
+  font-family: var(--et-font-body);
+  font-size: 13px;
+}
+
+.et-origin-tab:hover {
+  color: #fff;
+  border-color: var(--et-border-strong);
+}
+
+.et-origin-tab.is-active {
+  background-color: var(--et-accent);
+  border-color: var(--et-accent);
+  color: #000;
+  font-weight: 700;
+}
+
 .et-toolbar {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 210px auto;

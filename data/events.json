@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-28T15:21:30.003Z",
-  "total": 69,
+  "updatedAt": "2026-12-28T21:20:52.424Z",
+  "total": 68,
   "cities": [
     "Agadir",
     "Casablanca",
@@ -8,6 +8,7 @@
     "Essaouira",
     "Fes",
     "Marrakech",
+    "Meknes",
     "Morocco",
     "Rabat",
     "Tangier"
@@ -23,6 +24,38 @@
   ],
   "items": [
     {
+      "id": "ev-annual-ed527064f4f7",
+      "title": "Forum & Expo Casablanca Events",
+      "summary": "Year-end cultural, design, and lifestyle showcase hosted in Morocco’s economic capital.",
+      "url": "https://visitmorocco.com/",
+      "source": "iRadio Morocco Calendar",
+      "lang": "fr",
+      "city": "Casablanca",
+      "venue": "Foire Internationale de Casablanca",
+      "category": "Expo & Forum",
+      "startDate": "2026-12-18",
+      "endDate": "2026-12-21",
+      "isFeatured": true,
+      "origin": "calendar",
+      "i18n": {
+        "ar": {
+          "title": "ملتقى ومعرض الدار البيضاء للفعاليات",
+          "venue": "المعرض الدولي للدار البيضاء",
+          "summary": "معرض سنوي ختامي للثقافة والتصميم والابتكار في العاصمة الاقتصادية للمغرب."
+        },
+        "fr": {
+          "title": "Forum & Expo Casablanca Events",
+          "venue": "Foire Internationale de Casablanca",
+          "summary": "Rendez-vous annuel dédié à la culture, au design et aux expositions à Casablanca."
+        },
+        "en": {
+          "title": "Casablanca Forum & Expo Events",
+          "venue": "Foire Internationale de Casablanca",
+          "summary": "Year-end cultural, design, and lifestyle showcase hosted in Morocco’s economic capital."
+        }
+      }
+    },
+    {
       "id": "ev-annual-0947428e9f3d",
       "title": "Marathon International de Marrakech",
       "summary": "Annual international marathon and half-marathon drawing thousands of runners across Marrakech palm groves and historic walls.",
@@ -35,22 +68,24 @@
       "startDate": "2027-01-25",
       "endDate": "2027-01-25",
       "isFeatured": true,
-      "origin": "calendar"
-    },
-    {
-      "id": "ev-annual-e92d4e786e97",
-      "title": "SIEL — Salon International de l’Édition et du Livre",
-      "summary": "Morocco’s premier international book fair featuring publishers, author talks, debates, and cultural panels.",
-      "url": "https://siel.ma/",
-      "source": "iRadio Morocco Calendar",
-      "lang": "fr",
-      "city": "Rabat",
-      "venue": "OLM Souissi, Rabat",
-      "category": "Expo & Forum",
-      "startDate": "2027-04-16",
-      "endDate": "2027-04-25",
-      "isFeatured": true,
-      "origin": "calendar"
+      "origin": "calendar",
+      "i18n": {
+        "ar": {
+          "title": "الماراثون الدولي لمراكش",
+          "venue": "شارع المنارة، مراكش",
+          "summary": "ماراثون ونصف ماراثون دولي سنوي يستقطب آلاف العدائين عبر واحات النخيل وأسوار مراكش التاريخية."
+        },
+        "fr": {
+          "title": "Marathon International de Marrakech",
+          "venue": "Avenue de la Ménara, Marrakech",
+          "summary": "Marathon et semi-marathon international annuel réunissant des milliers de coureurs à travers Marrakech."
+        },
+        "en": {
+          "title": "Marrakech International Marathon",
+          "venue": "Avenue de la Menara, Marrakech",
+          "summary": "Annual international marathon and half-marathon drawing thousands of runners across Marrakech palm groves and historic walls."
+        }
+      }
     },
     {
       "id": "ev-annual-a29a0c358119",
@@ -65,7 +100,56 @@
       "startDate": "2027-04-14",
       "endDate": "2027-04-16",
       "isFeatured": true,
-      "origin": "calendar"
+      "origin": "calendar",
+      "i18n": {
+        "ar": {
+          "title": "جيتكس إفريقيا المغرب (GITEX Africa)",
+          "venue": "ساحة باب الجديد، مراكش",
+          "summary": "أكبر معرض للتكنولوجيا والشركات الناشئة في إفريقيا، يجمع رواد الذكاء الاصطناعي والمستثمرين والمبتكرين."
+        },
+        "fr": {
+          "title": "GITEX Africa Morocco",
+          "venue": "Place Bab Jdid, Marrakech",
+          "summary": "Le plus grand salon tech et startups d’Afrique réunissant leaders de l’IA, fondateurs et investisseurs."
+        },
+        "en": {
+          "title": "GITEX Africa Morocco",
+          "venue": "Place Bab Jdid, Marrakech",
+          "summary": "Africa’s largest tech and startup exhibition bringing together AI leaders, founders, investors, and innovators."
+        }
+      }
+    },
+    {
+      "id": "ev-annual-e92d4e786e97",
+      "title": "SIEL — Salon International de l’Édition et du Livre",
+      "summary": "Morocco’s premier international book fair featuring publishers, author talks, debates, and cultural panels.",
+      "url": "https://siel.ma/",
+      "source": "iRadio Morocco Calendar",
+      "lang": "fr",
+      "city": "Rabat",
+      "venue": "OLM Souissi, Rabat",
+      "category": "Expo & Forum",
+      "startDate": "2027-04-16",
+      "endDate": "2027-04-25",
+      "isFeatured": true,
+      "origin": "calendar",
+      "i18n": {
+        "ar": {
+          "title": "المعرض الدولي للنشر والكتاب (SIEL)",
+          "venue": "فضاء OLM السويسي، الرباط",
+          "summary": "الموعد الثقافي الأبرز في المغرب بمشاركة دور النشر، الندوات الفكرية، ولقاءات الكتّاب والقراء."
+        },
+        "fr": {
+          "title": "SIEL — Salon International de l’Édition et du Livre",
+          "venue": "OLM Souissi, Rabat",
+          "summary": "Le grand rendez-vous du livre au Maroc : éditeurs, rencontres d’auteurs, débats et conférences culturelles."
+        },
+        "en": {
+          "title": "SIEL — Rabat International Book Fair",
+          "venue": "OLM Souissi, Rabat",
+          "summary": "Morocco’s premier international book fair featuring publishers, author talks, debates, and cultural panels."
+        }
+      }
     },
     {
       "id": "ev-annual-db964d7f21d3",
@@ -80,7 +164,24 @@
       "startDate": "2027-05-22",
       "endDate": "2027-05-30",
       "isFeatured": true,
-      "origin": "calendar"
+      "origin": "calendar",
+      "i18n": {
+        "ar": {
+          "title": "مهرجان فاس للموسيقى الروحية العالمية",
+          "venue": "باب الماكينة والمواقع التاريخية، فاس",
+          "summary": "مهرجان عريق للموسيقى الروحية والتراث العالمي يجمع فنانين من حوض المتوسط وإفريقيا وآسيا وأوروبا."
+        },
+        "fr": {
+          "title": "Festival de Fès des Musiques Sacrées du Monde",
+          "venue": "Bab Al Makina & lieux historiques, Fès",
+          "summary": "Festival emblématique de musiques spirituelles et du monde réunissant des artistes des cinq continents."
+        },
+        "en": {
+          "title": "Fes Festival of World Sacred Music",
+          "venue": "Bab Al Makina & historic venues, Fes",
+          "summary": "Iconic spiritual and world music festival uniting artists from across the Mediterranean, Africa, Asia, and Europe."
+        }
+      }
     },
     {
       "id": "ev-annual-6ef117284d95",
@@ -95,7 +196,24 @@
       "startDate": "2027-06-19",
       "endDate": "2027-06-27",
       "isFeatured": true,
-      "origin": "calendar"
+      "origin": "calendar",
+      "i18n": {
+        "ar": {
+          "title": "مهرجان موازين — إيقاعات العالم",
+          "venue": "منصات السويسي وأبي رقراق والرباط",
+          "summary": "أحد أكبر المهرجانات الموسيقية في العالم بمنصات مفتوحة تحتفي بنجوم المغرب والعالم العربي وإفريقيا والعالم."
+        },
+        "fr": {
+          "title": "Mawazine — Rythmes du Monde",
+          "venue": "OLM Souissi, Bouregreg & scènes de Rabat",
+          "summary": "L’un des plus grands festivals de musique au monde célébrant les scènes marocaines, arabes, africaines et internationales."
+        },
+        "en": {
+          "title": "Mawazine — Rhythms of the World",
+          "venue": "OLM Souissi, Bouregreg & Rabat stages",
+          "summary": "One of the world’s biggest music festivals with free outdoor stages celebrating Moroccan, Arabic, African, and global stars."
+        }
+      }
     },
     {
       "id": "ev-annual-e63333b3e378",
@@ -110,7 +228,24 @@
       "startDate": "2027-06-25",
       "endDate": "2027-06-27",
       "isFeatured": true,
-      "origin": "calendar"
+      "origin": "calendar",
+      "i18n": {
+        "ar": {
+          "title": "مهرجان كناوة وموسيقى العالم",
+          "venue": "ساحة مولاي الحسن وساحل الصويرة",
+          "summary": "لقاء فني يمزج بين معلمي فن كناوة وموسيقى الجاز والبلوز والريغي وموسيقى العالم بالصويرة."
+        },
+        "fr": {
+          "title": "Festival Gnaoua et Musiques du Monde",
+          "venue": "Place Moulay Hassan & côte d’Essaouira",
+          "summary": "Rencontre légendaire entre maîtres gnaouas et artistes internationaux de jazz, blues et musiques du monde."
+        },
+        "en": {
+          "title": "Gnaoua and World Music Festival",
+          "venue": "Place Moulay Hassan & Essaouira coast",
+          "summary": "Celebrated fusion of Gnaoua masters with jazz, blues, reggae, and contemporary world musicians on the Atlantic coast."
+        }
+      }
     },
     {
       "id": "ev-annual-a61333e3c507",
@@ -125,7 +260,24 @@
       "startDate": "2027-07-09",
       "endDate": "2027-07-12",
       "isFeatured": true,
-      "origin": "calendar"
+      "origin": "calendar",
+      "i18n": {
+        "ar": {
+          "title": "مهرجان تيميتار — علامات وثقافات",
+          "venue": "ساحة الأمل ومسرح الهواء الطلق، أكادير",
+          "summary": "مهرجان يحتفي بالتراث والموسيقى الأمازيغية إلى جانب عروض فنية من مختلف ثقافات العالم في أكادير."
+        },
+        "fr": {
+          "title": "Festival Timitar — Signes et Cultures",
+          "venue": "Place Al Amal & Théâtre de Verdure, Agadir",
+          "summary": "Festival majeur célébrant la culture et la musique amazighes aux côtés d’artistes internationaux à Agadir."
+        },
+        "en": {
+          "title": "Timitar Festival — Signs & Cultures",
+          "venue": "Place Al Amal & Theatre de Verdure, Agadir",
+          "summary": "Flagship festival celebrating Amazigh heritage and music alongside international guest performers in Agadir."
+        }
+      }
     },
     {
       "id": "ev-annual-d44504329fd4",
@@ -140,7 +292,24 @@
       "startDate": "2027-09-18",
       "endDate": "2027-09-20",
       "isFeatured": true,
-      "origin": "calendar"
+      "origin": "calendar",
+      "i18n": {
+        "ar": {
+          "title": "مهرجان طنجاز (Tanjazz)",
+          "venue": "قصر المؤسسات الإيطالية، طنجة",
+          "summary": "مهرجان دولي لموسيقى الجاز يحيي القصور التاريخية وشرفات طنجة المطلة على مضيق جبل طارق."
+        },
+        "fr": {
+          "title": "Festival Tanjazz",
+          "venue": "Palais des Institutions Italiennes, Tanger",
+          "summary": "Festival international de jazz animant les palais historiques et terrasses de Tanger face au détroit."
+        },
+        "en": {
+          "title": "Tanjazz Festival",
+          "venue": "Palais des Institutions Italiennes, Tangier",
+          "summary": "International jazz festival lighting up historic palaces and waterfront terraces overlooking the Strait of Gibraltar."
+        }
+      }
     },
     {
       "id": "ev-annual-a280d9caa362",
@@ -155,7 +324,24 @@
       "startDate": "2027-10-10",
       "endDate": "2027-10-15",
       "isFeatured": true,
-      "origin": "calendar"
+      "origin": "calendar",
+      "i18n": {
+        "ar": {
+          "title": "بطولة الداخلة الدولية للكايت سورف والألواح الشراعية",
+          "venue": "بحيرة الداخلة",
+          "summary": "تظاهرة رياضية بحرية دولية تجمع أبطال التزلج الشراعي وركوب الأمواج في بحيرة الداخلة."
+        },
+        "fr": {
+          "title": "Défi International Wind & Kitesurf de Dakhla",
+          "venue": "Lagune de Dakhla",
+          "summary": "Rendez-vous nautique réunissant les meilleurs riders internationaux de windsurf et kitesurf à Dakhla."
+        },
+        "en": {
+          "title": "Dakhla International Wind & Kitesurf Challenge",
+          "venue": "Dakhla Lagoon",
+          "summary": "Watersports gathering featuring international windsurfing and kitesurfing athletes at Dakhla’s famous lagoon."
+        }
+      }
     },
     {
       "id": "ev-annual-4c9d2451dd72",
@@ -170,22 +356,39 @@
       "startDate": "2027-11-27",
       "endDate": "2027-12-05",
       "isFeatured": true,
-      "origin": "calendar"
+      "origin": "calendar",
+      "i18n": {
+        "ar": {
+          "title": "المهرجان الدولي للفيلم بمراكش (FIFM)",
+          "venue": "قصر المؤتمرات وساحة جامع الفنا، مراكش",
+          "summary": "تظاهرة سينمائية عالمية تستضيف المخرجين والنجوم مع عروض حصرية ولقاءات سينمائية في الهواء الطلق."
+        },
+        "fr": {
+          "title": "Festival International du Film de Marrakech",
+          "venue": "Palais des Congrès & Jemaa el-Fna, Marrakech",
+          "summary": "Grand festival cinématographique international : avant-premières, masterclasses et projections en plein air."
+        },
+        "en": {
+          "title": "Marrakech International Film Festival",
+          "venue": "Palais des Congres & Jemaa el-Fna, Marrakech",
+          "summary": "Red-carpet international film festival hosting global directors, premieres, masterclasses, and open-air screenings."
+        }
+      }
     },
     {
-      "id": "ev-annual-ed527064f4f7",
-      "title": "Forum & Expo Casablanca Events",
-      "summary": "Year-end cultural, design, and lifestyle showcase hosted in Morocco’s economic capital.",
-      "url": "https://visitmorocco.com/",
-      "source": "iRadio Morocco Calendar",
+      "id": "ev-cf370e1b61cb",
+      "title": "Maroc: ce qui est reproché au rappeur ElGrandeToto après son concert à Agadir",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQaFRkbzdJWVZ1RE84Ym5RdXBBOW90UHFLRkg1akZYcWo1eldLa1lvN3VSdFVuNlo4VFIyT1RvS2taNDRsZHdKWjJTekpsUEgwV24ycEZKRWxiSlY0OUhDU3lsU2JVa2hfV1g0UkR5cmlRLWFJeEQxN1RaTllzaVA3TEtFUlpmWmxEdmR2V2ZzOXhueEVhLTlVNVZPbDBxbk5fRlJ1S05YNGR2V0dnRnR1QXR2WW9fVmFDME5ZZEl0NnY?oc=5",
+      "source": "tv5monde",
       "lang": "fr",
-      "city": "Casablanca",
-      "venue": "Foire Internationale de Casablanca",
-      "category": "Expo & Forum",
-      "startDate": "2026-12-18",
-      "endDate": "2026-12-21",
-      "isFeatured": true,
-      "origin": "calendar"
+      "city": "Agadir",
+      "venue": "",
+      "category": "Music",
+      "startDate": "2026-12-28",
+      "endDate": "2026-12-28",
+      "isFeatured": false,
+      "origin": "news"
     },
     {
       "id": "ev-e12a7cff31e9",
@@ -211,7 +414,22 @@
       "lang": "ar",
       "city": "Morocco",
       "venue": "",
-      "category": "Music",
+      "category": "Festival",
+      "startDate": "2026-12-28",
+      "endDate": "2026-12-28",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
+      "id": "ev-6f95f94ac1e8",
+      "title": "سجال حفل المغربي \"طوطو\" في أكادير متواصل",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMi4gJBVV95cUxNZFk0ckI5TjBSMEhQZi1YcWh6UzdTbGNCU1pySnhTbklnNjlfSkQyVWZfc1kwdVlTVFBtLUVEblRoQW91V3FnUGZIX296eE1QVkZWd0R4WnY5Tml5eTl2RDJBTEpOWTU2NVFFV3FuT1otTUNDWW95SkdkX001a1laTXFSbndCX29icXZUTlN3dE1QM1g3R3prWVBPV0dWZzVYOE15Mkp3eU9zUFVFdFkzZWFTYW1sZ0FaOERNS2g0QVBOUlNYTEtCcGdxcHNfZlc2ajI1US1SUVcyRkxTUVVLWERYbHRuQUdibFlNQ2UtVTFSTEVUQzNWS1RKMUlTVWd1bC0wd242bDAzZDdHcjhoSVJhU1Qxa1NCMGNwWjduZVFNajJQNndqaEJFVkVyMjJlOW9zc3ZIOElOQ2RQNHJ3Wi1kMERIcnNLaFJRbUlGUGRBUnAzTzF4QjhoNjRCdEZDZWfSAecCQVVfeXFMT3VDd0M4ZHlkTUdxeDV3RzlWb2ZRcXMxSGNXdzh1c0xFcmVzb2RjRk5ESkZ6VmRZTkV1X3pCQjYyWDNKWXlvTU5aa0hkR1F2RUVleWJhdVh3VXZaOWNOWUl5R2JMNkJnRlpaTUYtN0F2UHZYcmJMaDlnWGpqQ2ZFRV91NmM5OUFKTmNTMGpoMmQxSk95NkN3MF91OVNhalB5MExYT3BRLS1Ha3h1ZktNazMzcHRqbklfWUIyLUhudTRDRWxESHYxUnZzYl9FclF2cnk3MkZneUdYNkJUN2FZNmVSR1RRMUdPOGdSemgtLTBENzFuVWc5UXpIVHZEYlJDWmJJY3VIVEVTS3NlXzJGdWJ0LXR5cU1VZmxGOHZ6TEFkSXN0NjdGVk5rb25ZUWhKYlhlVTZ4Qlh0SW9oMWswcEpDem1abC03VEZIUFhNRDJRVldobTFQbV81TC1WRU1vTXdUeDhQRjg?oc=5",
+      "source": "العربي الجديد",
+      "lang": "ar",
+      "city": "Agadir",
+      "venue": "",
+      "category": "Festival",
       "startDate": "2026-12-28",
       "endDate": "2026-12-28",
       "isFeatured": false,
@@ -226,37 +444,7 @@
       "lang": "ar",
       "city": "Morocco",
       "venue": "",
-      "category": "Music",
-      "startDate": "2026-12-28",
-      "endDate": "2026-12-28",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
-      "id": "ev-44a15422abd0",
-      "title": "سجال حفل المغربي \"طوطو\" في أكادير متواصل",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMi5wJBVV95cUxPdUN3QzhkeWRNR3F4NXdHOVZvZlFxczFIY1d3OHVzTEVyZXNvZGNGTkRKRnpWZFlORXVfekJCNjJYM0pZeW9NTlprSGRHUXZFRWV5YmF1WHdVdlo5Y05ZSXlHYkw2QmdGWlpNRi03QXZQdlhyYkxoOWdYampDZkVFX3U2Yzk5QUpOY1MwamgyZDFKT3k2Q3cwX3U5U2FqUHkwTFhPcFEtLUdreHVmS01rMzNwdGpuSV9ZQjItSG51NENFbERIdjFSdnNiX0VyUXZyeTcyRmd5R1g2QlQ3YVk2ZVJHVFExR084Z1J6aC0tMEQ3MW5VZzlRekhUdkRiUkNaYkljdUhURVNLc2VfMkZ1YnQtdHlxTVVmbEY4dnpMQWRJc3Q2N0ZWTmtvbllRaEpiWGVVNnhCWHRJb2gxazBwSkN6bVpsLTdURkhQWE1EMlFWV2htMVBtXzVMLVZFTW9Nd1R4OFBGONIB5wJBVV95cUxPdUN3QzhkeWRNR3F4NXdHOVZvZlFxczFIY1d3OHVzTEVyZXNvZGNGTkRKRnpWZFlORXVfekJCNjJYM0pZeW9NTlprSGRHUXZFRWV5YmF1WHdVdlo5Y05ZSXlHYkw2QmdGWlpNRi03QXZQdlhyYkxoOWdYampDZkVFX3U2Yzk5QUpOY1MwamgyZDFKT3k2Q3cwX3U5U2FqUHkwTFhPcFEtLUdreHVmS01rMzNwdGpuSV9ZQjItSG51NENFbERIdjFSdnNiX0VyUXZyeTcyRmd5R1g2QlQ3YVk2ZVJHVFExR084Z1J6aC0tMEQ3MW5VZzlRekhUdkRiUkNaYkljdUhURVNLc2VfMkZ1YnQtdHlxTVVmbEY4dnpMQWRJc3Q2N0ZWTmtvbllRaEpiWGVVNnhCWHRJb2gxazBwSkN6bVpsLTdURkhQWE1EMlFWV2htMVBtXzVMLVZFTW9Nd1R4OFBGOA?oc=5",
-      "source": "العربي الجديد",
-      "lang": "ar",
-      "city": "Agadir",
-      "venue": "",
-      "category": "Music",
-      "startDate": "2026-12-28",
-      "endDate": "2026-12-28",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
-      "id": "ev-3058b0bbd29c",
-      "title": "الناظور على إيقاع الدورة الرابعة لمهرجان “أنيا” للثقافة الأمازيغية",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiuwRBVV95cUxOakZfeEd5NXFaZVBaWkNlRTAxWGRuMnVkQXNra1l1bXVBTmdvMVVVc1VsaVF5NUg3VXl3SFN5RW52NGQtMFhSdWd5RWFfUFVReWI5WDd0MGh6aFo1cW5PY2dFQWxOd0tHRXRnbGw0Zmpfb29yRmh0X3hPNW5fWDlkbjM1RS1waTQxbzQ2d1pLdnQ4WkZPeXI3VVJTaUtCOXRiT2QtdVU5cW1mcnRFamgwU05VYm9vM2tTNUFpajZuSFZMbzhWdDkzcWYzeW5kVkVaaDZqRnRpemtXZTQ5OWpHcDFIMUszLWgxQjhvajBhdC1lWFdvT21SaksyMkRuTWh0WmgyeG9ESUxBUkUwSjFiR2RWZXI2WTJ3S3dqcHFNUF81OE9fSmNBWVJTMlJFVEdZcmZPV0FkVkRIVTZFODFjX3hQU2VLYUp0Y3NQVk9jQkxXNDZjSlVjcmtfdFRmQWN2VkY5YlhWb1dSNFFveEI1QzZXemJDN041dk5zMlhVaGY3TFlJdWVXdnBfWVpra1dwRzB6bGlZWUowLVY1Sm5DdUJqSVlTUU5XWVpXNEFxeDM2T3FyVjN4TmlZV3dBOU1VUEctekExaUIwbEp6ekNlVGc4blVwQlJDS1RtVExCaXR6ZzNNT0l4RGxYQm9Gb1FvYmZsdGJhMk03Mkl0Snl5R1ZMNVktTWVuUUI1X29HMDNBWTJMWW02cUFYaDRtbzdCQmNTNjVmMmdyLXZncVpfWC1VeXJ0YUpwbTVR?oc=5",
-      "source": "Maroc.ma",
-      "lang": "ar",
-      "city": "Morocco",
-      "venue": "",
-      "category": "Culture",
+      "category": "Festival",
       "startDate": "2026-12-28",
       "endDate": "2026-12-28",
       "isFeatured": false,
@@ -293,21 +481,6 @@
       "origin": "news"
     },
     {
-      "id": "ev-633525e0d326",
-      "title": "Casablanca : Emirates ouvre un nouveau salon au Terminal 2, dédié aux passagers premium sur A380 vers Dubaï",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQQnVIUmdkazNyVlRTcGlCckszRUtWYTQ4dGptSzhMNDQ4dW1HOHZkbVd3SS1kY2lxYjJIekJuUFFMa0hDWFkzSnNsU0lOOFNkeFZ4TlBVNklwLVZjQkhZeThYZXJhTFJGM2FobkZVejVJaktOWi1kZV9WZXZfRWJPUUNCVjh3YmVXTDVfa2tydXd1Skh2Rm1pWjNSNzBsQlNXOW9sY0stZm1lMjduZWd2bHBFT2J0Xy1JZWFkWVcxaHZLTkR1bmxFQTRweXFHRHF0cFd0emlCN1lETnpQakMxTTUwY3dEMFNVNGNj?oc=5",
-      "source": "Air Journal",
-      "lang": "fr",
-      "city": "Casablanca",
-      "venue": "",
-      "category": "Expo & Forum",
-      "startDate": "2026-12-27",
-      "endDate": "2026-12-27",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
       "id": "ev-686686f178a7",
       "title": "Ghiwani Heritage Takes Center Stage at Morocco’s National Festival of Socially Engaged Song",
       "summary": "",
@@ -338,36 +511,6 @@
       "origin": "news"
     },
     {
-      "id": "ev-979caf9a1e46",
-      "title": "Cameroon Concert Crowd Crush Leaves 21 Dead, 31 Injured",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNTkZUNmMzUGJEZVo0UUJpZExwbldNSk53SFY4OTJObkdLUUJmRzBJeTRINEFGeUpGcXNfaFF2MHE5M2pCRWFjQThMUWRYMnRuTEo1N1NSUUZHU3IwWjJxUFUyVjFZbVVkeVpjR3J6R3Q3dkZlbWlfTUhZRG5PdWp4RG1OaW5sTi1wOTVxb0tPeDVNcWMzdk52Rjl2dFpmT0NvU1E4dmRB?oc=5",
-      "source": "Morocco World News",
-      "lang": "en",
-      "city": "Morocco",
-      "venue": "",
-      "category": "Music",
-      "startDate": "2026-12-27",
-      "endDate": "2026-12-27",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
-      "id": "ev-b713a45c63b5",
-      "title": "مصدر بوزارة الثقافة: لا علاقة لنا بحفل \"طوطو\".. والصور التقطت خارج المغرب",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE93UHozZEpBT2NaMDhGemJ4T1J6eHlGM19sVlAtSWZKOV9QUHIwbWhDNWlQMEQ2YXA5aF93bkVxRGQwV2xSLWQyMDJFRk9iazF1?oc=5",
-      "source": "اكسبريس TV",
-      "lang": "ar",
-      "city": "Morocco",
-      "venue": "",
-      "category": "Music",
-      "startDate": "2026-12-27",
-      "endDate": "2026-12-27",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
       "id": "ev-d31ef776e3e6",
       "title": "جدل في المغرب بعد مشاهد “مثيرة” خلال حفل لمغني “راب”… ومطالب بالتحقيق- (فيديو وتدوينات)",
       "summary": "",
@@ -376,7 +519,7 @@
       "lang": "ar",
       "city": "Morocco",
       "venue": "",
-      "category": "Music",
+      "category": "Festival",
       "startDate": "2026-12-27",
       "endDate": "2026-12-27",
       "isFeatured": false,
@@ -398,43 +541,13 @@
       "origin": "news"
     },
     {
-      "id": "ev-e33d17502ee7",
-      "title": "الاتحاد السنغالي يحتج على جوائز المغرب في حفل (كاف)",
+      "id": "ev-357a7536b14b",
+      "title": "شالة تحتضن مهرجان \"أقدم قفطان مغربي\" في دورته الثانية بالرباط",
       "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMipwRBVV95cUxQR3NUMkx2bU1ZUUtsS1cwVjJCTjZINXg1NGJaYTJYb1l1Y1JlT3BrMmVqNDhfYVlTempzZU9XRmxrSmRNczVXaGlMQUhNYUpqODVObUY4U1lROGNNQjd2RnRwbHpSdm1SZnY3OXg3M1BqbU5wNmZFSnFCTF9LamJsRXFoNDd4VXpLVjJ4NUZOb3pXZFlObWhMVVlvYjRrZ2RlQURjcWJIOFVjTV93SFhwMl9RWWQwVG9LWWtETS1tbEZlZ01QN0hrZVVlc1R1RHRfRXZjRkZQOUc4YzFNRkx6YXZqNTNKQTRKYzAtb0NuTk5DODhhWldqcDJWdnYzcXI3R0t0alFBZERTdkh2WDRBM1NmdjJCVDdXdFU5czd6TzFlOXVYdXl0NkRoZVc3Z25XS01VX2FOQnhHeW1taE03Sy1zVzdyZjU5YjdtM2VGUmpYWHpHc2prT2d2SFZTWTE1T2g0blVFclpNa1dRbUpmV1NJekQxa1NVV3pGR3dxMElFRWEtWXIwbVJuci1sTDRFeVJYZlg3ZVdrenRDRjJ1NGFOc0NJS3FKU0ZZZWlfT2hQZWkyOElJdnhwUS03Z0FUcVZHd0ZlZDNGU25oVlQtMzZoRWloVjFDOEZ5ekNueFFBTzQxbllYUV9GRlh5c2lyUVAzbEJCdkUwTEVyVDk0VmNDWFgtVFdHNW9LdExJNGN0YVVyajBCb2VTMV94UTF4aW5XR0IzUQ?oc=5",
-      "source": "الشرق الأوسط",
+      "url": "https://news.google.com/rss/articles/CBMitgJBVV95cUxPNXFqa3ZEVVNHZm14OHY1RDVtWHI3djc2eDc4bTliRnhkMjdCNGJIbnYtOFhIZHBoSG9BMTRpMjgxNlBoSEcwcm5BeWgyX0Z2MDBkZXhqME43NjRQT21TdzhPMnA4TWppRDhVMG1mRkZoaElDUkZVd3VPOVhGblNBYWtINVBUclQtRG9MRmlydnNWclFsRGVCTkRSZEVCQWlKTFUxSEk0djk5UVdSdHoyTTVIQjVoODF6NHVkdnRkOEJRYmhiODduamlpZHRXeWptVlFBNUg0cV90MGg5UThEX3gxcE1JMk9jNzQ2U0owa09JaldSOTVOMmFoU200di1EVkJCSHQ1aDhDR2x0b1JScGlEOFU2aEI3akJGczAtQXNCQ015ZGozQjVLVG83bWFPNWRTd2JR?oc=5",
+      "source": "24saa.com",
       "lang": "ar",
-      "city": "Morocco",
-      "venue": "",
-      "category": "Music",
-      "startDate": "2026-12-26",
-      "endDate": "2026-12-26",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
-      "id": "ev-ba2fdbab460e",
-      "title": "المهرجانات الفنية في المغرب العربي… الثقافة قوة ناعمة وجسر للتواصل بين الشعوب",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMixgJBVV95cUxNY0RWZWpkWm1IQUlhSFUzTWJJd3FQc014WHdUajFZR200cTA1dTRocC1oUExlNjliYmJ5SVE1QkFOZldnalB2eTBfODg5QllJUno5Y0tBMzNVYVVJRXFrZkNWR0dUWDNwZUlhQmMyUThBcWl2TEJ2Z04yVVBObVB6ODdxMTJEdFhnMFlKTm5sV25uT2tsSmk3ZW1pUUR3YkF5Nnh6ek1CbTVTTmxxMXFwMEhjaVNMUGQxOWVrNWdWdFhVaUc2OVlrNGpJT0hseW5rVDQ1ajdmY2hmMzZneUhLaTRhcHVnUXVWWkNDTlpreEpROHBoQmZMOEVnUnB4QjluVkxQUW1INUw3dU9fLWl0RGZuTjBIT3NFejhYaUo2aDZQWTVIRDM4RUx0bHdQcTFfdThwOTRmdDVnSjRBN0tqRTlYT3dqdw?oc=5",
-      "source": "القدس العربي",
-      "lang": "ar",
-      "city": "Morocco",
-      "venue": "",
-      "category": "Culture",
-      "startDate": "2026-12-26",
-      "endDate": "2026-12-26",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
-      "id": "ev-391ca2bb4d16",
-      "title": "المغرب ضيف شرف مهرجان خورفكان البحري بالإمارات",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTFBZSUhLbTlpVDRqMlQ2V2lxaXp2RWRrMXQ5ejAtS0pRRW95VzVaZTN5dG40UEptbm45QU5Gdm5LclpEMVczR0E?oc=5",
-      "source": "مدار21",
-      "lang": "ar",
-      "city": "Morocco",
+      "city": "Rabat",
       "venue": "",
       "category": "Culture",
       "startDate": "2026-12-26",
@@ -458,30 +571,30 @@
       "origin": "news"
     },
     {
-      "id": "ev-78b2e9853bcd",
-      "title": "المغرب يتحرك لاستضافة نهائي كأس العالم 2030 وحفل القرعة",
+      "id": "ev-8d85ba62ef5e",
+      "title": "Emirates investit 55 millions de dirhams dans un nouveau salon premium à Casablanca",
       "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiywNBVV95cUxPclhFeW16MU9XejRHSldwdk9MYTRLczEya2QyY1c2NlpEbkp5RDhGbV93LXZKNUdjTl9sd3N4Z2RZSU1lX240ZGJmRUc4VzU4LVJSSmp2SnFuaHluclJWelhlSmVhc242SWxXdUYwZ3drMHhaeUltdHRJVWhoZ1ZRVkczVDlmQW50d0Noa3ZESkRacG5mQjRjQngtWEFNZVFOTk9sYlo1bFZrSHEtVl9kSG5mc1ZDODRwc2U5NkFnVGdMMXQtSnJveDJNVHlxY0FxMFNqeWlzb3B5Zkd4TmlaUjJWR2ktd19oWmdsM2h4NGlocTFoTVlRdzh4QmtVOUFObWplcmpicVk1b293UXRDRm1XQU41WEg4ajljWVNoX1F1QWJTR0N5Z3NPZTBHN3drbTNIOTl5V19tMW5SUkstUWxCN01mbVZfSVRkclNWTVZhaFNJQmpMS2Z5ZDMtTjhZeHk2U2d2a3pPRDdqYWVXZTJVd2RLcm5mVjlkbi1wVVNhY2J2UGs0eUc5U2txSVJOYlNhV0RnSHhwYllsUDBFWXZCeXhHY1BCZ2lEdGFmVGJSLUhPcmEzMklsXzY1TUNUSWYtalEwNjB3WjTSAdADQVVfeXFMT2JPRHdIN251TXc0WkhJY2w2YllFUmtYUVR0SkhlV2tqVFpJcnE4ZE1xdU04QXRRb21SbDZMZXhkeEpLUkZVRVdrNkszS19mRG1hSU9DT090Qy1ha0ZSWnRVZDJXdzZ1QjIzRmNta2pxVUZaR2ZkNmFmbnJPZE93QUQ3M09lSU9QNHJzdWk0bFRtTWRkbWJleW1HWTB5UnJIeGtBalBsWk9MMXhxMHlBSzUwSHhUWUFjWVJLb1FDQ0RlT3R2N2VuZEdlaGFfRlROUkc1MTVZcW1Bemd3aGN0azZsbWFnaVZJOERhTWNsaXk2LV9SMmtESm5EUThITTV6ZTNNMDBjdFEtZ3NSRElUNG9LZ2dKaGc3WmpkMUxUWlh1ZTlzZC1xZVBHUmR3ZWtib0drX0tOaXBZUUlMcGZTcUlPR1EyYnVFWFZVNnpiTlZtTVYyUElQMlJjdWpuMERwS29iQlRGN0tKUXJXZjhlT2dTM2N2ZFBFZmM3bnFjMUdZSDhxS0p6U3Nwd3ZiZTBoLW5zd1ZUY2djcHBwbWxkaFBDdEIxUTZRN0RZVUFDRk9NWTBiQ0ZyWjVsVVVDR3BUUkxLbnVkdkpTN0QzcWVMeGs?oc=5",
-      "source": "يلاكورة",
-      "lang": "ar",
-      "city": "Morocco",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPMDNjaVFlR3hPMjl0c2ZuZTdva3QxUlFMeThJeHZXTEJ4aFdqYjVXQU9UTGZsYjdYcW91cDM5Sko5WWE0Qmo0U0tpX3RsSDJ3OFVIQlcxN3dtRktfOFZ4UXBZdWlyQl9YWUw4OC1yZmM4UmROYU9hcGpGUllCY2d4Z3ZiWTNaWGZsRHpFWXUybC14TnRhUnY2R2hFbEVIbElXenV0MXN4SF85YWlVY1BNUmMwUUtnTUVJM3pyU0dZX3hpQkk?oc=5",
+      "source": "Premiumtravelnews",
+      "lang": "fr",
+      "city": "Casablanca",
       "venue": "",
-      "category": "Music",
+      "category": "Expo & Forum",
       "startDate": "2026-12-25",
       "endDate": "2026-12-25",
       "isFeatured": false,
       "origin": "news"
     },
     {
-      "id": "ev-ed33f659f8b9",
-      "title": "المغرب والهند.. شراكة دفاعية وصناعية تعزز قدرات المملكة وتوسع نفوذ",
+      "id": "ev-bc4345d97569",
+      "title": "فرنسا.. مهرجان \"المغرب متعدد الثقافات\" يحتفي بالتراث والتنوع الثقافي | Page 13 | MAP",
       "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMixwJBVV95cUxQRWllQVBlSlBiUldPMVBkcGcxaTBPaVVWWFZ2eWhuTHNDeUMwOWZncVlSenJNOUdQeENhUnJlV3dzZEVTd1RINHBXdmZteWpBSld2RkF2VFNwU3NuV3FPOElrR1lYNnFHaFdkakdlYzk0VFJPQk9vUWdnQmFyNFZQZW1zZ3hIN3g0N2ZHeWtOcWxzY1d4QUwwU1U0Sm9yMGpVaEhnOUFqZUVOdUtsNHRMMHJtYkhTSHFDM0VQV0JobzhTbTlLdUNQOW9vUzJIWXRBZlk0UDlHQnhHS0JxVWFqMktaQzN4V3RRT3hLUW5UcU11M05aUVhoUnR0b0FVMXNuZW1DMThBTFJ1VGZEWElscEp1TThOQTYwWTUyS3JPR2R6S0FqY1I3Nk5nRkduMFJIM0VoV25FZkVoR0tiTVdMSEwwV1Y0RjA?oc=5",
-      "source": "Attasiaa",
+      "url": "https://news.google.com/rss/articles/CBMivwRBVV95cUxNV3pSbW9DN2YxNjZSTi1iN1dQcXQyeXN4X3ZjT29DdENNdC1rcDNud0hhYzNXSGFJTjdDVW1LQVFjVjl3dmRYWFBRdjVDSDBwUExRSFMxNHFia1BKUDQ4czlDU3A0YWFIU0N0MVVodG5obXRkUHppdjhkZmsxRXZnUDZqb3Z5NllyOWYwWkFCTkhhTWRmVkR3TGpWd092NlNUUHU1Sy1vQnVuUFJpcWdvUnVlUHdsYnJUM25CTzBzTmVobzZuY19vLTJmZnk1bno0ZS1nYVZuZHFrZVl5a3NRSm50c2d0V2Z5U0lQX1ZLZFVxREJOdDBneXlXcE41QTA0Q3ZZZHhobkM0NVRFUTBGZ0JQazJRZHpPVFNzX1l5ZVhtTHI5TEVtdjgzSV9aV1VkWFR6LXZmdkNDNFNpRXR4bHhQM1pTQ0FsaGVBZy1GdVFobDNWZ3BsUEtWcGlZa20xVFNkS0NNWTk3N216eHZRZXpBcnNWUnBDNGltWjlrTnd5U245UlN1a3hVeE5OVXdPTWx5THplUzZJMnFfUnFsal9saHJtSlhuVEllYzl4LUZlWTdGeXVzdWw1WXRYZWpDZloxd0hPdl9HTlNnZGhGSkh4cDBfREUwTWVXbVg5Qm9KWHgtdGNhUUYxSXo4dl9QR1hReW5wMkUxaFFhWHZDN3NwcWtLdkZGcDlqRmVEWTJjSEQ1dmROVGFOMmdnWERIWXlWcXRQcW9WTjB0Y0JGLThKVW8ycU40N3RIVEVUQQ?oc=5",
+      "source": "| MapNews",
       "lang": "ar",
       "city": "Morocco",
       "venue": "",
-      "category": "Festival",
+      "category": "Culture",
       "startDate": "2026-12-25",
       "endDate": "2026-12-25",
       "isFeatured": false,
@@ -497,21 +610,6 @@
       "city": "Marrakech",
       "venue": "",
       "category": "Expo & Forum",
-      "startDate": "2026-12-24",
-      "endDate": "2026-12-24",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
-      "id": "ev-fbe20a176fee",
-      "title": "Que faire à Marrakech cette semaine ? L’agenda du 21 au 27 décembre 2026",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA3eEJYT3pGdWdCRERkellSNGhnSThNWFRvd2twTTVXeUNSeXN5NzNOcUZ4d3dGSE92UEtxbE0tZTUyQ1NtSUloVXowbF9haWlZVGRZNlJ0cmMxWTJtbmtmTldWSy1DNjZsR0hLamZwTjB2Nlh4bVE?oc=5",
-      "source": "La Tribune de Marrakech",
-      "lang": "fr",
-      "city": "Marrakech",
-      "venue": "",
-      "category": "Festival",
       "startDate": "2026-12-24",
       "endDate": "2026-12-24",
       "isFeatured": false,
@@ -608,36 +706,6 @@
       "origin": "news"
     },
     {
-      "id": "ev-fdc0158dd088",
-      "title": "La 9e édition du Fado Festival Maroc, les 10 et 11 septembre à Rabat",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNREREbHdUSTkxQUxqa1hqZXJwVnJ0aXJNSThIc2xqVUxuMnQ0RmlzblBIaHNMMHkyUm9BN19FSmVvV2Z1emJCYm01U2hIRld2ejl4VnNuTHhtd1NENzJvbm5lQXBoRVZ2cG5pbzFWT1c1STlaSThqc0Rra2dhTTBBR0J1OTBnOGdlUmJYcnlKQUJWM29YQWhCX2FrZnZNNmw2OVM2TzE4ekVCRW1fZDhoc1U5d2ctSlZMXzNTMXFhYU1DM21aWGt2V2RB?oc=5",
-      "source": "| MapNews",
-      "lang": "fr",
-      "city": "Rabat",
-      "venue": "",
-      "category": "Culture",
-      "startDate": "2026-12-22",
-      "endDate": "2026-12-22",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
-      "id": "ev-d551ae7808b4",
-      "title": "ZONA à Marrakech : deux DJ marocains pour ouvrir la nuit d’Adriatique",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOdy1TOURxRG1PZzEtSDBiVzF5dkdFaDdlLS01eEItbG1ocFgtV21hYkNiM29vdXZoMDZ0TFhEWi1ZUkpYSk5zRnlKTzFPYkxlRTdGYy1oQjhhcTh0cjVtLUYzOUtKTEloeUpxT1JZN0tMSW1XcXBoYXo1VEF5S3c5YlBjZ296NFNkUFlmUlltRzZYWkFBNWlBZS0zSURCTldiMlE?oc=5",
-      "source": "La Tribune de Marrakech",
-      "lang": "fr",
-      "city": "Marrakech",
-      "venue": "",
-      "category": "Music",
-      "startDate": "2026-12-22",
-      "endDate": "2026-12-22",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
       "id": "ev-672e3abe333a",
       "title": "Iraqi film Songs of Adam wins grand prize at Taza Festival in Morocco",
       "summary": "",
@@ -662,21 +730,6 @@
       "city": "Morocco",
       "venue": "",
       "category": "Culture",
-      "startDate": "2026-12-21",
-      "endDate": "2026-12-21",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
-      "id": "ev-465518928b19",
-      "title": "Ouverture à Guercif de la 6e édition du Salon régional de l'olivier",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNRElzUUltUHpMTVBNTVFKR0pEZ1lkeVVwX0lmbTVjRkNVZzhRamt2Ml9KUnI5QW5rY0x5YldXOS1ZWFJUWU1nSldoSmgzaVBCYnc0YjB2dVNTaGJvVU9NY005ZlZEWlV4MEpKNl9JS1k5c25yenRadHljOS16S1U5YVBrQnJOcV9uVDY0YTRfbzBsZ1J4eElZQUFGdw?oc=5",
-      "source": "Maroc.ma",
-      "lang": "fr",
-      "city": "Morocco",
-      "venue": "",
-      "category": "Expo & Forum",
       "startDate": "2026-12-21",
       "endDate": "2026-12-21",
       "isFeatured": false,
@@ -709,36 +762,6 @@
       "category": "Expo & Forum",
       "startDate": "2026-12-17",
       "endDate": "2026-12-17",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
-      "id": "ev-5b068f4b198d",
-      "title": "Better Cotton Initiative’s First Africa Conference ‘Starts With Farmers’",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOdXk1VDFCZ0xUMnJqam45bnA0TlF2ZWVaTFdFbGJtY1pDekh3RkNhUGlMUnhIVHBIeGRyZ2lMWld2TFNwelNSQVZVYU94d1hoR2lQNW5hNmxsblI2aHpiUjc0X3VvemctOWNBbUl3RHBIMlVxYndpX1g4dS14ejdGMTVoV3RROEozMTJQaGxzYXBRNHg1ZV9yYUJNX21iNk5TSVhsUk9vR2J5Y0JueldwRWd5X0IwQQ?oc=5",
-      "source": "WWD",
-      "lang": "en",
-      "city": "Morocco",
-      "venue": "",
-      "category": "Expo & Forum",
-      "startDate": "2026-12-17",
-      "endDate": "2026-12-17",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
-      "id": "ev-7d8da634dbec",
-      "title": "Christians in Syria, Algeria, and Morocco: The ECLJ Urges Brussels to Act",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxORWNsbzBnZlk3MGV6SzlnSC1TNVNhYzNSSExaZjNOMUpwWWFUQURXU3NTUzU1T1FxdnAwbTRDVGNtelpyeFp1QzR6ZGlQc214OThoRzJNQzhtRWFWWlFCdTZLVlUzUG4yX1R1MDlOZlBNUHRpQm54X2RtazRYeE5sMHFncEJZY19FYmpYNnFLOXR5bkZfVkU3c1cwa0dZbml5eWxaX2taXzlGT0U?oc=5",
-      "source": "European Centre for Law and Justice | ECLJ",
-      "lang": "en",
-      "city": "Morocco",
-      "venue": "",
-      "category": "Festival",
-      "startDate": "2026-12-15",
-      "endDate": "2026-12-15",
       "isFeatured": false,
       "origin": "news"
     },
@@ -803,17 +826,47 @@
       "origin": "news"
     },
     {
-      "id": "ev-6ea4132e3c02",
-      "title": "Sidi Kacem: Coup d'envoi de la 2e édition du Salon national des agrumes",
+      "id": "ev-9ff4d8949dfa",
+      "title": "Conakry : Le Maroc à l’honneur au Festival international du \"Djembé et des Percussions\"",
       "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQbU5Lc2NWRUhTZ0lhN1BHRG53dU42a3pTZW53QVFvZlZuYS02bWlJQU1QZmFUbWZ2U1FtNVFfeE5wbUxkVlFKR2pHOTJhS3Jia2FkYUVoV0tuNGtpbHdab2VOLW9WYXA3dHVJUGhkSUZ6cXdEM1hXTHY3M2J4WHZfMW9xNkhEWGZTQS1yYlZNUUdhV1pTcWR1clJjM0EwRGw1eEE?oc=5",
-      "source": "Maroc.ma",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQaEljQmQ4bjlzc0syWG52aWdXREd4QWtMclRfQVViOXF3bDlwREVvbnNDS2dvdEJ0bF9HY2NLWF9DRWU0ZURNaURqY3BTdzBLNExmN0t3a3I2M2dUa0YxOWNfNXdnMHNYcUJVQ0lmMXExUzlhUF81WlBZWGh3SHVNcFRCOHNjelJLVkZrT2hDU3U5T0plUnZoSnJkdjRlWjlJUllhMXdETlV5VnlYZnFScTBWcw?oc=5",
+      "source": "MAP Express",
+      "lang": "fr",
+      "city": "Morocco",
+      "venue": "",
+      "category": "Culture",
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-10",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
+      "id": "ev-30cb4f915d85",
+      "title": "En direct de la conférence de presse du salon Equip Auto Maroc",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQczNFbUw4dWItRjRrczl0bnhVMzNuNlVuZ0cyenNkTk9vcG9qYUFyZXlpcnZfRnFvZ3VBZ0tQdHhXUGVjTGYtcDgzSERZMGJOMElzVThhbzVjbnlPWVFUakJaRGRGLWJhUmhLQ3hQX1BDdk1DbVBkVkMtaUJZeGQ5UzlwUW1EX2pHS09Ia1RLMDJUQWRFcFBab0lWb9IBoAFBVV95cUxNZHQ2dE9RMG9qRTF2RXN3QmU2WkhVTWM3Q0xkQTdQazdKMWw5blpaTWl0eVcwZXZLbS1FcGFVdUtSTS1VMXg4YWZLczBRQUItQWQzZ3pGeGxhaUozLXdxR3VrOE5NQjhMbG1VQUxvTTJyTTJvWUFMaWZTbDg3NDNLTS1KMWVPeDhXeVBNc0h3WFd5UUdncUJzaDB0bnpJd2Nk?oc=5",
+      "source": "Le Matin.ma",
       "lang": "fr",
       "city": "Morocco",
       "venue": "",
       "category": "Expo & Forum",
       "startDate": "2026-12-10",
       "endDate": "2026-12-10",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
+      "id": "ev-5fbf2e45f762",
+      "title": "انطلاق مهرجان مكناس المسرحي الخامس في المغرب بمشاركة دولية | شفقنا العربي | الوكالة الشيعية الدولية للأخبار والتحليلات",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1Ua2k4bXNLaV9BRkRPTkVVY0pua3VwdHhzVTROZVFNYWxab0ItNmtuUDVkdFBnVUxoN2dKVzlsek0wWlotVGtPNVNR?oc=5",
+      "source": "شفقنا العربي",
+      "lang": "ar",
+      "city": "Meknes",
+      "venue": "",
+      "category": "Culture",
+      "startDate": "2026-12-09",
+      "endDate": "2026-12-09",
       "isFeatured": false,
       "origin": "news"
     },
@@ -848,6 +901,21 @@
       "origin": "news"
     },
     {
+      "id": "ev-9863ab408e7f",
+      "title": "Maroc : au Festival Zamane, les chants de l’Ahidous font vivre la mémoire des oasis",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOcDctRHVZd0NSaE9HUUF6UTNEVHQ5d0RmRGpMWG1CQkNTQlF0ZnlON3dteG12SHA4dnJDZ29sUFVfMFA1MHBDMFpyYjZXYzItN0h3ZS1JTnVfMVNYQ1NBQ2hBSEgwamJFYXlqa09ORnlocFdlLTVlRzFObkRnTGNuM21YaFlmcjlIUXhPZmctUWVYcUF1N0xBUnlqSFBqU1MwWXpUUU5Qd09MYUV1bnpqdHFCYkRzVVV20gG-AUFVX3lxTE9PVjNQS3BkX3JiVm5YR09sQ2pZQS1QdDFDdUxUNVMydWRFd0p6dm1xRzkzZ2szSG9MaDVuT3EyblVBRUFWdlJoMHF2eVdfeWF6ck44VHJuTDJBYkVzLTlfTFNfQ1VmQ1MtZ21TUDhzT0hvX1JaakU5dFdyX0ZiU05TLW43WEFaZGZaemczaHFmanhaejZMdUZJejdJVnFWc2hvNGo5eXJnZkhUdTZnMjlNZWlLZkI4NTdwNGRfWUE?oc=5",
+      "source": "Africanews",
+      "lang": "fr",
+      "city": "Morocco",
+      "venue": "",
+      "category": "Culture",
+      "startDate": "2026-12-07",
+      "endDate": "2026-12-07",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
       "id": "ev-ad465f1572a0",
       "title": "VIDÉO. Maroc: le Festival Zamane, un rendez-vous musical aux portes du désert",
       "summary": "",
@@ -871,24 +939,9 @@
       "lang": "ar",
       "city": "Morocco",
       "venue": "",
-      "category": "Music",
+      "category": "Festival",
       "startDate": "2026-12-05",
       "endDate": "2026-12-05",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
-      "id": "ev-55fd7865cff1",
-      "title": "ليلة مغربية في لاغوس.. 9 جوائز تكرس تفوّق الكرة المغربية في أفريقيا",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxQbEZXZUdPWFI1VnBvVXJtVVphdy0xb0tESUdkd2F5Nk9Vb1Q3NDZlT05veVA0N1pKZGFGVXU5ZDJRYlprOG8yVFA5eFYxZkRvRFFTa3dVaG9BQjU0ejd5MUt1cXJjaWk4aVMyUWdzaEtlak45ZzVxY2tGWkprRnJlczRmUFZxc2M5UnZEYnhQWUtIS2pkZVpVVzRuU0owRVAxUlBNRXVFTEs5T3dRQlRFMjdSMTlQY3pfV3RSMkRhWWR2bXh6SDRjM2lGQ0tWMWdaUXpnR3JvMXc4a244SW82UjhLTVprMUtEd3IwWEE3YVg1LUFUaFRIOHVPRHFjVENydGZ3el9zS3JWZm0zd2w2dHh0aHdvZGJvODBKZy1DcVZOS0ZBb01scg?oc=5",
-      "source": "الجزيرة نت",
-      "lang": "ar",
-      "city": "Morocco",
-      "venue": "",
-      "category": "Festival",
-      "startDate": "2026-12-03",
-      "endDate": "2026-12-03",
       "isFeatured": false,
       "origin": "news"
     },
@@ -901,7 +954,7 @@
       "lang": "ar",
       "city": "Morocco",
       "venue": "",
-      "category": "Music",
+      "category": "Sports",
       "startDate": "2026-12-02",
       "endDate": "2026-12-02",
       "isFeatured": false,
@@ -916,7 +969,7 @@
       "lang": "ar",
       "city": "Morocco",
       "venue": "",
-      "category": "Music",
+      "category": "Sports",
       "startDate": "2026-12-02",
       "endDate": "2026-12-02",
       "isFeatured": false,
@@ -931,7 +984,7 @@
       "lang": "ar",
       "city": "Morocco",
       "venue": "",
-      "category": "Music",
+      "category": "Festival",
       "startDate": "2026-12-02",
       "endDate": "2026-12-02",
       "isFeatured": false,
@@ -946,7 +999,37 @@
       "lang": "ar",
       "city": "Morocco",
       "venue": "",
-      "category": "Music",
+      "category": "Sports",
+      "startDate": "2026-12-02",
+      "endDate": "2026-12-02",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
+      "id": "ev-19ac05166fc7",
+      "title": "المغرب يكتسح جوائز الحكام في حفل الكرة الذهبية الأفريقية",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMi3wNBVV95cUxObU9NSTRSYXhMX3Bmalo1bVVwUjdpUUxTbEZsNllIUzhOV0tiejhHRFJybi0xU0xHbG5WRklRSDdVU01MT1BKX0l0d3NEUGxGRHd3eEJIRUFkVGwtVkNWME5zSjg3cC1JVkdpZ3VpTnN2aUdqVDNlLTdrVmNIcVUtS0ZhQnNRLWN1MG9ubmw0RUJMMXlUWVJ0WlU0SmtBQVlVMW1UdFpyLXNxTFhFeFFZb3E2YTlNMjRfeXpDNnFmbGh1N2d1MVFBLTh4R3JrRDF4aHc0S2NiZ1ltemFxM2l1enlxVThVMjAyQUk2QUF6RWlzMlJIU1VnR0NiNjdfRTViTGpjdVRJcHlCVl9QWHg4WVhob2tVUGswM2NfNGl0azg4QW0wWlV4WGRQaFVXa2xMV1FuWm8wcXJxY0VhWF9WaFFySm1QZHlVeHRya1FTUDlvWFU3SE9VZENqcy1rVDcyNFBMZFJDRk9BM3NHbUpfX2tDVFVrTFlwa3J5MU5xdGtTbnFaN3hCTWhseVptaWtpTjMwLXJTRGpoM0VVNDR1TXltSG10UGQ5dnFSbnJEMFBTN1dMMUdZaU9TUHF2QTg5Tmg3UFFhUUNpVFlsRHdkb1dpWDR5cFAwb29qanpVRQ?oc=5",
+      "source": "winwin.com",
+      "lang": "ar",
+      "city": "Morocco",
+      "venue": "",
+      "category": "Festival",
+      "startDate": "2026-12-02",
+      "endDate": "2026-12-02",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
+      "id": "ev-cd85d8b3bc17",
+      "title": "المغرب ونيجيريا يفوزان بجائزتي التميز في حفل الكاف لعام 2026",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMi3gRBVV95cUxOTlJQMGRBa2MwY1JrTXBRT1dYcklxMWMzSVFuOFZoME85aWZXMnJkQXlMT1h2OWtpdGRfQVZrZFY3SXhCOUoxLU91RVNJb2tsOG9hbmpLczFZbkdmeDdZVzBWU1ZHWUJqeGFxZkJkREpVN3dxdlhoUHlsNEZvT0lXb2ZIZm02RGtadkZrQWROeVlOcjFlWlV4VmUycTFpNmVieFlYX1hVTi1sWlN3ek1fQWhfUzlNZHh2Q1pfdGVaUGlza1pRNFMweDIzNzVjUm44VE0wZFFzT2t5eGhCVXd3Z1hsOHYtSl9sNkNPWUFnWG0xRTR1U0pyWHdUSExwZXdOMnFUam9EQzE0ZGJ2WmFUN0FzOFhtT3pKbjJXcEh0YjVkNUg4ZDBZVmQyZERDUVZiQmlnVk5WVTRiYXlZVjFWOVdBSGdXYzQ5SGFDeHkwc29mckNOWFNOM0hHNW9OT0t4eGpLRHZYdFM5TXU1VmJBWDlaNFlnLUoyWVZYLXF6MEI0RGhmMG94OHJySlFjekhuVzNnanhsdXpxckFYUHF3RDZDNXRZTEczaGxWUHJFLVd4Nl9oSHowU2tmbnJUUXpibVp3NG40WUNvYS16MnVqY09fTU9PSHdyYUN1WlBoZW1jZy0yM1ppa1lvUmUwa0pRdUZaSUdaRkU1bGp2UnVJY0w0TXllQmJPWjROczBoRTRhQUo1NkpSZG1mT1FFdmhONE1rTkpValNFMmtPX0w3cEM3M2ZRdUo3ZmxYMDVyTXhUUEJRc3Ezd09ka2dIcy1RYlotX2Fxb0h4dnJJd3c?oc=5",
+      "source": "الشرق الأوسط",
+      "lang": "ar",
+      "city": "Morocco",
+      "venue": "",
+      "category": "Sports",
       "startDate": "2026-12-02",
       "endDate": "2026-12-02",
       "isFeatured": false,
@@ -983,6 +1066,51 @@
       "origin": "news"
     },
     {
+      "id": "ev-c29753e460a2",
+      "title": "\"الفراولة\" في مهرجان القاهرة السينمائي.. فيلم يكشف استغلال العاملات المغربيات في مزارع إسبانيا",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMi2gJBVV95cUxQcVRLY3RVX05oU0tBdi1sQmZvSUJSQzBtbnQtWWJrQ3Fmbkl2aDZQSGM4OF9LNzJrWmpqUWdHNW02TTVKeWN4RE04MEl0SWJUaElGbmVKd3k4ODhYaTdrYlhWYzdGY2FQWmxkSmhaX0xtMFpuelBCUVhKX3h0M0Q4Rlk0TW03RVBCT3RBc2x5R2FPYUhlV1gyOF9YMWVHdm9fR2o5b1V2Wkx2d3hldC1VUXl1VkliLUpHNWpvWEpWRXM3NFdCcHhBN1MyVkZTcW04RlpKU3J0MGhBblRGakFHbGotN1VVRFI3clZ5dmswMnhHMVNlRVdGMU9CNlRSV3VXVkJIWlhieUVPbTEtclgtU2tPYzZDSmJ3OWQyeHFNdWVHS3hqcU9CZ08ydlZfSGFOU2JVMkRlWFpqQVFGZmlmdU9fTld6LUw1Ym9LYWhVdmhRTEE5ZUE3bWlR?oc=5",
+      "source": "الجزيرة نت",
+      "lang": "ar",
+      "city": "Morocco",
+      "venue": "",
+      "category": "Film",
+      "startDate": "2026-11-16",
+      "endDate": "2026-11-16",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
+      "id": "ev-0d60b246065f",
+      "title": "المجلس التصديرى للغزل والمنسوجات يشارك في معرض دولي بالمغرب لتعزيز الصادرات",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMirgRBVV95cUxNb3d5ejJqaWlMZ1BTa1NIQURFQjhuV3FUX3NZMzktSkwzNC1CZmxEeU5GdWRjVzRhazYwOXBORS05NjdPUEtOWjBrU0pKZnU5X2FDVjhDZ3UyOVl5N2VXTHMwZW82Z3Yzdk94OXlQVElsQ1NNVDRTV09UTnNjeHRxclY0VndEOXhtTnBGQWExOXFSSDFZSTF3TE5ibjJJa0VncDlWeUdMTkpoZ1NDM1BERGMtMVZNSzlBRlVUdTg5S1l3SURpWlk2VHpIZUljdHNlOXRqUGNkWUhSdkpZSC1tblY2UFJUWDdpZGFUdE84Zm14aUtNQUM2YjlFNWRxYzJzRmJidUp0ekJYSWFYNG1xQVpPVmRyRVJEWk01LWY3SzZBY1dxQWlMTGlZSkJmMnBhNDZmYnZNR0VvekYyR2p5TDdzY2hxSkVIY2YtaWFMaEpQQm5MbWk1N3MzcHlKUTU3SVB1Ri1GdEV4M3JzRjNqSWdCS1gyaks4ck82eTJwNEh1MFVzSWV0NmtKWi11cExMdVgwR0dKRVh0eENxYzN2RlFJUk5vUWdKSlNyZ1M3Ql9kczdybEpGRTFBeDNfdmRKSlhSOFF3MmpZQUJNZmlmV1ZkTU1qTGV1U3I4bHk2QmFwQ004bnZ6MWh3VzJ0RjVTTFN6N1N5aGxoSXhIQXc5Y29kZzRIbVZQM1ZiVEJsbUJLaFBHWnNJNHBQX0dtTjNkRjVpNnVYNXhGdnBwS1HSAagEQVVfeXFMUEVmaTZPYUFLZEJGOEs5Z2ViS1FOTzZBdEt4eTBJOVo0TW05b0xJc0wweTdZZk5tUW1IR3lMYjlXREUtRG1JLTBVTmVDUzZRQ0d4X19LOEdLS1ZLbFBGdjJKVDN2dFBiajVBLVVlUUdzN3h3RzIzRWJad0t0U1pwWm9fYkF3ekF1dnRkR1hadm95RFFFUklPWnNnTmlYOHdkeXB6OHFhZHRfYTFubGxSOHpLdDM2dXBmYkNfS21UblhXbGk3SC1JTnRvd2JUd0ZXQU9oUmFJcG0yZ3B6Wm1zWjcybHZOUElHZDZockxBTjhBd0xOSzRaWHJZR2RuTmY2Z1lPWXdOcFV4RDRpUmNZeGY3bDk0NlYtR25jSEdsaWVxUUJxOXMxMFg3bGxOSkRwOG5hbVR4Q0tKcGx4WkhpNWk4VDhsZDR1MFZCVEpYMDl5VGZpeGF1MUdYNFJaUXpsekptWWZ3TlNTMTZFUEg0NWN6bG9ZT1N4OXB4NFJNM1ZVN1JOU05HTU5MOFVITWxuZEZpUVBITktvS3k4ZmFWVmpSQjZsMUpmLUdEdFhLUmhtUVdTS1dfd1J0T0FIWDVuQW5oWGhCdzlSMmhoTzMxRXp4bUpjblV3Wk9HVXFEZThta0s5ZExwT01hTkJwLUtrYnlUSGlpV3JOMVFjdkZwZW9Ncnd0a045RlBaOUh2YmJYUVNNcjlEek81ckJjYkVrblRRMkJSeWRW?oc=5",
+      "source": "اليوم السابع",
+      "lang": "ar",
+      "city": "Morocco",
+      "venue": "",
+      "category": "Expo & Forum",
+      "startDate": "2026-11-05",
+      "endDate": "2026-11-05",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
+      "id": "ev-2e7a033f4469",
+      "title": "Jesse Eisenberg’s ‘The Debut’ To Open 2026 Marrakech Film Festival; Full Lineup Unveiled",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPTmx2SjlSbXA2Y1NaVVI2ZExWUlpHQ05mNklMeU5fNzFnMXFqZFJKYlRSYUxBb1o0R2R6Q1BsM0pjcnFVYlhwQmJuNy1qMkNfdnhFMjZLc2NSbDNKNkJ3aGl3TFZ4NDF5WEZ6bHNTVEtEVzlJN001RzNEbFE2bXdsUHBhb0JDOFNMWTM2MGp5Skp1VnFXOWF1YnJqcnk?oc=5",
+      "source": "Deadline",
+      "lang": "en",
+      "city": "Marrakech",
+      "venue": "",
+      "category": "Film",
+      "startDate": "2026-11-02",
+      "endDate": "2026-11-02",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
       "id": "ev-8bc8deebeed1",
       "title": "Porsche Festival 2026 celebrates 75 years of Porsche Motorsport in Morocco",
       "summary": "",
@@ -1002,13 +1130,43 @@
       "title": "NATO and Morocco hold an international conference on Small Arms and Light Weapons in Rabat",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiugJBVV95cUxOTFljNTN2cVFjQ25lWmtXQmN1Q2V2X2lLLXJiZTNqeDVxY1d0V2h3SWFCdHllcnRBOGlkUkpQcGpORlN3ckwzMkxETTFGSGJaUXRxbjZ5RjhhVDU4TjRyV0pERDczelNIU0VIekI4NDNjNHNST25YNUl5aE5YU1dlNEdHbG9IZy1tN2dEeUNrVmljT1pGVlJ5Z2pMY21WeGdJUW9CYkR2RllRSm95ZjFJUTFjb2oxSldrd2ZjQUJ4T1VYdW1XN2NKRjlGeUJVcDB2QXZ5NlktWlZyUUN0ODktTmVyYU9BbWhwLTZ3NklMQWgzbmI1NW01X2d3SXJ0SXlFbC1CaVFmM2R0cFRXR2gzUk1FaDdWcS1CLXRacmkwT2VUMzdlR08xczBpZmE4T3pfQk5qZk1uMmNXQQ?oc=5",
-      "source": "North Atlantic Treaty Organization | NATO",
+      "source": "North Atlantic Treaty Organization",
       "lang": "en",
       "city": "Rabat",
       "venue": "",
       "category": "Expo & Forum",
       "startDate": "2026-10-09",
       "endDate": "2026-10-09",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
+      "id": "ev-2ab456dc1913",
+      "title": "إسرائيل تشارك للمرة الأولى في معرض مغربي للصناعات الدفاعية (وزارة الدفاع)",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMivAVBVV95cUxPaVYtS3hnWGxFY182V05qazZJMTdEbUFfN3lXbnByQ01zUlZoT1dNOEZWZUVyWHRvdVZLeWs5dlIwWnlIYUFqMVVXNjhqSHVTMGZXZnVVN21fR3hDNG51TjJXeXFkYjNKZVRObElyOE5BRGlOWklnZzU3ZVYwMm5GN3BaWUJ2b1pPMDJ0UkJ0WFdPY01uMTQ4QmYyV1hjM05YRFVHcTdkSjhDUmZ2d3dzWmxqcmdmc0IyYzFQNFRqTWxMSVpEdjduLTFSRUFBV2pmS3FzQTBxTF9BUHphNGw5bjU1S1hlRXBfNVVpN1BkZno4NmFFeEIxOXMtWjE3blppQlVLUEVYMGR0N3ZwdVJ1U1otN1o1QzF4MVZaXzhlNWpxeEt1b0pVRXJSb29SZmhDSkl1M0NtTGdQOFJqdGJmUGRYaGdVWVFnaFgwY1ZtN3V6X2xRZUxnRWRuWC1Ra1ItLUtoM3dFSEs1dVoyNlAyeFJod1A0blZ3NVV0MEs5b3ZaSUtKQzFHenoxMXZ6bTBSLUtmRGl1WEI2c2V1eWJkRTBXNm94aXp4ZDVPaFcxd0luLXFkMUVac0w1OXRIemVidW0zbWtwMFZxemhfYnpDUThXc2ZENEJGWi01ejczRXR4U3dxZldsS1Y2SnZMQUxYaHFZNkYzMWR1UzFiVlM2TWZuOUt1TDFvMzlCTnI3cmEwcUVJS09BQVV5Q2RmWHBRNXJWNWVFUHZvNUEyenV2ZTNSLW9QMWoyWHJoMEhwSVc2cXZXdlRHbkJMRFBUNXlHY01CY2tlZnFmSjRRejhLcFNiak9WMmZUY2ZOcUpNR2FkaGp4Zm1lNHdtSWllamI3NGphLVhXR19OeTZFX0JSN0FveUZNU05EWmJpOTVJdWtPVnpyclFCNnZ0VWViNnVmMFZUY000SUs2SGFN?oc=5",
+      "source": "France 24",
+      "lang": "ar",
+      "city": "Morocco",
+      "venue": "",
+      "category": "Expo & Forum",
+      "startDate": "2026-10-08",
+      "endDate": "2026-10-08",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
+      "id": "ev-c0a98da54c5b",
+      "title": "Tangier hosts first Morocco Avocado Conference, with focus on yields and market window",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQRmxOSW9zMFZLdEVvMjVIZkhRVjRwd0RKeU5YSkRZTHhBUTkyeExLd0VLVGpxNGVBMVhhWUZuX3lnMFRFM1ZEZS1QbGlhWkVoSlJtbzJWOV8teGpCTzRreVlyUmRBU0lvYldKOHA2VWtPUF9sdm1WaHlJd253UENyNGh5V21zQ1FFNXU5ZE1ET0lKWU8tdlpYSnRUX3JtOFhfbnBkZm96Nk5nYmVFT3gtcjQ2MXRjbmpMSE5xbmtyM0ZPbThpblhZa1QzYlhWbWlSdTZxRC1Wd3RmX1E?oc=5",
+      "source": "FreshPlaza",
+      "lang": "en",
+      "city": "Tangier",
+      "venue": "",
+      "category": "Expo & Forum",
+      "startDate": "2026-10-01",
+      "endDate": "2026-10-01",
       "isFeatured": false,
       "origin": "news"
     },
@@ -1024,6 +1182,21 @@
       "category": "Music",
       "startDate": "2026-09-30",
       "endDate": "2026-09-30",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
+      "id": "ev-9bf13e8f3ea1",
+      "title": "Morocco Avocado Conference 2026: From strategic vision to field application",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQYUdad3NXVy03SERkdWtlc3YwdnNWZXJ5S1JZdUlHMXFwT1Jpd0JGOFA1eVllMTFTaTVnYjJYQVphcTBVcHZGRk4tNnVzR21vNlJjY2VFbG04VEk1dUkyd2NDSHEzYlJWc05PakhLX1FNV3Rjdm5PRE90QmgzOHAtTFp6ZXZnejBsUWV0RHNxQnAwb2d6WE5ITGJGbzN6TTdXUnV3czFVT19KOXVQd25tQ2hsc1ZLME9lVnNUNVZaNWVZS3ZqazBqQmRMMUM?oc=5",
+      "source": "FreshPlaza",
+      "lang": "en",
+      "city": "Morocco",
+      "venue": "",
+      "category": "Expo & Forum",
+      "startDate": "2026-09-16",
+      "endDate": "2026-09-16",
       "isFeatured": false,
       "origin": "news"
     },

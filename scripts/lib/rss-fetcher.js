@@ -84,6 +84,34 @@ function extractImageFromItem(block) {
   return '';
 }
 
+function normalizeSourceName(rawSource) {
+  let s = stripHtml(String(rawSource || '')).trim();
+  if (!s) return '';
+  // Strip wrapping URLs like "https://inews.ma/" -> "inews.ma"
+  if (/^https?:\/\//i.test(s)) {
+    try {
+      s = new URL(s).hostname.replace(/^www\./i, '');
+    } catch (_) {
+      s = s.replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+    }
+  }
+  s = s.replace(/^www\./i, '');
+  // Strip verbose site taglines after " - " or " | "
+  if (s.includes(' - ') && s.split(' - ')[0].trim().length >= 3) {
+    s = s.split(' - ')[0].trim();
+  }
+  if (s.includes(' | ') && s.split(' | ')[0].trim().length >= 3) {
+    s = s.split(' | ')[0].trim();
+  }
+  const lower = s.toLowerCase();
+  if (lower === 'yabiladi.com') return 'Yabiladi';
+  if (lower === 'lematin.ma') return 'Le Matin.ma';
+  if (lower === 'medias24.com') return 'Medias24';
+  if (lower === 'telquel.ma') return 'TelQuel';
+  if (lower === 'hespress.com') return 'Hespress';
+  return s.slice(0, 60);
+}
+
 function detectNewsCategory(title, summary) {
   const raw = `${title} ${summary}`;
   const text = raw.toLowerCase();
@@ -107,7 +135,8 @@ function detectNewsCategory(title, summary) {
 
 const MOROCCO_CITIES = [
   { city: 'Casablanca', regex: /\b(casablanca|casa)\b|الدار البيضاء|كازابلانكا/i },
-  { city: 'Rabat', regex: /\b(rabat|salé|sale)\b|الرباط|سلا/i },
+  // Require accented "Salé" or "Rabat-Salé" so English/French "sale" (retail) never maps to Rabat
+  { city: 'Rabat', regex: /\brabat\b|(?<![a-zA-Z])salé(?![a-zA-Z])|\brabat[- ]sal[ée]\b|الرباط|(?<!\p{L})سلا(?!\p{L})/iu },
   { city: 'Marrakech', regex: /\b(marrakech|marrakesh)\b|مراكش/i },
   { city: 'Tangier', regex: /\b(tangier|tanger)\b|طنجة/i },
   { city: 'Fes', regex: /\b(fes|fès|fez)\b|فاس/i },
@@ -137,17 +166,17 @@ function detectMoroccoCity(text) {
 
 function detectEventCategory(title, summary) {
   const text = `${title} ${summary}`.toLowerCase();
-  if (/(music|musique|concert|mawazine|gnaoua|timitar|dj |jazz|rap|موسيقى|حفل|موازين|كناوة|تيميتار|غناء)/.test(text)) {
-    return 'Music';
+  if (/(marathon|sport|football|cup|coupe|tournoi|race|course|triathlon|surf|\bcaf\b|\bfifa\b|ماراثون|رياضة|بطولة|كأس|\(كاف\)|كاف|الاتحاد)/.test(text)) {
+    return 'Sports';
   }
   if (/(film|cinema|cinéma|fifm|screen|movie|سينما|فيلم)/.test(text)) {
     return 'Film';
   }
-  if (/(tech|gitex|startup|digital|ai |cyber|innovation|hackathon|تكنولوجيا|رقمي|الابتكار|ذكاء)/.test(text)) {
+  if (/(tech|gitex|startup|digital|\bai\b|cyber|innovation|hackathon|تكنولوجيا|رقمي|الابتكار|ذكاء)/.test(text)) {
     return 'Tech & Business';
   }
-  if (/(marathon|sport|football|cup|coupe|tournoi|race|course|triathlon|surf|ماراثون|رياضة|بطولة|كأس)/.test(text)) {
-    return 'Sports';
+  if (/(music|musique|concert|mawazine|gnaoua|timitar|\bdj\b|jazz|rap|موسيقى|موازين|كناوة|تيميتار|غناء|حفل\s+(?:موسيقي|غنائي|فني))/.test(text)) {
+    return 'Music';
   }
   if (/(salon|expo|exhibition|forum|summit|conference|conférence|siel|book|livre|معرض|ملتقى|مؤتمر|منتدى|ندوة|كتاب)/.test(text)) {
     return 'Expo & Forum';
@@ -158,6 +187,41 @@ function detectEventCategory(title, summary) {
   return 'Festival';
 }
 
+function isGenericNewsTitle(title) {
+  const t = String(title || '').trim();
+  if (t.length < 12) return true;
+  if (/^(أخبار المغرب( العاجلة)?|عاجل|breaking news|actualités? du maroc|maroc\s*:\s*actualités?)$/i.test(t)) {
+    return true;
+  }
+  return false;
+}
+
+function isRelevantMoroccoEvent(title, summary, _source) {
+  const t = String(title || '').trim();
+  const text = `${t} ${summary || ''}`;
+  if (isGenericNewsTitle(t)) return false;
+
+  // Reject airport lounges, award protests, World Cup draw/hosting politics, and non-event headlines
+  if (/(salon\s+(?:au|du)\s+terminal|airport\s+lounge|passagers\s+premium|يحتج\s+على\s+جوائز|حفل\s+القرعة|نهائي\s+كأس\s+العالم)/i.test(text)) {
+    return false;
+  }
+
+  // Require an explicit event-type keyword in the title or summary
+  const hasEventSignal = /(festival|concert|salon|expo|exhibition|forum|summit|conference|conférence|marathon|triathlon|biennale|spectacle|vernissage|fête|tournée|hackathon|مهرجان|معرض|ملتقى|مؤتمر|منتدى|ندوة|حفل|ماراثون|تظاهرة|أيام\s+ثقافية)/i.test(text);
+  if (!hasEventSignal) return false;
+
+  // If headline explicitly anchors to a foreign host country/city without a Moroccan host city, reject
+  const hasForeignHost = /^(\s*(?:السعودية|الإمارات|قطر|مصر|تونس|الجزائر|فرنسا|إسبانيا)\s*:)|(\b(?:à|in|en)\s+(?:paris|dubai|dubaï|riyadh|cairo|doha|abu dhabi|london|madrid)\b)|(?:بالإمارات|في\s+(?:السعودية|الإمارات|قطر|مصر|دبي|الرياض|باريس|لندن))/i.test(text);
+  const detectedCity = detectMoroccoCity(text);
+  if (hasForeignHost && detectedCity === 'Morocco') {
+    return false;
+  }
+
+  // Must mention Morocco or a Moroccan city
+  const mentionsMorocco = detectedCity !== 'Morocco' || /(\bmaroc\b|\bmorocco\b|\bmoroccan\b|\bmarocain|\bmarocaine|المغرب|المغربي|المغربية|مغربي)/i.test(text);
+  return mentionsMorocco;
+}
+
 function makeStableId(prefix, seed) {
   return `${prefix}-${CRYPTO.createHash('sha1').update(String(seed)).digest('hex').slice(0, 12)}`;
 }
@@ -165,12 +229,20 @@ function makeStableId(prefix, seed) {
 function parseRssFeed(xml, feedMeta) {
   if (!xml || typeof xml !== 'string') return [];
   const items = [];
-  const itemMatches = xml.match(/<item\b[\s\S]*?<\/item>/gi) || [];
+  const rssBlocks = xml.match(/<item\b[\s\S]*?<\/item>/gi) || [];
+  const isAtom = rssBlocks.length === 0;
+  const blocks = isAtom ? (xml.match(/<entry\b[\s\S]*?<\/entry>/gi) || []) : rssBlocks;
 
-  for (const block of itemMatches) {
+  for (const block of blocks) {
     const rawTitle = extractTag(block, 'title');
     let title = stripHtml(rawTitle);
-    const link = sanitizeHttpUrl(extractTag(block, 'link') || extractTag(block, 'guid'));
+    let link = '';
+    if (isAtom) {
+      const atomLinkMatch = block.match(/<link[^>]+href=["']([^"']+)["'][^>]*>/i);
+      link = sanitizeHttpUrl(atomLinkMatch ? atomLinkMatch[1] : extractTag(block, 'id'));
+    } else {
+      link = sanitizeHttpUrl(extractTag(block, 'link') || extractTag(block, 'guid'));
+    }
     if (!title || !link) continue;
 
     // Google News titles often end with " - Source Name"
@@ -191,8 +263,9 @@ function parseRssFeed(xml, feedMeta) {
         }
       }
     }
+    source = normalizeSourceName(source) || feedMeta.source;
 
-    const rawDesc = extractTag(block, 'description') || extractTag(block, 'content:encoded');
+    const rawDesc = extractTag(block, 'description') || extractTag(block, 'content:encoded') || extractTag(block, 'summary') || extractTag(block, 'content');
     let summary = stripHtml(rawDesc);
     if (feedMeta.isGoogleNews && summary.length > 0 && summary.toLowerCase().startsWith(title.toLowerCase().slice(0, 24))) {
       summary = '';
@@ -201,7 +274,7 @@ function parseRssFeed(xml, feedMeta) {
       summary = summary.slice(0, 257).replace(/\s+\S*$/, '') + '…';
     }
 
-    const rawDate = stripHtml(extractTag(block, 'pubDate') || extractTag(block, 'dc:date'));
+    const rawDate = stripHtml(extractTag(block, 'pubDate') || extractTag(block, 'dc:date') || extractTag(block, 'published') || extractTag(block, 'updated'));
     const parsedDate = rawDate ? new Date(rawDate) : new Date();
     const publishedAt = Number.isNaN(parsedDate.getTime()) ? new Date().toISOString() : parsedDate.toISOString();
 
@@ -213,7 +286,7 @@ function parseRssFeed(xml, feedMeta) {
       title: title.slice(0, 220),
       summary,
       url: link,
-      source: source.slice(0, 60),
+      source,
       lang: feedMeta.lang,
       category,
       city: detectMoroccoCity(`${title} ${summary}`),
@@ -233,12 +306,16 @@ async function fetchRssText(url, timeoutMs = 10000) {
       signal: controller.signal,
       headers: {
         'User-Agent': 'Mozilla/5.0 (compatible; iRadioMaFeedBot/1.0; +https://iradio.ma)',
-        Accept: 'application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8'
+        Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8'
       }
     });
-    if (!res.ok) return '';
+    if (!res.ok) {
+      console.warn(`[rss-fetcher] HTTP ${res.status} for ${url}`);
+      return '';
+    }
     return await res.text();
-  } catch (_) {
+  } catch (err) {
+    console.warn(`[rss-fetcher] Failed fetching ${url}: ${err && err.name === 'AbortError' ? 'timeout' : (err && err.message) || 'unknown error'}`);
     return '';
   } finally {
     clearTimeout(timer);
@@ -266,11 +343,14 @@ module.exports = {
   decodeHtmlEntities,
   stripHtml,
   sanitizeHttpUrl,
+  normalizeSourceName,
   parseRssFeed,
   fetchRssText,
   deduplicateByTitleAndUrl,
   detectMoroccoCity,
   detectEventCategory,
   detectNewsCategory,
+  isGenericNewsTitle,
+  isRelevantMoroccoEvent,
   makeStableId
 };

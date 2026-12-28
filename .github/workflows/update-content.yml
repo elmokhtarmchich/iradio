@@ -8,9 +8,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: update-content
+  cancel-in-progress: false
+
 jobs:
   update-content:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -25,14 +30,39 @@ jobs:
           node scripts/fetch-news.js
           node scripts/fetch-events.js
 
-      - name: Commit updated feeds if changed
+      - name: Validate generated feeds
+        run: node scripts/validate-feeds.js
+
+      - name: Commit updated feeds if content changed
         run: |
+          CHANGED_FILES=$(node -e '
+            const fs = require("fs");
+            const { execFileSync } = require("child_process");
+            const files = ["data/news.json", "data/events.json"];
+            const changed = [];
+            for (const f of files) {
+              let prev = null;
+              try {
+                prev = JSON.parse(execFileSync("git", ["show", "HEAD:" + f], { encoding: "utf8" }));
+              } catch (_) {}
+              const curr = JSON.parse(fs.readFileSync(f, "utf8"));
+              const strip = (obj) => obj ? JSON.stringify({ ...obj, updatedAt: undefined }) : "";
+              if (strip(prev) !== strip(curr)) {
+                changed.push(f);
+              }
+            }
+            process.stdout.write(changed.join(" "));
+          ')
+
+          if [ -z "$CHANGED_FILES" ]; then
+            echo "No content item changes detected (ignoring updatedAt)."
+            git checkout -- data/news.json data/events.json
+            exit 0
+          fi
+
           git config user.name "iradio-content-bot"
           git config user.email "bot@iradio.ma"
-          git add data/news.json data/events.json
-          if git diff --cached --quiet; then
-            echo "No content updates detected."
-          else
-            git commit -m "chore(content): update Moroccan news and events feeds"
-            git push
-          fi
+          git add $CHANGED_FILES
+          git commit -m "chore(content): update Moroccan news and events feeds"
+          git pull --rebase --autostash origin "${{ github.ref_name }}"
+          git push

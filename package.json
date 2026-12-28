@@ -4,7 +4,7 @@
   "description": "Our community is welcoming to everyone, regardless of their characteristics.\r As such, we expect you to treat everyone with respect and contribute to an open and welcoming community.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test scripts/test-feeds.js && node scripts/validate-feeds.js",
     "dev": "node server.js",
     "build": "node --check server.js && node -e \"JSON.parse(require('fs').readFileSync('stations.json','utf8'))\"",
     "lint": "node --check server.js && node --check i18n.js && node --check header.js && node --check audioPlayer.js && node --check indicator.js && node --check webbtn.js && node --check scrollhint.js && node --check offline.js",

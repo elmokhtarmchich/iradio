@@ -13,6 +13,8 @@
       subtitle: 'Track Morocco’s flagship festivals, concerts, film screenings, tech summits, marathons, and latest event announcements—filterable by city and category.',
       statEvents: 'Events',
       statCities: 'Cities',
+      tabCalendar: 'Verified Calendar',
+      tabNews: 'Event News',
       searchPh: 'Search festivals, concerts, cities...',
       allCities: 'All Cities',
       allCats: 'All',
@@ -25,7 +27,37 @@
       empty: 'No events matched your filters.',
       error: 'Unable to load events right now.',
       updated: (d) => `Updated ${d}`,
-      dows: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+      dows: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+      cats: {
+        All: 'All',
+        Music: 'Music',
+        Film: 'Film',
+        'Tech & Business': 'Tech & Business',
+        Sports: 'Sports',
+        'Expo & Forum': 'Expo & Forum',
+        Culture: 'Culture',
+        Festival: 'Festival'
+      },
+      cities: {
+        Morocco: 'Morocco',
+        Casablanca: 'Casablanca',
+        Rabat: 'Rabat',
+        Marrakech: 'Marrakech',
+        Tangier: 'Tangier',
+        Fes: 'Fes',
+        Agadir: 'Agadir',
+        Essaouira: 'Essaouira',
+        Meknes: 'Meknes',
+        Oujda: 'Oujda',
+        Tetouan: 'Tetouan',
+        Chefchaouen: 'Chefchaouen',
+        Dakhla: 'Dakhla',
+        Laayoune: 'Laayoune',
+        Ouarzazate: 'Ouarzazate',
+        Ifrane: 'Ifrane',
+        Kenitra: 'Kenitra',
+        'El Jadida': 'El Jadida'
+      }
     },
     fr: {
       badge: 'MA · ÉVÉNEMENTS',
@@ -39,6 +71,8 @@
       subtitle: 'Suivez les festivals, concerts, salons, marathons et annonces culturelles partout au Maroc. Filtrez par ville et catégorie.',
       statEvents: 'Événements',
       statCities: 'Villes',
+      tabCalendar: 'Calendrier vérifié',
+      tabNews: 'Actus événements',
       searchPh: 'Rechercher festivals, concerts, villes...',
       allCities: 'Toutes les villes',
       allCats: 'Tout',
@@ -51,7 +85,37 @@
       empty: 'Aucun événement ne correspond à vos filtres.',
       error: 'Impossible de charger les événements.',
       updated: (d) => `Mis à jour ${d}`,
-      dows: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam']
+      dows: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'],
+      cats: {
+        All: 'Tout',
+        Music: 'Musique',
+        Film: 'Cinéma',
+        'Tech & Business': 'Tech & Business',
+        Sports: 'Sports',
+        'Expo & Forum': 'Salons & Forums',
+        Culture: 'Culture',
+        Festival: 'Festival'
+      },
+      cities: {
+        Morocco: 'Maroc',
+        Casablanca: 'Casablanca',
+        Rabat: 'Rabat',
+        Marrakech: 'Marrakech',
+        Tangier: 'Tanger',
+        Fes: 'Fès',
+        Agadir: 'Agadir',
+        Essaouira: 'Essaouira',
+        Meknes: 'Meknès',
+        Oujda: 'Oujda',
+        Tetouan: 'Tétouan',
+        Chefchaouen: 'Chefchaouen',
+        Dakhla: 'Dakhla',
+        Laayoune: 'Laâyoune',
+        Ouarzazate: 'Ouarzazate',
+        Ifrane: 'Ifrane',
+        Kenitra: 'Kénitra',
+        'El Jadida': 'El Jadida'
+      }
     },
     ar: {
       badge: 'المغرب · فعاليات',
@@ -65,6 +129,8 @@
       subtitle: 'تابع أبرز المهرجانات والحفلات والمعارض والملتقيات والأخبار الثقافية في مختلف المدن المغربية.',
       statEvents: 'فعالية',
       statCities: 'مدينة',
+      tabCalendar: 'التقويم المعتمد',
+      tabNews: 'أخبار الفعاليات',
       searchPh: 'ابحث عن مهرجان أو حفل أو مدينة...',
       allCities: 'جميع المدن',
       allCats: 'الكل',
@@ -77,19 +143,50 @@
       empty: 'لا توجد فعاليات مطابقة للبحث.',
       error: 'تعذر تحميل الفعاليات حالياً.',
       updated: (d) => `آخر تحديث: ${d}`,
-      dows: ['أحد', 'اثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت']
+      dows: ['أحد', 'اثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت'],
+      cats: {
+        All: 'الكل',
+        Music: 'موسيقى',
+        Film: 'سينما',
+        'Tech & Business': 'تكنولوجيا وأعمال',
+        Sports: 'رياضة',
+        'Expo & Forum': 'معارض ومنتديات',
+        Culture: 'ثقافة',
+        Festival: 'مهرجان'
+      },
+      cities: {
+        Morocco: 'المغرب',
+        Casablanca: 'الدار البيضاء',
+        Rabat: 'الرباط',
+        Marrakech: 'مراكش',
+        Tangier: 'طنجة',
+        Fes: 'فاس',
+        Agadir: 'أكادير',
+        Essaouira: 'الصويرة',
+        Meknes: 'مكناس',
+        Oujda: 'وجدة',
+        Tetouan: 'تطوان',
+        Chefchaouen: 'شفشاون',
+        Dakhla: 'الداخلة',
+        Laayoune: 'العيون',
+        Ouarzazate: 'ورزازات',
+        Ifrane: 'إفران',
+        Kenitra: 'القنيطرة',
+        'El Jadida': 'الجديدة'
+      }
     }
   };
 
   const now = new Date();
   let state = {
     lang: getStoredLang(),
+    originTab: 'calendar',
     city: 'all',
     category: 'All',
     query: '',
     view: new URLSearchParams(window.location.search).get('view') === 'calendar' ? 'calendar' : 'list',
-    calYear: now.getFullYear(),
-    calMonth: now.getMonth(),
+    calYear: now.getUTCFullYear(),
+    calMonth: now.getUTCMonth(),
     items: [],
     cities: [],
     categories: [],
@@ -100,6 +197,9 @@
     search: document.getElementById('ev-search'),
     city: document.getElementById('ev-city'),
     categories: document.getElementById('ev-categories'),
+    tabCalendar: document.getElementById('ev-tab-calendar'),
+    tabNews: document.getElementById('ev-tab-news'),
+    viewToggle: document.getElementById('ev-view-toggle'),
     viewList: document.getElementById('ev-view-list'),
     viewCal: document.getElementById('ev-view-calendar'),
     calWrap: document.getElementById('ev-calendar-wrap'),
@@ -115,12 +215,32 @@
   };
 
   function getStoredLang() {
-    const saved = (localStorage.getItem(LANG_KEY) || 'en').toLowerCase().slice(0, 2);
-    return saved === 'ar' || saved === 'fr' ? saved : 'en';
+    const saved = (localStorage.getItem(LANG_KEY) || '').toLowerCase().slice(0, 2);
+    if (saved === 'ar' || saved === 'fr' || saved === 'en') return saved;
+    return 'ar';
   }
 
   function t(key) {
-    return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+    return (I18N[state.lang] && I18N[state.lang][key]) || I18N.ar[key] || key;
+  }
+
+  function catLabel(cat) {
+    const map = (I18N[state.lang] && I18N[state.lang].cats) || I18N.en.cats;
+    return map[cat] || cat;
+  }
+
+  function cityLabel(city) {
+    const map = (I18N[state.lang] && I18N[state.lang].cities) || I18N.en.cities;
+    return map[city] || city;
+  }
+
+  function localizedEvent(ev) {
+    const tr = ev.i18n && ev.i18n[state.lang];
+    return {
+      title: (tr && tr.title) || ev.title,
+      summary: (tr && tr.summary) || ev.summary,
+      venue: (tr && tr.venue) || ev.venue
+    };
   }
 
   function safeHttpUrl(url) {
@@ -155,17 +275,48 @@
     return p ? String(p.day) : '—';
   }
 
+  function formatDateRange(startDate, endDate) {
+    if (!startDate || !endDate || endDate <= startDate) return '';
+    const sp = parseIsoParts(startDate);
+    const ep = parseIsoParts(endDate);
+    if (!sp || !ep) return '';
+    const s = new Date(Date.UTC(sp.year, sp.month, sp.day));
+    const e = new Date(Date.UTC(ep.year, ep.month, ep.day));
+    const fmt = (d) => d.toLocaleDateString(getLocale(), { month: 'short', day: 'numeric', timeZone: 'UTC' });
+    return `${fmt(s)} – ${fmt(e)}`;
+  }
+
+  function getTabItems() {
+    return state.items.filter((ev) => (ev.origin === 'news' ? 'news' : 'calendar') === state.originTab);
+  }
+
   function getFiltered() {
     const q = state.query.trim().toLowerCase();
-    return state.items.filter((ev) => {
+    return getTabItems().filter((ev) => {
       if (state.city !== 'all' && ev.city !== state.city) return false;
       if (state.category !== 'All' && ev.category !== state.category) return false;
       if (q) {
-        const hay = `${ev.title} ${ev.summary} ${ev.city} ${ev.venue || ''} ${ev.category}`.toLowerCase();
+        const loc = localizedEvent(ev);
+        const hay = `${ev.title} ${loc.title} ${ev.summary} ${loc.summary} ${ev.city} ${cityLabel(ev.city)} ${ev.venue || ''} ${loc.venue || ''} ${ev.category} ${catLabel(ev.category)}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
+  }
+
+  function updateTabCounts() {
+    const calCount = state.items.filter((e) => e.origin !== 'news').length;
+    const newsCount = state.items.filter((e) => e.origin === 'news').length;
+    if (els.tabCalendar) {
+      els.tabCalendar.textContent = `${t('tabCalendar')} (${calCount})`;
+      els.tabCalendar.classList.toggle('is-active', state.originTab === 'calendar');
+      els.tabCalendar.setAttribute('aria-selected', state.originTab === 'calendar' ? 'true' : 'false');
+    }
+    if (els.tabNews) {
+      els.tabNews.textContent = `${t('tabNews')} (${newsCount})`;
+      els.tabNews.classList.toggle('is-active', state.originTab === 'news');
+      els.tabNews.setAttribute('aria-selected', state.originTab === 'news' ? 'true' : 'false');
+    }
   }
 
   function applyLang(lang) {
@@ -186,9 +337,8 @@
       const v = t(el.dataset.tPh);
       if (typeof v === 'string') el.setAttribute('placeholder', v);
     });
-    if (els.city && els.city.options.length > 0) {
-      els.city.options[0].textContent = t('allCities');
-    }
+    renderCityOptions();
+    updateTabCounts();
     if (state.updatedAt) {
       const d = new Date(state.updatedAt);
       if (!Number.isNaN(d.getTime())) {
@@ -201,27 +351,41 @@
   }
 
   function renderCityOptions() {
+    const prev = state.city;
+    const tabItems = getTabItems();
+    const cities = [...new Set(tabItems.map((e) => e.city).filter(Boolean))].sort();
     const first = document.createElement('option');
     first.value = 'all';
     first.textContent = t('allCities');
     els.city.innerHTML = '';
     els.city.appendChild(first);
-    state.cities.forEach((city) => {
+    cities.forEach((city) => {
       const opt = document.createElement('option');
       opt.value = city;
-      opt.textContent = city;
+      opt.textContent = cityLabel(city);
       els.city.appendChild(opt);
     });
+    if (prev && (prev === 'all' || cities.includes(prev))) {
+      els.city.value = prev;
+    } else {
+      state.city = 'all';
+      els.city.value = 'all';
+    }
   }
 
   function renderCategories() {
-    const list = ['All', ...state.categories];
+    const tabItems = getTabItems();
+    const cats = [...new Set(tabItems.map((e) => e.category).filter(Boolean))].sort();
+    if (state.category !== 'All' && !cats.includes(state.category)) {
+      state.category = 'All';
+    }
+    const list = ['All', ...cats];
     els.categories.innerHTML = '';
     list.forEach((cat) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'et-chip' + (state.category === cat ? ' is-active' : '');
-      btn.textContent = cat === 'All' ? t('allCats') : cat;
+      btn.textContent = cat === 'All' ? t('allCats') : catLabel(cat);
       btn.addEventListener('click', () => {
         state.category = cat;
         renderCategories();
@@ -234,12 +398,12 @@
   function renderCalendar(filtered) {
     const year = state.calYear;
     const month = state.calMonth;
-    const firstDay = new Date(year, month, 1);
-    const startOffset = firstDay.getDay();
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const firstDay = new Date(Date.UTC(year, month, 1));
+    const startOffset = firstDay.getUTCDay();
+    const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
     const todayStr = new Date().toISOString().slice(0, 10);
 
-    els.calTitle.textContent = firstDay.toLocaleDateString(getLocale(), { month: 'long', year: 'numeric' });
+    els.calTitle.textContent = firstDay.toLocaleDateString(getLocale(), { month: 'long', year: 'numeric', timeZone: 'UTC' });
     els.calGrid.innerHTML = '';
 
     const dows = t('dows');
@@ -250,13 +414,29 @@
       els.calGrid.appendChild(el);
     });
 
+    const monthStartStr = `${year}-${String(month + 1).padStart(2, '0')}-01`;
+    const monthEndStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(daysInMonth).padStart(2, '0')}`;
+
     const mapByDate = new Map();
-    filtered.forEach((ev) => {
-      const key = String(ev.startDate || '').slice(0, 10);
-      if (!key) return;
-      if (!mapByDate.has(key)) mapByDate.set(key, []);
-      mapByDate.get(key).push(ev);
-    });
+    filtered
+      .filter((ev) => ev.origin !== 'news')
+      .forEach((ev) => {
+        const start = String(ev.startDate || '').slice(0, 10);
+        const end = String(ev.endDate || start).slice(0, 10);
+        if (!start) return;
+        const clampedStart = start < monthStartStr ? monthStartStr : start;
+        const clampedEnd = end > monthEndStr ? monthEndStr : end;
+        if (clampedEnd < monthStartStr || clampedStart > monthEndStr) return;
+
+        const sp = parseIsoParts(clampedStart);
+        const ep = parseIsoParts(clampedEnd);
+        if (!sp || !ep) return;
+        for (let d = sp.day; d <= ep.day; d++) {
+          const key = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          if (!mapByDate.has(key)) mapByDate.set(key, []);
+          mapByDate.get(key).push(ev);
+        }
+      });
 
     const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
     for (let i = 0; i < totalCells; i++) {
@@ -280,6 +460,7 @@
 
       const dayEvents = mapByDate.get(dateStr) || [];
       dayEvents.slice(0, 3).forEach((ev) => {
+        const loc = localizedEvent(ev);
         const href = safeHttpUrl(ev.url);
         const link = document.createElement('a');
         link.className = 'event-cal-item';
@@ -288,8 +469,8 @@
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
         }
-        link.title = `${ev.title} (${ev.city})`;
-        link.textContent = ev.title;
+        link.title = `${loc.title} (${cityLabel(ev.city)})`;
+        link.textContent = loc.title;
         cell.appendChild(link);
       });
 
@@ -308,10 +489,12 @@
     }
 
     filtered.forEach((ev) => {
+      const loc = localizedEvent(ev);
       const href = safeHttpUrl(ev.url);
       const card = document.createElement('article');
       card.className = 'et-card event-card';
-      if (ev.lang === 'ar') card.setAttribute('dir', 'rtl');
+      const cardDir = ev.origin === 'calendar' ? (state.lang === 'ar' ? 'rtl' : 'ltr') : (ev.lang === 'ar' ? 'rtl' : 'ltr');
+      card.setAttribute('dir', cardDir);
 
       const top = document.createElement('div');
       top.className = 'event-card-top';
@@ -337,10 +520,10 @@
         a.href = href;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
-        a.textContent = ev.title;
+        a.textContent = loc.title;
         title.appendChild(a);
       } else {
-        title.textContent = ev.title;
+        title.textContent = loc.title;
       }
 
       const badges = document.createElement('div');
@@ -348,13 +531,21 @@
 
       const cityTag = document.createElement('span');
       cityTag.className = 'et-meta-tag et-meta-tag-accent';
-      cityTag.textContent = ev.city || 'Morocco';
+      cityTag.textContent = cityLabel(ev.city || 'Morocco');
       badges.appendChild(cityTag);
 
       const catTag = document.createElement('span');
       catTag.className = 'et-meta-tag';
-      catTag.textContent = ev.category || 'Event';
+      catTag.textContent = catLabel(ev.category || 'Festival');
       badges.appendChild(catTag);
+
+      const range = ev.origin === 'calendar' ? formatDateRange(ev.startDate, ev.endDate) : '';
+      if (range) {
+        const rangeTag = document.createElement('span');
+        rangeTag.className = 'et-meta-tag';
+        rangeTag.textContent = range;
+        badges.appendChild(rangeTag);
+      }
 
       if (ev.isFeatured) {
         const feat = document.createElement('span');
@@ -369,10 +560,10 @@
       top.appendChild(metaWrap);
       card.appendChild(top);
 
-      if (ev.summary) {
+      if (loc.summary) {
         const p = document.createElement('p');
         p.className = 'et-card-excerpt';
-        p.textContent = ev.summary;
+        p.textContent = loc.summary;
         card.appendChild(p);
       }
 
@@ -380,7 +571,7 @@
       footer.className = 'et-card-footer';
       const venue = document.createElement('span');
       venue.className = 'et-card-venue';
-      venue.textContent = ev.venue || ev.source || (ev.isFeatured ? t('highlight') : t('newsEvent'));
+      venue.textContent = loc.venue || ev.source || (ev.isFeatured ? t('highlight') : t('newsEvent'));
       footer.appendChild(venue);
 
       if (href) {
@@ -399,11 +590,13 @@
 
   function renderAll() {
     const filtered = getFiltered();
+    const isCalTab = state.originTab === 'calendar';
     els.resultText.textContent = t('showing')(filtered.length);
-    els.calWrap.hidden = state.view !== 'calendar';
+    if (els.viewToggle) els.viewToggle.hidden = !isCalTab;
+    els.calWrap.hidden = !(isCalTab && state.view === 'calendar');
     els.viewList.classList.toggle('is-active', state.view === 'list');
     els.viewCal.classList.toggle('is-active', state.view === 'calendar');
-    if (state.view === 'calendar') {
+    if (isCalTab && state.view === 'calendar') {
       renderCalendar(filtered);
     }
     renderList(filtered);
@@ -442,11 +635,30 @@
         els.updatedText.textContent = t('updated')(d.toLocaleDateString(getLocale()));
       }
     }
+    updateTabCounts();
     renderCityOptions();
     renderCategories();
     renderAll();
   }
 
+  if (els.tabCalendar) {
+    els.tabCalendar.addEventListener('click', () => {
+      state.originTab = 'calendar';
+      updateTabCounts();
+      renderCityOptions();
+      renderCategories();
+      renderAll();
+    });
+  }
+  if (els.tabNews) {
+    els.tabNews.addEventListener('click', () => {
+      state.originTab = 'news';
+      updateTabCounts();
+      renderCityOptions();
+      renderCategories();
+      renderAll();
+    });
+  }
   els.search.addEventListener('input', () => { state.query = els.search.value; renderAll(); });
   els.city.addEventListener('change', () => { state.city = els.city.value; renderAll(); });
   els.viewList.addEventListener('click', () => {
@@ -455,7 +667,11 @@
     window.dispatchEvent(new CustomEvent('events:viewchange', { detail: { view: 'list' } }));
   });
   els.viewCal.addEventListener('click', () => {
+    state.originTab = 'calendar';
     state.view = 'calendar';
+    updateTabCounts();
+    renderCityOptions();
+    renderCategories();
     renderAll();
     window.dispatchEvent(new CustomEvent('events:viewchange', { detail: { view: 'calendar' } }));
   });

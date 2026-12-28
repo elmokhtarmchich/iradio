@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" data-lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link href="/events-terminal.css?v=4" rel="stylesheet" />
+  <link href="/events-terminal.css?v=5" rel="stylesheet" />
   <script src="/events-nav.js?v=2" defer></script>
-  <script src="/events.js?v=4" defer></script>
+  <script src="/events.js?v=5" defer></script>
 </head>
 <body class="events-terminal" data-events-page="events">
   <div class="et-shell">
@@ -36,7 +36,7 @@
 
       <div class="et-topbar-actions">
         <div class="et-lang-group" role="group" aria-label="Language">
-          <button type="button" class="et-lang-btn" data-set-lang="ar">AR</button>
+          <button type="button" class="et-lang-btn is-active" data-set-lang="ar">AR</button>
           <button type="button" class="et-lang-btn" data-set-lang="fr">FR</button>
           <button type="button" class="et-lang-btn" data-set-lang="en">EN</button>
         </div>
@@ -64,6 +64,11 @@
       </section>
 
       <section class="et-filter-matrix" aria-label="Filter Morocco events">
+        <div class="et-origin-tabs" role="tablist" aria-label="Events source">
+          <button type="button" id="ev-tab-calendar" class="et-origin-tab is-active" role="tab" aria-selected="true" data-t="tabCalendar">التقويم المعتمد</button>
+          <button type="button" id="ev-tab-news" class="et-origin-tab" role="tab" aria-selected="false" data-t="tabNews">أخبار الفعاليات</button>
+        </div>
+
         <div class="et-toolbar">
           <div class="et-search-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -75,7 +80,7 @@
           <select class="et-select" id="ev-city" aria-label="Filter by city">
             <option value="all" data-t="allCities">All Cities</option>
           </select>
-          <div class="et-view-toggle" role="group" aria-label="View mode">
+          <div class="et-view-toggle" id="ev-view-toggle" role="group" aria-label="View mode">
             <button type="button" id="ev-view-list" class="is-active" data-t="viewList">List</button>
             <button type="button" id="ev-view-calendar" data-t="viewCal">Calendar</button>
           </div>
