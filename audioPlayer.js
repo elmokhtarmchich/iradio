@@ -436,6 +436,58 @@ document.addEventListener('DOMContentLoaded', function () {
         return bundles;
     }
 
+    const desktopLayoutMq = window.matchMedia('(min-width: 600px) and (orientation: portrait), (min-width: 901px) and (orientation: landscape), (min-width: 1025px)');
+    const FEATURED_COLLAPSED_KEY = 'iradio_featured_collapsed';
+
+    function isFeaturedCollapsed() {
+        try {
+            return localStorage.getItem(FEATURED_COLLAPSED_KEY) === '1';
+        } catch (_) {
+            return false;
+        }
+    }
+
+    function setFeaturedCollapsed(val) {
+        try {
+            localStorage.setItem(FEATURED_COLLAPSED_KEY, val ? '1' : '0');
+        } catch (_) {}
+    }
+
+    function featuredToggleLabel(collapsed, uiLang) {
+        if (uiLang === 'ar') return collapsed ? 'إظهار' : 'إخفاء';
+        if (uiLang === 'fr') return collapsed ? 'Afficher' : 'Masquer';
+        return collapsed ? 'Show' : 'Hide';
+    }
+
+    function placeFeaturedShelf(shelf) {
+        if (!shelf) return;
+        if (desktopLayoutMq.matches) {
+            const leftCol = document.querySelector('.left-column');
+            const playerRow = leftCol ? leftCol.querySelector('.row') : null;
+            if (leftCol && playerRow) {
+                if (shelf.parentNode !== leftCol || shelf.previousElementSibling !== playerRow) {
+                    leftCol.insertBefore(shelf, playerRow.nextSibling);
+                }
+                return;
+            }
+        }
+        const mainEl = document.getElementById('main');
+        const playlistEl = document.getElementById('playlist');
+        if (mainEl && playlistEl && (shelf.parentNode !== mainEl || shelf.nextElementSibling !== playlistEl)) {
+            mainEl.insertBefore(shelf, playlistEl);
+        }
+    }
+
+    const handleDesktopLayoutChange = () => {
+        const shelf = document.getElementById('featured-channels-section');
+        if (shelf) placeFeaturedShelf(shelf);
+    };
+    if (typeof desktopLayoutMq.addEventListener === 'function') {
+        desktopLayoutMq.addEventListener('change', handleDesktopLayoutChange);
+    } else if (typeof desktopLayoutMq.addListener === 'function') {
+        desktopLayoutMq.addListener(handleDesktopLayoutChange);
+    }
+
     function renderPlaylist(category, country = activeCountry) {
         const playlistElement = document.getElementById('playlist');
         if (!playlistElement) {
@@ -604,8 +656,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 shelf.id = 'featured-channels-section';
                 shelf.className = 'featured-shelf';
                 shelf.setAttribute('aria-label', 'Featured Moroccan channels');
-                mainEl.insertBefore(shelf, playlistEl);
             }
+            placeFeaturedShelf(shelf);
 
             const featuredStations = FEATURED_STATION_IDS.slice(0, 10)
                 .map(id => stationLookup.get(id))
@@ -623,10 +675,45 @@ document.addEventListener('DOMContentLoaded', function () {
             titleWrap.appendChild(heading);
             titleWrap.appendChild(sub);
 
+            const uiLang = (document.documentElement.getAttribute('data-lang') || 'en').slice(0, 2);
+            const collapsed = isFeaturedCollapsed();
+            shelf.classList.toggle('is-collapsed', collapsed);
+
+            const actionsWrap = document.createElement('div');
+            actionsWrap.className = 'featured-shelf-actions';
+
+            const toggleBtn = document.createElement('button');
+            toggleBtn.type = 'button';
+            toggleBtn.className = 'featured-shelf-toggle';
+            toggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+            const toggleLabel = document.createElement('span');
+            toggleLabel.className = 'featured-shelf-toggle-label';
+            toggleLabel.textContent = featuredToggleLabel(collapsed, uiLang);
+            const toggleIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            toggleIcon.setAttribute('viewBox', '0 0 16 16');
+            toggleIcon.setAttribute('fill', 'none');
+            toggleIcon.setAttribute('stroke', 'currentColor');
+            toggleIcon.setAttribute('stroke-width', '2');
+            toggleIcon.setAttribute('stroke-linecap', 'round');
+            toggleIcon.setAttribute('stroke-linejoin', 'round');
+            toggleIcon.setAttribute('aria-hidden', 'true');
+            const togglePath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            togglePath.setAttribute('d', 'M4 10l4-4 4 4');
+            toggleIcon.appendChild(togglePath);
+            toggleBtn.appendChild(toggleLabel);
+            toggleBtn.appendChild(toggleIcon);
+            toggleBtn.addEventListener('click', () => {
+                const nextCollapsed = !shelf.classList.contains('is-collapsed');
+                setFeaturedCollapsed(nextCollapsed);
+                shelf.classList.toggle('is-collapsed', nextCollapsed);
+                toggleBtn.setAttribute('aria-expanded', nextCollapsed ? 'false' : 'true');
+                const langNow = (document.documentElement.getAttribute('data-lang') || 'en').slice(0, 2);
+                toggleLabel.textContent = featuredToggleLabel(nextCollapsed, langNow);
+            });
+
             const seeAllBtn = document.createElement('button');
             seeAllBtn.type = 'button';
             seeAllBtn.className = 'featured-shelf-all';
-            const uiLang = (document.documentElement.getAttribute('data-lang') || 'en').slice(0, 2);
             seeAllBtn.textContent = uiLang === 'ar' ? 'عرض الكل ←' : uiLang === 'fr' ? 'Voir tout →' : 'View all →';
             seeAllBtn.setAttribute('aria-label', trFeaturedLabel());
             seeAllBtn.addEventListener('click', () => {
@@ -637,8 +724,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 renderPlaylist(activeCategory, activeCountry);
             });
 
+            actionsWrap.appendChild(toggleBtn);
+            actionsWrap.appendChild(seeAllBtn);
             header.appendChild(titleWrap);
-            header.appendChild(seeAllBtn);
+            header.appendChild(actionsWrap);
 
             const track = document.createElement('div');
             track.className = 'featured-shelf-track';
@@ -2224,8 +2313,15 @@ document.addEventListener('DOMContentLoaded', function () {
         updateSpecialCategoryCounts();
         const featHeading = document.querySelector('#featured-channels-section .featured-shelf-title');
         const featSub = document.querySelector('#featured-channels-section .featured-shelf-sub');
+        const featToggle = document.querySelector('#featured-channels-section .featured-shelf-toggle-label');
+        const featShelf = document.getElementById('featured-channels-section');
         if (featHeading) featHeading.textContent = trFeaturedLabel();
         if (featSub) featSub.textContent = trFeaturedSubtitle();
+        if (featToggle && featShelf) {
+            const langNow = (document.documentElement.getAttribute('data-lang') || 'en').slice(0, 2);
+            const isCol = featShelf.classList.contains('is-collapsed');
+            featToggle.textContent = langNow === 'ar' ? (isCol ? 'إظهار' : 'إخفاء') : langNow === 'fr' ? (isCol ? 'Afficher' : 'Masquer') : (isCol ? 'Show' : 'Hide');
+        }
 
         const counts = new Map();
         allStations.forEach(st => {

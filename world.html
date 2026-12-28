@@ -14,17 +14,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link href="./style.css?v=11" rel="stylesheet" />
+  <link href="./style.css?v=14" rel="stylesheet" />
   <link href="./topnav.css?v=4" rel="stylesheet" />
+  <link href="./playerstyle.css?v=6" rel="stylesheet" />
   <link href="./nav.css?v=2" rel="stylesheet" />
-  <link href="./subpages.css?v=4" rel="stylesheet" />
+  <link href="./subpages.css?v=8" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js" crossorigin="anonymous" defer></script>
-  <script src="i18n.js?v=7"></script>
+  <script src="i18n.js?v=8"></script>
   <script src="header.js?v=3" defer></script>
   <script src="nav.js?v=3" defer></script>
-  <script src="world.js?v=3" defer></script>
+  <script src="world.js?v=6" defer></script>
 </head>
-<body class="subpage subpage-unified" data-nav-page="world" data-i18n-page="world">
+<body class="subpage subpage-unified world-page" data-nav-page="world" data-i18n-page="world">
   <header class="topnav" id="myTopnav">
     <div class="topnav-brand">
       <a class="topnav-logo-icon" href="index.html" aria-label="iRadio.ma Home" data-i18n-aria="nav.home_aria">
@@ -86,112 +87,226 @@
     </nav>
   </header>
 
-  <main class="sp-shell">
-    <section class="sp-hero">
-      <div class="sp-hero-row">
-        <div>
-          <span class="sp-kicker" data-t="kicker">Open-Source Global Directory · Radio Browser</span>
-          <h1 data-t="title">World Radio</h1>
-          <p data-t="subtitle">Discover and stream thousands of live FM, AM, and web radio stations from across the globe. Filter by country, genre, or save your personal world favorites.</p>
-        </div>
-        <div class="sp-hero-stats">
-          <div class="sp-stat-box">
-            <span class="sp-stat-value" id="world-stat-countries">—</span>
-            <span class="sp-stat-label" data-t="statCountries">Countries</span>
-          </div>
-          <div class="sp-stat-box">
-            <span class="sp-stat-value" id="world-stat-loaded">0</span>
-            <span class="sp-stat-label" data-t="statLoaded">Loaded</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sp-toolbar" aria-label="Filter world stations">
-      <div class="sp-search-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" />
-          <path d="m20 20-3.5-3.5" />
-        </svg>
-        <input class="sp-input" id="world-search" type="search" placeholder="Search stations by name..." autocomplete="off" data-t-ph="searchPh" />
-      </div>
-      <select class="sp-select" id="world-country" aria-label="Filter by country">
-        <option value="">All Countries</option>
-      </select>
-      <select class="sp-select" id="world-order" aria-label="Sort stations">
-        <option value="clickcount" data-t="sortPopular">Most Popular</option>
-        <option value="votes" data-t="sortVotes">Top Voted</option>
-        <option value="bitrate" data-t="sortBitrate">Highest Bitrate</option>
-        <option value="name" data-t="sortName">A – Z</option>
-      </select>
-      <button type="button" class="sp-btn sp-btn-ghost" id="world-fav-filter" data-t="favoritesOnly">♥ Favorites</button>
-    </section>
-
-    <div class="sp-chips" id="world-tags" role="group" aria-label="Filter by category"></div>
-
-    <div class="sp-result-meta">
-      <span id="world-result-text">Loading world stations…</span>
-      <span id="world-source-note" data-t="sourceNote">Streams handled securely inside player</span>
-    </div>
-
-    <section id="world-grid" class="sp-grid-stations" aria-live="polite"></section>
-
-    <div class="sp-load-more-wrap">
-      <button type="button" class="sp-btn" id="world-load-more" hidden data-t="loadMore">Load more stations</button>
-    </div>
-  </main>
-
-  <footer>
-    <div class="footer-logo-container">
-      <img src="./icon/logotm.png" alt="iRadio Logo" class="footer-logo" />
-    </div>
-    <div class="footer-container">
-      <div class="footer-section">
-        <p class="footer-description" data-i18n="footer.description">وجهتك الوحيدة لكل ما يتعلق بالراديو.</p>
-      </div>
-      <div class="footer-links-grid">
-        <div class="footer-menu">
-          <h4 class="footer-heading" data-i18n="footer.menu">القائمة</h4>
-          <ul class="footer-list">
-            <li><a href="index.html" class="footer-link" data-i18n="footer.home">الرئيسية</a></li>
-            <li><a href="world.html" class="footer-link">World Radio</a></li>
-            <li><a href="https://news.iradio.ma/" target="_blank" rel="noopener noreferrer" class="footer-link">News ↗</a></li>
-            <li><a href="https://events.iradio.ma/" target="_blank" rel="noopener noreferrer" class="footer-link">Events ↗</a></li>
-            <li><a href="submit-channel.html" class="footer-link">Submit Channel</a></li>
-          </ul>
-        </div>
-        <div class="footer-support">
-          <h4 class="footer-heading" data-i18n="footer.support">الدعم</h4>
-          <ul class="footer-list">
-            <li><a href="about.html" class="footer-link" data-i18n="footer.about">من نحن</a></li>
-            <li><a href="faq.html" class="footer-link">FAQ</a></li>
-            <li><a href="contact.html" class="footer-link" data-i18n="footer.contact">اتصل بنا</a></li>
-            <li><a href="donate.html" class="footer-link" data-i18n="footer.donate">التبرع</a></li>
-            <li><a href="legal.html" class="footer-link">Legal</a></li>
-            <li><a href="privacy.html" class="footer-link" data-i18n="footer.privacy">سياسة الخصوصية</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p class="footer-copyright">
-        © 2020-2026 <span class="iradio-font">iRadio.ma</span>. <span data-i18n="footer.rights">جميع الحقوق محفوظة.</span>
-      </p>
-    </div>
-  </footer>
-
   <audio id="world-audio" preload="none"></audio>
-  <aside id="world-dock" class="world-dock-player" hidden aria-label="World Radio Player">
-    <img id="world-dock-logo" class="world-dock-logo" src="./image/defaultplayerimg.webp" alt="" />
-    <div class="world-dock-meta">
-      <div id="world-dock-title" class="world-dock-title">Select a station</div>
-      <div id="world-dock-sub" class="world-dock-sub">Ready</div>
+
+  <div class="desktop-layout">
+    <div class="left-column">
+      <div class="row">
+        <div class="music-widget has-frozen-lake" id="music-widget">
+          <div id="frozen-lake-overlay" class="frozen-lake-overlay" aria-hidden="true">
+            <svg class="frozen-lake-cracks" viewBox="0 0 500 130" preserveAspectRatio="none" aria-hidden="true">
+              <g fill="none" stroke="rgba(162, 224, 252, 0.38)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M430 0 L414 24 L388 38 L374 62 M414 24 L438 42 L462 46 L500 68 M388 38 L352 44 M438 42 L446 74" />
+                <path d="M0 96 L38 88 L64 68 L98 76 M38 88 L56 112 L78 130 M64 68 L74 38" />
+                <path d="M188 130 L204 106 L228 112 L252 130 M204 106 L196 86" />
+              </g>
+              <g fill="none" stroke="rgba(255, 255, 255, 0.72)" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M430 0 L414 24 L388 38 L374 62" />
+                <path d="M414 24 L438 42 L462 46 L500 68" />
+                <path d="M388 38 L352 44" opacity="0.65" />
+                <path d="M438 42 L446 74" opacity="0.6" />
+                <path d="M462 46 L478 24" opacity="0.55" />
+                <path d="M0 96 L38 88 L64 68 L98 76" />
+                <path d="M38 88 L56 112 L78 130" />
+                <path d="M64 68 L74 38" opacity="0.6" />
+                <path d="M188 130 L204 106 L228 112 L252 130" opacity="0.62" />
+                <path d="M204 106 L196 86" opacity="0.45" />
+              </g>
+              <g fill="rgba(235, 249, 255, 0.55)">
+                <circle cx="32" cy="22" r="1.8" opacity="0.6" />
+                <circle cx="48" cy="18" r="1.1" opacity="0.45" />
+                <circle cx="94" cy="16" r="1.4" opacity="0.38" />
+                <circle cx="154" cy="112" r="1.7" opacity="0.45" />
+                <circle cx="164" cy="118" r="1.0" opacity="0.35" />
+                <circle cx="298" cy="18" r="1.3" opacity="0.42" />
+                <circle cx="342" cy="114" r="1.6" opacity="0.48" />
+                <circle cx="468" cy="104" r="2.1" opacity="0.58" />
+                <circle cx="480" cy="96" r="1.2" opacity="0.45" />
+                <circle cx="456" cy="114" r="1.0" opacity="0.4" />
+                <circle cx="118" cy="106" r="1.2" opacity="0.38" />
+                <circle cx="394" cy="12" r="1.5" opacity="0.5" />
+              </g>
+            </svg>
+            <span class="frozen-lake-shimmer"></span>
+          </div>
+          <button id="frozen-lake-close" class="frozen-lake-close" type="button" aria-label="Hide frozen lake effect" title="Hide frozen lake effect">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 4l8 8M12 4L4 12" />
+            </svg>
+          </button>
+          <div id="indicator" class="indicator is-paused" role="status" aria-live="polite" aria-label="Playback status: Paused" title="Playback paused">
+            <span class="indicator-dot" aria-hidden="true"></span>
+            <span class="indicator-label">Paused</span>
+          </div>
+          <div class="cover">
+            <img id="coverimg" src="./image/defaultplayerimg.webp" alt="Station Cover" data-i18n-alt="player.cover_alt" />
+          </div>
+          <div class="player-top-actions">
+            <button id="web-btn" class="web-btn" title="Visit station website" aria-label="Visit station website" type="button" data-i18n-title="player.web_title" data-i18n-aria="player.web_title" hidden>
+              <svg class="web-btn-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M9.5 2.5H13.5V6.5M13.5 2.5L7.5 8.5M6.5 3.5H4C3.17157 3.5 2.5 4.17157 2.5 5V12C2.5 12.8284 3.17157 13.5 4 13.5H11C11.8284 13.5 12.5 12.8284 12.5 12V9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="web-btn-label" data-i18n="player.web">Web</span>
+            </button>
+            <button id="player-fav-btn" class="player-fav-btn" type="button" aria-pressed="false" title="Add to favorites" aria-label="Add to favorites" hidden>
+              <svg class="fav-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg>
+              <span class="player-fav-label" data-i18n="fav.add_short">Save</span>
+            </button>
+          </div>
+          <div class="details">
+            <div class="artist" id="artist" data-i18n="player.now_playing_default">Now Playing ...</div>
+            <div class="song-title" id="song-title" data-i18n="player.select_station">Select a station</div>
+            <div class="controls">
+              <button class="prev" id="prev-button" type="button" aria-label="Previous station"><img src="./image/prev.png" alt="Previous" data-i18n-alt="player.prev_alt" /></button>
+              <button class="play-pause" id="play-pause-button" type="button" aria-label="Play or Pause"><img id="play-pause-button-img" src="./image/play.png" alt="Play/Pause" data-i18n-alt="player.play_alt" /></button>
+              <button class="next" id="next-button" type="button" aria-label="Next station"><img src="./image/next.png" alt="Next" data-i18n-alt="player.next_alt" /></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section id="world-sidebar-now" class="world-sidebar-now" aria-label="Now playing station details" hidden>
+        <div class="world-sidebar-now-head">
+          <span class="world-sidebar-now-label" data-t="nowPlayingLabel">Station details</span>
+          <span id="world-sidebar-codec" class="world-sidebar-codec"></span>
+        </div>
+        <div id="world-sidebar-location" class="world-sidebar-location"></div>
+        <div id="world-sidebar-lang" class="world-sidebar-lang" hidden></div>
+        <div id="world-sidebar-tags" class="world-sidebar-tags"></div>
+      </section>
+
+      <section id="world-sidebar-favs" class="world-sidebar-favs" aria-label="Saved world favorites" hidden>
+        <div class="world-sidebar-now-head">
+          <span class="world-sidebar-now-label" data-t="savedFavsLabel">Saved favorites</span>
+          <span id="world-sidebar-fav-count" class="world-sidebar-fav-count">0</span>
+        </div>
+        <div id="world-sidebar-fav-list" class="world-sidebar-fav-list"></div>
+      </section>
     </div>
-    <div class="world-dock-controls">
-      <input id="world-dock-volume" class="world-dock-volume" type="range" min="0" max="1" step="0.05" value="0.85" aria-label="Volume" />
-      <button type="button" id="world-dock-play" class="world-dock-btn world-dock-btn-play" aria-label="Play or Pause">▶</button>
-      <button type="button" id="world-dock-stop" class="world-dock-btn" aria-label="Stop and close">×</button>
+
+    <div class="right-column">
+      <main class="sp-shell">
+        <section class="sp-hero" id="world-hero">
+          <div class="sp-hero-row">
+            <div>
+              <span class="sp-kicker" data-t="kicker">Open-Source Global Directory · Radio Browser</span>
+              <h1 data-t="title">World Radio</h1>
+              <p data-t="subtitle">Discover and stream thousands of live FM, AM, and web radio stations from across the globe. Filter by country, genre, or save your personal world favorites.</p>
+            </div>
+            <div class="sp-hero-stats">
+              <div class="sp-stat-box">
+                <span class="sp-stat-value" id="world-stat-countries">—</span>
+                <span class="sp-stat-label" data-t="statCountries">Countries</span>
+              </div>
+              <div class="sp-stat-box">
+                <span class="sp-stat-value" id="world-stat-loaded">0</span>
+                <span class="sp-stat-label" data-t="statLoaded">Loaded</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" id="world-hero-toggle" class="sp-hero-toggle" aria-expanded="true" aria-controls="world-hero">
+            <span class="sp-hero-toggle-label">Hide</span>
+            <svg class="sp-hero-toggle-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 10l4-4 4 4" />
+            </svg>
+          </button>
+        </section>
+
+        <section class="sp-toolbar" aria-label="Filter world stations">
+          <div class="sp-search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input class="sp-input" id="world-search" type="search" placeholder="Search stations by name..." autocomplete="off" data-t-ph="searchPh" />
+          </div>
+          <select class="sp-select" id="world-country" aria-label="Filter by country">
+            <option value="">All Countries</option>
+          </select>
+          <select class="sp-select" id="world-order" aria-label="Sort stations">
+            <option value="clickcount" data-t="sortPopular">Most Popular</option>
+            <option value="votes" data-t="sortVotes">Top Voted</option>
+            <option value="bitrate" data-t="sortBitrate">Highest Bitrate</option>
+            <option value="name" data-t="sortName">A – Z</option>
+          </select>
+          <button type="button" class="sp-btn sp-btn-ghost" id="world-fav-filter" data-t="favoritesOnly">♥ Favorites</button>
+        </section>
+
+        <div class="sp-chips" id="world-tags" role="group" aria-label="Filter by category"></div>
+
+        <div class="sp-result-meta">
+          <span id="world-result-text">Loading world stations…</span>
+          <span id="world-source-note" data-t="sourceNote">Tap any station to play</span>
+        </div>
+
+        <section id="world-grid" class="sp-grid-stations" aria-live="polite"></section>
+
+        <div class="sp-load-more-wrap">
+          <button type="button" class="sp-btn" id="world-load-more" hidden data-t="loadMore">Load more stations</button>
+        </div>
+      </main>
+
+      <footer>
+        <div class="footer-logo-container">
+          <img src="./icon/logotm.png" alt="iRadio Logo" class="footer-logo" />
+        </div>
+        <div class="footer-container">
+          <div class="footer-section">
+            <p class="footer-description" data-i18n="footer.description">وجهتك الوحيدة لكل ما يتعلق بالراديو.</p>
+          </div>
+          <div class="footer-links-grid">
+            <div class="footer-menu">
+              <h4 class="footer-heading" data-i18n="footer.menu">القائمة</h4>
+              <ul class="footer-list">
+                <li><a href="index.html" class="footer-link" data-i18n="footer.home">الرئيسية</a></li>
+                <li><a href="world.html" class="footer-link">World Radio</a></li>
+                <li><a href="https://news.iradio.ma/" target="_blank" rel="noopener noreferrer" class="footer-link">News ↗</a></li>
+                <li><a href="https://events.iradio.ma/" target="_blank" rel="noopener noreferrer" class="footer-link">Events ↗</a></li>
+                <li><a href="submit-channel.html" class="footer-link">Submit Channel</a></li>
+              </ul>
+            </div>
+            <div class="footer-support">
+              <h4 class="footer-heading" data-i18n="footer.support">الدعم</h4>
+              <ul class="footer-list">
+                <li><a href="about.html" class="footer-link" data-i18n="footer.about">من نحن</a></li>
+                <li><a href="faq.html" class="footer-link">FAQ</a></li>
+                <li><a href="contact.html" class="footer-link" data-i18n="footer.contact">اتصل بنا</a></li>
+                <li><a href="donate.html" class="footer-link" data-i18n="footer.donate">التبرع</a></li>
+                <li><a href="legal.html" class="footer-link">Legal</a></li>
+                <li><a href="privacy.html" class="footer-link" data-i18n="footer.privacy">سياسة الخصوصية</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copyright">
+            © 2020-2026 <span class="iradio-font">iRadio.ma</span>. <span data-i18n="footer.rights">جميع الحقوق محفوظة.</span>
+          </p>
+        </div>
+      </footer>
     </div>
-  </aside>
+  </div>
+
+  <script>
+    (function () {
+      var closeBtn = document.getElementById('frozen-lake-close');
+      var overlay = document.getElementById('frozen-lake-overlay');
+      var widget = document.getElementById('music-widget');
+      if (!closeBtn || !overlay) return;
+      closeBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        overlay.classList.add('is-hidden');
+        closeBtn.classList.add('is-hidden');
+        if (widget) widget.classList.remove('has-frozen-lake');
+        window.setTimeout(function () {
+          overlay.hidden = true;
+          closeBtn.hidden = true;
+        }, 340);
+      });
+    })();
+  </script>
 </body>
 </html>
