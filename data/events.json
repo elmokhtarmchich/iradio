@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T22:58:51.951Z",
+  "updatedAt": "2026-12-30T04:34:52.948Z",
   "total": 70,
   "cities": [
     "Agadir",
@@ -375,6 +375,21 @@
       }
     },
     {
+      "id": "ev-436189532408",
+      "title": "معرض “أصدقاء عظماء ونبلاء” بطنجة يحتفي بمرور 250 عاما على علاقات الصداقة التاريخية بين المغرب والولايات المتحدة",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5PMVZ2SXZXVjRPWHJvdVZvUGc2NHJKSUViNHdBUmNHSTNiZ1VXdE5feF9pZUpramMwRlFlV2tLRmVWOUlLeXNwQw?oc=5",
+      "source": "اكسبريس TV",
+      "lang": "ar",
+      "city": "Tangier",
+      "venue": "",
+      "category": "Expo & Forum",
+      "startDate": "2026-12-30",
+      "endDate": "2026-12-30",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
       "id": "ev-698da9afa666",
       "title": "Ouverture à Rabat de la première édition du Festival international universitaire du film et de l'innovation numérique",
       "summary": "",
@@ -435,6 +450,21 @@
       "origin": "news"
     },
     {
+      "id": "ev-43efcdd3f60d",
+      "title": "حفل مغني الراب المغربي \"طوطو\" ودعم فيلم المخرج نبيل عيوش يصلان إلى البرلمان",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBUM1pLaDRlNEVnbG5JLWRkTVhyeXhBSTRUOFdtTnVzeXlrUkhOaUlQT0RlVXh0bG11NkU0Nl9Lc2MtVk9QOTVzTVBoeGV5amFSbzJFd1labEJiUdIBX0FVX3lxTE96S0FkdDRXNG9VNTNDMTd2M2tPMEtkcW1SWnZ6UWVLbUp6R3FSWUw2dzY5WmN3WHVnWS1rcUNqellYVmg1NHBmZF9uZ0tEa19qVUUwUURicFNJSzRkajhN?oc=5",
+      "source": "BBC",
+      "lang": "ar",
+      "city": "Morocco",
+      "venue": "",
+      "category": "Film",
+      "startDate": "2026-12-29",
+      "endDate": "2026-12-29",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
       "id": "ev-a92684719727",
       "title": "معرض فني يحتفي بصداقـة المغرب وأمريكا",
       "summary": "",
@@ -457,21 +487,6 @@
       "source": "تليكسبريس",
       "lang": "ar",
       "city": "Morocco",
-      "venue": "",
-      "category": "Expo & Forum",
-      "startDate": "2026-12-29",
-      "endDate": "2026-12-29",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
-      "id": "ev-e15da104c92c",
-      "title": "8000 زائر مرتقب في أول معرض “ADVEX Morocco” بالرباط",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiPEFVX3lxTFBXekZhTGpLMDFYMzJVZURaU0MtcjBlczVERjlra0xyNXhNb0Q4b1kzaW5JNjhRNHptaUNWZ9IBREFVX3lxTE5jdDF6MDdnNFgyS1I4MHlOWnFnOGFMLXUtQTVmemcyNXZoNTQzZ243ZkFGMFg0UDZGc29PQVNndnV3bkpF?oc=5",
-      "source": "H-NEWS",
-      "lang": "ar",
-      "city": "Rabat",
       "venue": "",
       "category": "Expo & Forum",
       "startDate": "2026-12-29",
@@ -615,21 +630,6 @@
       "origin": "news"
     },
     {
-      "id": "ev-ba2fdbab460e",
-      "title": "المهرجانات الفنية في المغرب العربي… الثقافة قوة ناعمة وجسر للتواصل بين الشعوب",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMixgJBVV95cUxNY0RWZWpkWm1IQUlhSFUzTWJJd3FQc014WHdUajFZR200cTA1dTRocC1oUExlNjliYmJ5SVE1QkFOZldnalB2eTBfODg5QllJUno5Y0tBMzNVYVVJRXFrZkNWR0dUWDNwZUlhQmMyUThBcWl2TEJ2Z04yVVBObVB6ODdxMTJEdFhnMFlKTm5sV25uT2tsSmk3ZW1pUUR3YkF5Nnh6ek1CbTVTTmxxMXFwMEhjaVNMUGQxOWVrNWdWdFhVaUc2OVlrNGpJT0hseW5rVDQ1ajdmY2hmMzZneUhLaTRhcHVnUXVWWkNDTlpreEpROHBoQmZMOEVnUnB4QjluVkxQUW1INUw3dU9fLWl0RGZuTjBIT3NFejhYaUo2aDZQWTVIRDM4RUx0bHdQcTFfdThwOTRmdDVnSjRBN0tqRTlYT3dqdw?oc=5",
-      "source": "القدس العربي",
-      "lang": "ar",
-      "city": "Morocco",
-      "venue": "",
-      "category": "Culture",
-      "startDate": "2026-12-26",
-      "endDate": "2026-12-26",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
       "id": "ev-59a89a0856ca",
       "title": "Le Salon régional de l’artisanat à Marrakech, une invitation à découvrir la richesse des savoir-faire des artisans marocains",
       "summary": "",
@@ -682,6 +682,21 @@
       "source": "Lebrief",
       "lang": "fr",
       "city": "Morocco",
+      "venue": "",
+      "category": "Music",
+      "startDate": "2026-12-23",
+      "endDate": "2026-12-23",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
+      "id": "ev-4ceec6eb2ed0",
+      "title": "Festival Gnaoua 2027: Berklee lance un nouvel appel à candidatures",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOdUd2UDNoYlpPRjlGMkFPdTJNX2l5V0NPMmlzTkVsR1FDb2M1d09qZ3E1M29EYXl4bFZuM05sYlNNekY1cHVhbHNTdmV5VjZJdHItdTl4RjBkeUU2VUZNY2hFc0dTb05ZMDFOa2Jrc2dVdFZLZ0hwNDNZX2NCMmdxYjdXUzlmZXFfZUo0Q3loTGQ5UURyTzZwQTNfX1FmQTVTbzRsRkVMRGd3ZkZCRVU40gG0AUFVX3lxTFBXcXotcm9TZVpnTzJWWWpsel91QUdZQjRxYnVFU1ZaVERZZnp6eTdWWXRnWi1ZazZySlhCZGhlMWxIWGhxRDBZTjZ3VWJ3S0JqTm1pMHNSUHNOTk5fNlpCT2pCWDZPalBkNVV0bUFfdXNrNG0yZVIzMlJFUVkzM0xEM1gzTjZIZDNPc0pQbl93cTJ6N1hoVk85LWFKNDFlYzRlMDhxVTlpcDdtTW9iS0RzbkNZWQ?oc=5",
+      "source": "LeSiteinfo.com",
+      "lang": "fr",
+      "city": "Essaouira",
       "venue": "",
       "category": "Music",
       "startDate": "2026-12-23",
@@ -870,21 +885,6 @@
       "origin": "news"
     },
     {
-      "id": "ev-f188f3166514",
-      "title": "Cinéma : Le Maroc présente ses atouts au salon FOCUS London 2026",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOaTVrdmRQcktDc3NaVG13dzJBQndkTVdieXRuWENVdTJEbWRZSFhxWGItbWhHckI4Vm82Z0lwcGZpcjRQd0VhVjFfcjBYYlNra3lCQVFULW13OUxESWVSYmo1R3QyNFZjeVctbnVfN1B6Rk9FQ2VaQ2NTcVN6NkVIVmRscEtEVEJKSjhieklyZE1rdw?oc=5",
-      "source": "Yabiladi",
-      "lang": "fr",
-      "city": "Morocco",
-      "venue": "",
-      "category": "Film",
-      "startDate": "2026-12-09",
-      "endDate": "2026-12-09",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
       "id": "ev-5c4b2b9b8cbd",
       "title": "Morocco Tomato Conference 2027 to focus on greenhouse labor and competitiveness",
       "summary": "",
@@ -1020,21 +1020,6 @@
       "origin": "news"
     },
     {
-      "id": "ev-19ac05166fc7",
-      "title": "المغرب يكتسح جوائز الحكام في حفل الكرة الذهبية الأفريقية",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMi3wNBVV95cUxObU9NSTRSYXhMX3Bmalo1bVVwUjdpUUxTbEZsNllIUzhOV0tiejhHRFJybi0xU0xHbG5WRklRSDdVU01MT1BKX0l0d3NEUGxGRHd3eEJIRUFkVGwtVkNWME5zSjg3cC1JVkdpZ3VpTnN2aUdqVDNlLTdrVmNIcVUtS0ZhQnNRLWN1MG9ubmw0RUJMMXlUWVJ0WlU0SmtBQVlVMW1UdFpyLXNxTFhFeFFZb3E2YTlNMjRfeXpDNnFmbGh1N2d1MVFBLTh4R3JrRDF4aHc0S2NiZ1ltemFxM2l1enlxVThVMjAyQUk2QUF6RWlzMlJIU1VnR0NiNjdfRTViTGpjdVRJcHlCVl9QWHg4WVhob2tVUGswM2NfNGl0azg4QW0wWlV4WGRQaFVXa2xMV1FuWm8wcXJxY0VhWF9WaFFySm1QZHlVeHRya1FTUDlvWFU3SE9VZENqcy1rVDcyNFBMZFJDRk9BM3NHbUpfX2tDVFVrTFlwa3J5MU5xdGtTbnFaN3hCTWhseVptaWtpTjMwLXJTRGpoM0VVNDR1TXltSG10UGQ5dnFSbnJEMFBTN1dMMUdZaU9TUHF2QTg5Tmg3UFFhUUNpVFlsRHdkb1dpWDR5cFAwb29qanpVRQ?oc=5",
-      "source": "winwin.com",
-      "lang": "ar",
-      "city": "Morocco",
-      "venue": "",
-      "category": "Festival",
-      "startDate": "2026-12-02",
-      "endDate": "2026-12-02",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
       "id": "ev-21e74e18cf2c",
       "title": "MOROCCO-MARRAKECH-FILM-FESTIVAL-2026",
       "summary": "",
@@ -1059,6 +1044,21 @@
       "city": "Morocco",
       "venue": "",
       "category": "Expo & Forum",
+      "startDate": "2026-11-16",
+      "endDate": "2026-11-16",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
+      "id": "ev-c29753e460a2",
+      "title": "\"الفراولة\" في مهرجان القاهرة السينمائي.. فيلم يكشف استغلال العاملات المغربيات في مزارع إسبانيا",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMi2gJBVV95cUxQcVRLY3RVX05oU0tBdi1sQmZvSUJSQzBtbnQtWWJrQ3Fmbkl2aDZQSGM4OF9LNzJrWmpqUWdHNW02TTVKeWN4RE04MEl0SWJUaElGbmVKd3k4ODhYaTdrYlhWYzdGY2FQWmxkSmhaX0xtMFpuelBCUVhKX3h0M0Q4Rlk0TW03RVBCT3RBc2x5R2FPYUhlV1gyOF9YMWVHdm9fR2o5b1V2Wkx2d3hldC1VUXl1VkliLUpHNWpvWEpWRXM3NFdCcHhBN1MyVkZTcW04RlpKU3J0MGhBblRGakFHbGotN1VVRFI3clZ5dmswMnhHMVNlRVdGMU9CNlRSV3VXVkJIWlhieUVPbTEtclgtU2tPYzZDSmJ3OWQyeHFNdWVHS3hqcU9CZ08ydlZfSGFOU2JVMkRlWFpqQVFGZmlmdU9fTld6LUw1Ym9LYWhVdmhRTEE5ZUE3bWlR?oc=5",
+      "source": "الجزيرة نت",
+      "lang": "ar",
+      "city": "Morocco",
+      "venue": "",
+      "category": "Film",
       "startDate": "2026-11-16",
       "endDate": "2026-11-16",
       "isFeatured": false,
