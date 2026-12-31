@@ -539,6 +539,10 @@
     display: none;
   }
 
+  body[data-i18n-page="index"] .topnav .topnav-support-btn {
+    display: inline-flex;
+  }
+
   body[data-i18n-page="index"] .topnav button.mobile-menu-toggle-btn {
     display: inline-flex;
   }

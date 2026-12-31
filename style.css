@@ -260,6 +260,12 @@ background-color: #ffcc00;
   display: none;
 }
 
+@media (max-width: 599px) and (orientation: portrait), (max-width: 900px) and (orientation: landscape) {
+  #country-buttons {
+    display: none;
+  }
+}
+
 .country-button {
   background-color: rgba(255, 255, 255, 0.06);
   color: rgba(230, 237, 243, 0.85);
