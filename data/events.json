@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T23:02:03.900Z",
+  "updatedAt": "2027-01-01T04:56:47.066Z",
   "total": 71,
   "cities": [
     "Agadir",
@@ -22,38 +22,6 @@
     "Tech & Business"
   ],
   "items": [
-    {
-      "id": "ev-annual-ed527064f4f7",
-      "title": "Forum & Expo Casablanca Events",
-      "summary": "Year-end cultural, design, and lifestyle showcase hosted in Morocco’s economic capital.",
-      "url": "https://visitmorocco.com/",
-      "source": "iRadio Morocco Calendar",
-      "lang": "fr",
-      "city": "Casablanca",
-      "venue": "Foire Internationale de Casablanca",
-      "category": "Expo & Forum",
-      "startDate": "2026-12-18",
-      "endDate": "2026-12-21",
-      "isFeatured": true,
-      "origin": "calendar",
-      "i18n": {
-        "ar": {
-          "title": "ملتقى ومعرض الدار البيضاء للفعاليات",
-          "venue": "المعرض الدولي للدار البيضاء",
-          "summary": "معرض سنوي ختامي للثقافة والتصميم والابتكار في العاصمة الاقتصادية للمغرب."
-        },
-        "fr": {
-          "title": "Forum & Expo Casablanca Events",
-          "venue": "Foire Internationale de Casablanca",
-          "summary": "Rendez-vous annuel dédié à la culture, au design et aux expositions à Casablanca."
-        },
-        "en": {
-          "title": "Casablanca Forum & Expo Events",
-          "venue": "Foire Internationale de Casablanca",
-          "summary": "Year-end cultural, design, and lifestyle showcase hosted in Morocco’s economic capital."
-        }
-      }
-    },
     {
       "id": "ev-annual-0947428e9f3d",
       "title": "Marathon International de Marrakech",
@@ -375,6 +343,53 @@
       }
     },
     {
+      "id": "ev-annual-16e021c8ee4f",
+      "title": "Forum & Expo Casablanca Events",
+      "summary": "Year-end cultural, design, and lifestyle showcase hosted in Morocco’s economic capital.",
+      "url": "https://visitmorocco.com/",
+      "source": "iRadio Morocco Calendar",
+      "lang": "fr",
+      "city": "Casablanca",
+      "venue": "Foire Internationale de Casablanca",
+      "category": "Expo & Forum",
+      "startDate": "2027-12-18",
+      "endDate": "2027-12-21",
+      "isFeatured": true,
+      "origin": "calendar",
+      "i18n": {
+        "ar": {
+          "title": "ملتقى ومعرض الدار البيضاء للفعاليات",
+          "venue": "المعرض الدولي للدار البيضاء",
+          "summary": "معرض سنوي ختامي للثقافة والتصميم والابتكار في العاصمة الاقتصادية للمغرب."
+        },
+        "fr": {
+          "title": "Forum & Expo Casablanca Events",
+          "venue": "Foire Internationale de Casablanca",
+          "summary": "Rendez-vous annuel dédié à la culture, au design et aux expositions à Casablanca."
+        },
+        "en": {
+          "title": "Casablanca Forum & Expo Events",
+          "venue": "Foire Internationale de Casablanca",
+          "summary": "Year-end cultural, design, and lifestyle showcase hosted in Morocco’s economic capital."
+        }
+      }
+    },
+    {
+      "id": "ev-96f0529a093a",
+      "title": "Le Maroc participe au 18è Salon ''Fruit Attraction'' de Madrid | Page 1375",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNVmhlVWgtVFhNUUNaMTNDbDhEVzU3QVo3YzFyWFV3blJPQXd4LURRUW0yRnVRVkRUczdIWTJON1h6RktUc3h0YWJTYTVMMXBTNDF2cnBaekpRWWJyR2I5M0gyVDBRU0pFUXEzUzc0NERiWUpTNUhaNUtUTDA3OFNXSWpzaWdGZmVfYWVWcWdCWjhmUUN5UTNIUmJNZXVmd192QUttRnRFOTlSSzZuYVBWYUJULTV2V28?oc=5",
+      "source": "| MapNews",
+      "lang": "fr",
+      "city": "Morocco",
+      "venue": "",
+      "category": "Expo & Forum",
+      "startDate": "2026-12-31",
+      "endDate": "2026-12-31",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
       "id": "ev-0cbfd045a55f",
       "title": "Two Moroccan Poets Win Golden Qawafi Award at Sharjah Festival",
       "summary": "",
@@ -384,21 +399,6 @@
       "city": "Morocco",
       "venue": "",
       "category": "Culture",
-      "startDate": "2026-12-31",
-      "endDate": "2026-12-31",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
-      "id": "ev-fb2630cf3de1",
-      "title": "المشاركة المغربية في معرض نواكشوط الدولي للكتاب، إضافة نوعية لهذا الحدث الثقافي (منسق المعرض)",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMi0AVBVV95cUxNUElvWkg4MkFTaUtQS0t0dFgxSXNNWkFyMFlQb1lJVHRicV80SnlwNEctdUlIQVdDLWJHZU5iU2VER2ExdzZRWFFfZldDV0pVeVJmZnZkSTBkRURuVWdDeTgzakhPck1Wc1pRSXdtSGpKNThGeV9pWXBJZzNEVFFhLU9sYmJoX3d3dUFLUVBmOFlMU1VTQ3VDWEhYdS1LQjhPZGJablBOalRPSGxBclhITzU5Qm5XTTNTSk43bEd4VDltYUxHS0MwaEpiQ2xCOVRhVE5mMDI1UmFCZUNUUlpoU0FVNms4SjE5cHU5NTZveWRSZ2RXeEpITFJjV3YwQ283QkxCUTUwOEFkSFNxNUpSXzdqTE5MSWhXOUNaeUFXWHp5aFByekZ0TERjM1lrZEMwN241czlWMk53UHBTZkd2SXctdV8zeEstN0Y4X3F6emkxaDNuRTExaER2eG1PU2tpSUNET2VhbHZ3VU5tbzN2LTVuTW51c0dzZDJXek9MaTlsczVVbVF5WkpZdG1pQ1E4ZGNNRVVfc3U5dkY2MlQtSlk1V3FfZlQ4c01yVzNsYTh4a2dMVl9oNkh3OGstcHZra3prZ0NoYi0yVVQwTWJtSmN2Z055TnRRZjNma0pZV1c0WmpVNjdaT3kzYTd0WFM0WUJTZHdyeWNaeXNGUXpBNEhSb1Zmbl9qZlZoWUZ5a3VhbHJDdVFYbGNJcl9lTEh1VnpYSWRyS3JGUENQYnRCWjFqSGR0elllTE5uZWpDN0VZVTFtWWp5bVpWWHpuOXRpWTdVR21EY05XdnVrVXdkUWloaGtaVzV4MjV1YTR6cUpzcUtnWWlzekxzV2ZWVjhqV0JnNTl6a0hubXJUMFpTMUxrckpLdWdFN1BkYVplTVUxVlNSaHF5N2tjRnVEa05MNFFOQk1nM0hNYWlCX1hJXzNjSFYzMDZUcXRadWFRZWs?oc=5",
-      "source": "Maroc24",
-      "lang": "ar",
-      "city": "Morocco",
-      "venue": "",
-      "category": "Expo & Forum",
       "startDate": "2026-12-31",
       "endDate": "2026-12-31",
       "isFeatured": false,
@@ -429,6 +429,21 @@
       "city": "Morocco",
       "venue": "",
       "category": "Music",
+      "startDate": "2026-12-30",
+      "endDate": "2026-12-30",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
+      "id": "ev-84d2b75fa8ce",
+      "title": "Clôture à Rabat de la première édition du Festival international universitaire du film et de l'innovation numérique",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQdzM4MFk2RTJmTGwzNUMwYUpTRUFibFVqQ2JoY3l0cGU1R09TZl8xNjVUSEdpeko4bTBDOExJRWRJb0l5Wm41bkxZWUt6UlBINGZ5TVJOS3BEVHlNNUVCc01fSnlUbllHN3R1SXE4MjZJUTlfekh3SHJUcWJxeWhoZ213SzdhVlRtTmhQQko1QnJ3WWxWbkZqa1ZwTHhXRXZDOVdPN3BCRUNmaFBsQjdtX1o3NnRqTGw5SWNOV2Y4ajlZUFl0SUluc3phWTdYOHFHaVhzZktSN3AtTTBrSnJj?oc=5",
+      "source": "| MapNews",
+      "lang": "fr",
+      "city": "Rabat",
+      "venue": "",
+      "category": "Film",
       "startDate": "2026-12-30",
       "endDate": "2026-12-30",
       "isFeatured": false,
@@ -705,21 +720,6 @@
       "origin": "news"
     },
     {
-      "id": "ev-968edb9f5dda",
-      "title": "Iraqi, Iranian and Moroccan films honored at the Taza Festival",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQcnBaLXg2TzNhQ3hLamFOT29NRzZBejhMemF5TlIzWldFdzg2TVVGYjJhLVdUemRIMnFkcFR5NDlBNk16TWZWVjFiRUh4SGlvTzZsNlFhMUdNS0l5UDBET0pkdXQ4cUFNcU14RXhoOXo2aUpLZ21FMWxJWENGUUZVVzdOYVJEUGppYVV4TjZhY1Awa0k?oc=5",
-      "source": "Yabiladi",
-      "lang": "en",
-      "city": "Morocco",
-      "venue": "",
-      "category": "Film",
-      "startDate": "2026-12-21",
-      "endDate": "2026-12-21",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
       "id": "ev-d4ff94977db0",
       "title": "1st National Conference on Mobile Pastoralism in Morocco",
       "summary": "",
@@ -795,6 +795,21 @@
       "origin": "news"
     },
     {
+      "id": "ev-c8724cbcbade",
+      "title": "Nador, Morocco, and the Memory of the Future: 15th International Film Festival",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOOVQteXJLMzlsUXNNVGtQcUh5VldoWXFkNXRNOVh4eHZhQW9zRk9TUlpjM3VPQUlrVkVBVmFBbjFUOWlTbmpwaUhIS3plX0p5VUZfczVfd0xZRUhEeWtua0RYSnpsa3lzV3liVkJDQmp6dVIyTW8waTNiLWRuSmVQcHluaG42aVJnREZDUEItaVhUU3NEUDhCTkd6SWRPUWVCQ0s3UjdCU1lKTlpHX1pBV1JKUVRGMEQ4SVpXWTMtN2tGS0Jxc2J5LTF0SXBjV01iZkZiZHpfS3JMX2ltYjZwbGl3OFlsYjVKRXpoWlhqZ3ZMYjFlSVZNUGx2NA?oc=5",
+      "source": "Atalayar",
+      "lang": "en",
+      "city": "Morocco",
+      "venue": "",
+      "category": "Film",
+      "startDate": "2026-12-13",
+      "endDate": "2026-12-13",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
       "id": "ev-5dd87d68a96b",
       "title": "أقفاص حديدية وأصوات بكاء.. معرض مغربي يجسد معاناة النساء المعنفات",
       "summary": "",
@@ -825,21 +840,6 @@
       "origin": "news"
     },
     {
-      "id": "ev-9863ab408e7f",
-      "title": "Maroc : au Festival Zamane, les chants de l’Ahidous font vivre la mémoire des oasis",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOcDctRHVZd0NSaE9HUUF6UTNEVHQ5d0RmRGpMWG1CQkNTQlF0ZnlON3dteG12SHA4dnJDZ29sUFVfMFA1MHBDMFpyYjZXYzItN0h3ZS1JTnVfMVNYQ1NBQ2hBSEgwamJFYXlqa09ORnlocFdlLTVlRzFObkRnTGNuM21YaFlmcjlIUXhPZmctUWVYcUF1N0xBUnlqSFBqU1MwWXpUUU5Qd09MYUV1bnpqdHFCYkRzVVV20gG-AUFVX3lxTE9PVjNQS3BkX3JiVm5YR09sQ2pZQS1QdDFDdUxUNVMydWRFd0p6dm1xRzkzZ2szSG9MaDVuT3EyblVBRUFWdlJoMHF2eVdfeWF6ck44VHJuTDJBYkVzLTlfTFNfQ1VmQ1MtZ21TUDhzT0hvX1JaakU5dFdyX0ZiU05TLW43WEFaZGZaemczaHFmanhaejZMdUZJejdJVnFWc2hvNGo5eXJnZkhUdTZnMjlNZWlLZkI4NTdwNGRfWUE?oc=5",
-      "source": "Africanews",
-      "lang": "fr",
-      "city": "Morocco",
-      "venue": "",
-      "category": "Culture",
-      "startDate": "2026-12-07",
-      "endDate": "2026-12-07",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
       "id": "ev-2e8e1d1ea27e",
       "title": "Rabat abrite un Salon dédié à la lutte contre la violence faite aux femmes, du 7 au 10 décembre",
       "summary": "",
@@ -849,6 +849,21 @@
       "city": "Rabat",
       "venue": "",
       "category": "Expo & Forum",
+      "startDate": "2026-12-07",
+      "endDate": "2026-12-07",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
+      "id": "ev-9863ab408e7f",
+      "title": "Maroc : au Festival Zamane, les chants de l’Ahidous font vivre la mémoire des oasis",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOcDctRHVZd0NSaE9HUUF6UTNEVHQ5d0RmRGpMWG1CQkNTQlF0ZnlON3dteG12SHA4dnJDZ29sUFVfMFA1MHBDMFpyYjZXYzItN0h3ZS1JTnVfMVNYQ1NBQ2hBSEgwamJFYXlqa09ORnlocFdlLTVlRzFObkRnTGNuM21YaFlmcjlIUXhPZmctUWVYcUF1N0xBUnlqSFBqU1MwWXpUUU5Qd09MYUV1bnpqdHFCYkRzVVV20gG-AUFVX3lxTE9PVjNQS3BkX3JiVm5YR09sQ2pZQS1QdDFDdUxUNVMydWRFd0p6dm1xRzkzZ2szSG9MaDVuT3EyblVBRUFWdlJoMHF2eVdfeWF6ck44VHJuTDJBYkVzLTlfTFNfQ1VmQ1MtZ21TUDhzT0hvX1JaakU5dFdyX0ZiU05TLW43WEFaZGZaemczaHFmanhaejZMdUZJejdJVnFWc2hvNGo5eXJnZkhUdTZnMjlNZWlLZkI4NTdwNGRfWUE?oc=5",
+      "source": "Africanews",
+      "lang": "fr",
+      "city": "Morocco",
+      "venue": "",
+      "category": "Culture",
       "startDate": "2026-12-07",
       "endDate": "2026-12-07",
       "isFeatured": false,
@@ -915,6 +930,21 @@
       "origin": "news"
     },
     {
+      "id": "ev-24bce6d081ee",
+      "title": "حفل جوائز كاف 2026.. المغرب يتوج بجائزة أفضل منتخب في أفريقيا",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMilwNBVV95cUxNVkZZekpXb01qMGgtSXBadGFXZEV1SmpPX2FEa0F5ZGQ4YTJXNHpTOC1Ec2ZRdTg1Ym1FSEtwY0MxWmN4LVUtRnB5Zk1PTGVpQnBwdDZLRGVURWNBY01jTHljUHlaOTJhQ0hxU1N5VlFMdzZtODVkWjJWRU5fa2E4S09sX0VMSmxieG42TS1jb1RxRzBWVk9rMWdfV2c0cDUxc1NqdThuZmZDODdXOU5iVGNaWllBYmlhR290RUhWcGRqN20tQW96Tl9tYlVqbGxPSXFHQnJkNUt5Y1RTcklZcjhaOWM3emVSOWF1QkJYOGt2UklqbnhCZjY2S3lwaTVITzhvZlFYWkdDdFJFbXZsWVpyQktiTFczSWFJb1RzQ3ZVc0Y4Yk5FdmE3MmI5UHUxR3VfQWdXMUw5b3Y4X1JJNURpckhyT1lBZWpWYUFxYjI0ZHhZN0hSQWdWRXdEdkdLOTJqZDdYdlNYS1RIOHBxV0tDazNrV01nVFhRaUthS0FEVS1ldzVjb0hLZkdPNFNFeDBJazQ3RQ?oc=5",
+      "source": "صوت الأمة",
+      "lang": "ar",
+      "city": "Morocco",
+      "venue": "",
+      "category": "Sports",
+      "startDate": "2026-12-02",
+      "endDate": "2026-12-02",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
       "id": "ev-9b6f1b04dfa5",
       "title": "Casablanca: Ouverture de la 4ème édition du Salon International du Livre Enfant et Jeunesse (SILEJ)",
       "summary": "",
@@ -956,21 +986,6 @@
       "category": "Film",
       "startDate": "2026-11-16",
       "endDate": "2026-11-16",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
-      "id": "ev-6e8157e300f4",
-      "title": "Chine-Maroc : un salon commercial à Casablanca du 17 au 19 novembre",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQalRoWnphQVJNWFNpSVMxb0VKRlQ5VEVLUjI5ZHJEVG5xWDJCNlJoaUZwZGFFLTVocm9VbFpPaHNYemtGRTVzZExpcGpYVkUwRHczc0lqWkVTQ3hXS2V4SXo1VGRraTA1Y0o4NTE5TVhxY1JQMFo1Z3cyZHp0LTFYVm5UenAzOFFkdHZhUVVMbG1xdF9hVVB1VXlyQ3FWZU1KRUpNc0h3U1BfZw?oc=5",
-      "source": "Medias24",
-      "lang": "fr",
-      "city": "Casablanca",
-      "venue": "",
-      "category": "Expo & Forum",
-      "startDate": "2026-11-13",
-      "endDate": "2026-11-13",
       "isFeatured": false,
       "origin": "news"
     },
@@ -1065,21 +1080,6 @@
       "origin": "news"
     },
     {
-      "id": "ev-44cc63545830",
-      "title": "معرض تراثنا 2026.. سفير المغرب بالقاهرة: نحرص على المشاركة المستمرة في الفعاليات التي تنظمها مصر",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOTnZwNlc5cjd3QWl5WXRWemNKMGtUVEIxV2RyYklpTlh6Q24wcEQtQ0lRN3VaWUFDX2tRZERYSWlqWldya3dlaEpFbFptY3ZKQlA2dUZEMjMySFphQ0xtNm9kWHpqSnREM2xTa1FEY3FiT2RKckxaNGJ4ZUZKY2FTbURzVFRZN01TaW9pR25jeTNGcUlPV2tzMnAzY05PV1VXZ2pqMk5wVQ?oc=5",
-      "source": "بوابة الشروق",
-      "lang": "ar",
-      "city": "Morocco",
-      "venue": "",
-      "category": "Expo & Forum",
-      "startDate": "2026-10-18",
-      "endDate": "2026-10-18",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
       "id": "ev-40a0b07c410c",
       "title": "24th Annual WWPC Membership Conference successfully held in Marrakech, Morocco",
       "summary": "",
@@ -1091,21 +1091,6 @@
       "category": "Expo & Forum",
       "startDate": "2026-10-13",
       "endDate": "2026-10-13",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
-      "id": "ev-1c1c6496ec16",
-      "title": "Salon aéronautique de Marrakech 2026 : le Maroc mise sur l'industrie aérospatiale",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOS2hLSHlGYi1QZWhydlM0SDc0Ty1CTzkxTE1xdEFPLVpWZ0YyWDljYmtBWERIZ0JsYVllZHlsSkhUTnJfbEVxa2pySE53bDhoSzhlNzNLWWhJVXMwdWZudkxULXdBU05jbEpfWm5GZnR6M2Y0ZTl0dWtRMl9CdkppUFJsZlVicnlOdUxoLWhGaXNjTXdVY2V4NU9aaE1HcnV1VFgxcEVHVTNNOUJoNGVYd0pPdnVJVFdQeEx2SmIzYlU3M3p2b2FJZTNxTWNseWxNQnhNUDNpQ0ttbm5WSVBUZmJya3I?oc=5",
-      "source": "Atalayar",
-      "lang": "fr",
-      "city": "Marrakech",
-      "venue": "",
-      "category": "Expo & Forum",
-      "startDate": "2026-10-10",
-      "endDate": "2026-10-10",
       "isFeatured": false,
       "origin": "news"
     },
@@ -1144,6 +1129,21 @@
       "title": "إسرائيل تشارك للمرة الأولى في معرض مغربي للصناعات الدفاعية",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMikwVBVV95cUxQVGE5aTAzdW1nZTJsdDV2cnpXQmFYQ09abm03UzNRLThXMEZvMHNrV2dkV3h0Q1VBVjBOc1dBTHB6R09ETXp4UmJvOXZadG5xSUJ3aGZNbExUU3duRFpmYlFYR3dhRlZkX0ZxQ0VKOTJvblVjR2FQNFdnN19sdWU5Qk5HNEtVQlB1NGI2ZVJWUlQ3eU5yRmdzNGpjeU5vTFlWTFdTZE1icnhFQjJhM1p1elFRVnN5VGNueFN4ZnVMVjc2QjRieVhUV0lvclJSSXh3Ym11d19tWjJtZGJkM0tnTHlsRExPYk94bGRCM2d6MjUwV2VTcjRNZ3JEa19hY2xXMFFlbHRsNFM0QUJLZHZlOFlMUnFkNXozUmdNNE1MRndCYUtqb3VJUEx3R1E0MFJTMzhLYnJYN1phNlczWUlBM2tfQ0M5d1ZlcXprRDJCMk5ZaW9DX0p0aWRhMjc0dDdaQlFvZmRwT0JLMjM2Y0tIYmxLQi05eWVXcGFvYlIxel9iZXVjRlFaRmx0LU5YT0RLSTl0dkNPR0xHY2ZQWG5UUklkQW9xYVdZNUZNaDl4VVgwMVBLaHM2WnVJX0FOTlE4cmlNTWFYNmpuNWtqcjJvZnZsQy13c3RBM0xwNS1DekpoU3BubWFITkVETXRkWkdQcVZYdFVrbmVKT1pGODI0VDhpOW1jN0NWWEN0Y25QRElBYVRqd1pKQWtOWUtxX1JsczdYQU5Bc1dKOVFMOUx1NTNJUzlJVWwwR2VkQW01UzhRci1zRjJOYlpheWVaeG9hVjRqZjNacjQ0SXp1UFBibF9sbFVGVlhMX0lubUtDUlEtT2lmcnRPeVg5UmthQ0tBM2xZamMzSG5fckRlY1NRVzE4Yw?oc=5",
+      "source": "France 24",
+      "lang": "ar",
+      "city": "Morocco",
+      "venue": "",
+      "category": "Expo & Forum",
+      "startDate": "2026-10-09",
+      "endDate": "2026-10-09",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
+      "id": "ev-548fd39f842f",
+      "title": "أبرز الأخبار المغاربية: إسرائيل بمعرض مغربي وأحكام إعدام بالجزائر ورئيس جديد للبرلمان الليبي",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMi_AdBVV95cUxPNjZKeV9YX01uWUQ2NlJNaVBmVGpqNVM5LURVZGZOUVdlRzZOLURteU91NWNNcVBmc2dRRnlBM29OcnNfNXFLYnJYQnlOMk9VMDRuMjdPdGRhUU1zV3hKckoxRU9CM2JGM2hYeV9ibU9ZMUFQajVsVXdaSHRmMG4tQVBYQzF3Vy1JbE5uU3VIc0JxaER4UzZ0WXJqejRoNUpfZU9uTnZKRllHeVk2TGoyWE1PblVZWmtlRmp5cVpQZ0VobjlXLVk5RWNiWk50cjNWQk9MenFuNDBJelZoYTVRdXhxaTdyMlF4TllpQ25ZLXZPbjNkQlpqVmNVVXRZMzRDV0hYTG1qN2dvaE5oS01jaUhQakIzQllkUjZRc3BfVk9pWWtPUThyWWJWWDJDVGxoWTJPU1pPVlRELWhTejBoaFBfZ2NCaDNEVFdzNkxhNHRPaFJPRF9IXzY3RVRkUFd6Y0lpMHNOSEJ3aktrektFWXAwZzdkX1h3S1lNV2tYYnVUdlBnRWJjRlRqNzlVVkRaS2JDUTEtNVRYQXJpZklDMlZ1R1ZKOGxZLWhEU0F2RjFtd29zMHNCeElKZjVma0ZwODk3TllHNUd5aExYY0Y4Sl9LZklxZjEyT0dzalZiYk4tZzBKY0NLbGVFWWpzOGgzcWoxMXN0NkRXOEJDXzFkLVFpU0FETVh3LVItUDR6Q1RUMy0zQ2x2bHZrOUo3UWF5azhORDlqdWpCNDIyb3BlNFd0cndTNU1DSkF4QUFmdTNkeDhBWGRGeXBBblRxblZWbHNZRVVPWFF5ZU82ZHZueTFNTFd5RlFuYWVwcGRXV3M3V2h4aFFhOW9LWURUWEJsbm1IQmVhclR3a09LdC16X1RoQ2N6bjJ6MHY0QnJKSDBRM05ZcUVfMUM2QnV2aXc5cWRzNXVxU1JTMTJ1bEJiQms2Z3pfXzR1cHJaU0NJQ1ZGYmd5Y0hadlEwTEJTem1yYXVXaTNSZDdDRTIzOGhaMThJREkyNzk2MEFUOUxFZVdIcl9CSXNyQmN3cS04V2FmVGVhaWlpS3lOQU03MVNpNHJnV3R6dmFMbDB5RVItTXMxb3NaRTRadjdXMDZqd2xJa2F1ZFNTZVE3WVNKUjh5NlBBS0l0NURadEoyb2dTZm9yNmsxTHJ1TTgzNTNBVzFNWE1RV0M4MGpMNWhKR3h2WVdJaFA0SUktQXpLcmxGNGJYUjhTUDh3ZDZKbkNtZ2dWMWNkeFlNTmJTMk9raVhYbGJPbUhoMFBIcVZHTUM1TlJ6ckpBZThTNU5PR1dYNFpaZ18tOUZWM0pMaWw4X3FTV0UxenpONmV5dXVHWXA5aE0ySXVRbzVJekVIamM?oc=5",
       "source": "France 24",
       "lang": "ar",
       "city": "Morocco",

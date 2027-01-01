@@ -1,7 +1,8 @@
 {
-  "updatedAt": "2026-12-31T23:02:03.327Z",
+  "updatedAt": "2027-01-01T04:56:46.356Z",
   "total": 89,
   "sources": [
+    "APAnews",
     "Africa News Agency",
     "Africanews",
     "Al Jazeera",
@@ -11,7 +12,6 @@
     "EWTN News",
     "Finances News Hebdo",
     "Goal.com",
-    "Gulf News",
     "H24info",
     "Hespress",
     "Hespress EN",
@@ -19,6 +19,7 @@
     "Hespress Français",
     "Investing.com",
     "JNS",
+    "Jeune Afrique",
     "Kooora",
     "Le Matin.ma",
     "Le360",
@@ -32,11 +33,11 @@
     "Reuters",
     "SURFER Magazine",
     "TelQuel",
+    "The Africa Report",
     "The Jerusalem Post",
     "Yabiladi",
     "Yahoo",
     "winwin",
-    "اخبارك نت",
     "التلفزيون العربي",
     "الجزيرة نت",
     "الشرق بلومبرغ",
@@ -44,22 +45,167 @@
     "العربي الجديد",
     "العربية",
     "اليوم السابع",
+    "برلمان.كوم",
     "بوابة الشروق",
-    "صحيفة الخليج",
+    "مونت كارلو الدولية",
     "يلاكورة"
   ],
   "items": [
     {
-      "id": "n-e35ee0656895",
-      "title": "معتقلات يواجهن \"الوصم\" في سوريا",
-      "summary": "أمضت رزان سنة كاملة في الاعتقال خلال عهد الرئيس المخلوع بشار الأسد، ولا تزال تعاني من تداعيات ذلك؛ بينما تسعى إلى إعادة بناء حياتها والتحرّر من الوصمة الاجتماعية التي تلاحقها، على غرار كثيرات من السوريات. واعتقلت رزان (40 عاما)، المتحدّرة من حي جوبر…",
-      "url": "https://www.hespress.com/%d9%85%d8%b9%d8%aa%d9%82%d9%84%d8%a7%d8%aa-%d9%8a%d9%88%d8%a7%d8%ac%d9%87%d9%86-%d8%a7%d9%84%d9%88%d8%b5%d9%85-%d9%81%d9%8a-%d8%b3%d9%88%d8%b1%d9%8a%d8%a7-1864862.html",
+      "id": "n-bf31733e07d0",
+      "title": "Maroc : un déficit commercial de 413,41 MMDH à fin novembre",
+      "summary": "Le déficit commercial du Maroc a atteint 413,41 milliards de dirhams (MMDH) au terme des onze premiers mois de 2026, en hausse de 26,4% comparativement à la même période un an auparavant, selon l’Office des changes. Ce déficit résulte d’une augmentation…",
+      "url": "https://fr.hespress.com/502473-maroc-un-deficit-commercial-de-41341-mmdh-a-fin-novembre.html",
+      "source": "Hespress FR",
+      "lang": "fr",
+      "category": "Morocco",
+      "city": "Morocco",
+      "imageUrl": "https://f2.hespress.com/wp-content/uploads/2021/07/DEFICIT-COMMERCIAL-e1627554590324.jpg",
+      "publishedAt": "2027-01-01T04:22:02.000Z"
+    },
+    {
+      "id": "n-cef8279f78c8",
+      "title": "أختام إلكترونية تجدد عبور البضائع",
+      "summary": "شرعت إدارة الجمارك والضرائب غير المباشرة في اعتماد منظومة جديدة للأختام الإلكترونية (Scellés électroniques) لتأمين عمليات عبور البضائع، في سياق مواكبة تطور تدفقات السلع الخاضعة لنظام العبور الجمركي (Transit)، وتيسير إجراءات التخليص الجمركي وتقليص الآجال…",
+      "url": "https://www.hespress.com/%d8%a3%d8%ae%d8%aa%d8%a7%d9%85-%d8%a5%d9%84%d9%83%d8%aa%d8%b1%d9%88%d9%86%d9%8a%d8%a9-%d8%aa%d8%ac%d8%af%d8%af-%d8%b9%d8%a8%d9%88%d8%b1-%d8%a7%d9%84%d8%a8%d8%b6%d8%a7%d8%a6%d8%b9-1864788.html",
       "source": "Hespress",
       "lang": "ar",
       "category": "Morocco",
       "city": "Morocco",
-      "imageUrl": "https://i1.hespress.com/wp-content/uploads/2024/12/SYRIANJAIL.jpg",
-      "publishedAt": "2026-12-31T22:44:31.000Z"
+      "imageUrl": "https://i1.hespress.com/wp-content/uploads/2026/12/douane.jpg",
+      "publishedAt": "2027-01-01T04:14:35.000Z"
+    },
+    {
+      "id": "n-704eebb7498c",
+      "title": "العمراني: عودة الوداد أمام حسنية أكادير مهدت للتألق أمام الجيش الملكي",
+      "summary": "اعتبر هشام العمراني، الدولي المغربي السابق، أن المستوى الذي ظهر به الوداد الرياضي أمام الجيش الملكي فاجأه، بعدما كان يتوقع تعثر الفريق “الأحمر”، بالنظر إلى أدائه في مباراة الديربي، مقابل النتائج الإيجابية التي حققها الفريق “العسكري” خلال الفترة الأخيرة.…",
+      "url": "https://www.hespress.com/%d8%a7%d9%84%d8%b9%d9%85%d8%b1%d8%a7%d9%86%d9%8a-%d8%b9%d9%88%d8%af%d8%a9-%d8%a7%d9%84%d9%88%d8%af%d8%a7%d8%af-%d8%a3%d9%85%d8%a7%d9%85-%d8%ad%d8%b3%d9%86%d9%8a%d8%a9-%d8%a3%d9%83%d8%a7%d8%af%d9%8a-1865023.html",
+      "source": "Hespress",
+      "lang": "ar",
+      "category": "Sports",
+      "city": "Agadir",
+      "imageUrl": "https://i1.hespress.com/wp-content/uploads/2027/01/wydad-wac-asfar.jpg",
+      "publishedAt": "2027-01-01T04:00:36.000Z"
+    },
+    {
+      "id": "n-754528663eb3",
+      "title": "أيام صحية تتعقب \"السيليكوز\" بجرادة",
+      "summary": "تواصل المندوبية الإقليمية لوزارة الصحة والحماية الاجتماعية بجرادة تدخلاتها ومجهوداتها لمحاربة مرض السحار الرملي، المعروف بـ”السيليكوز” قصد تنظيم وتأهيل قطاع الفحم الحجري بالإقليم، وتعزيز الصحة الوقائية والوقاية من الأمراض المهنية، بتنسيق مع السلطات…",
+      "url": "https://www.hespress.com/%d8%a3%d9%8a%d8%a7%d9%85-%d8%b5%d8%ad%d9%8a%d8%a9-%d8%aa%d8%aa%d8%b9%d9%82%d8%a8-%d8%a7%d9%84%d8%b3%d9%8a%d9%84%d9%8a%d9%83%d9%88%d8%b2-%d8%a8%d8%ac%d8%b1%d8%a7%d8%af%d8%a9-1864886.html",
+      "source": "Hespress",
+      "lang": "ar",
+      "category": "Society",
+      "city": "Morocco",
+      "imageUrl": "https://i1.hespress.com/wp-content/uploads/2026/12/jrada-sante.jpeg",
+      "publishedAt": "2027-01-01T03:27:29.000Z"
+    },
+    {
+      "id": "n-01d1d60b9b5f",
+      "title": "إبادة غزة .. جلبير الأشقر يضع إسرائيل والغرب و\"حماس\" أمام محكمة التاريخ",
+      "summary": "قبل أن تضع حرب 1948 أوزارها، اختار المفكر العربي قسطنطين زريق لكتابه عن الهزيمة عنوانا سيلازم الفلسطينيين والعرب أجيالا متعاقبة، هو “معنى النكبة”، وبعد أكثر من ثلاثة أرباع القرن يستعير الباحث اللبناني جلبير الأشقر من زريق سؤال المعنى، ويختار لما حل…",
+      "url": "https://www.hespress.com/%d8%a5%d8%a8%d8%a7%d8%af%d8%a9-%d8%ba%d8%b2%d8%a9-%d8%ac%d9%84%d8%a8%d9%8a%d8%b1-%d8%a7%d9%84%d8%a3%d8%b4%d9%82%d8%b1-%d9%8a%d8%b6%d8%b9-%d8%a5%d8%b3%d8%b1%d8%a7%d8%a6%d9%8a%d9%84-%d9%88%d8%a7-1864807.html",
+      "source": "Hespress",
+      "lang": "ar",
+      "category": "Culture",
+      "city": "Morocco",
+      "imageUrl": "https://i1.hespress.com/wp-content/uploads/2026/12/gaza-2.jpg",
+      "publishedAt": "2027-01-01T03:00:22.000Z"
+    },
+    {
+      "id": "n-141b147acda0",
+      "title": "Semaine dans le vert pour la Bourse de Casablanca",
+      "summary": "La Bourse de Casablanca a clôturé la semaine du 28 au 31 décembre sur une note positive, son indice principal, le MASI, gagnant 1,08% à 16.321,97 points (pts). Le MASI 20, qui reflète la performance des cours des 20 entreprises les plus liquides, a…",
+      "url": "https://fr.hespress.com/502461-semaine-dans-le-vert-pour-la-bourse-de-casablanca-4.html",
+      "source": "Hespress FR",
+      "lang": "fr",
+      "category": "Economy",
+      "city": "Casablanca",
+      "imageUrl": "https://f2.hespress.com/wp-content/uploads/2025/01/BOURSE_MASI.jpg",
+      "publishedAt": "2027-01-01T02:54:59.000Z"
+    },
+    {
+      "id": "n-53c3c82fa242",
+      "title": "الماعي يوثق موسيقى شمال المغرب",
+      "summary": "يستعد الموسيقي المغربي أحمد الماعي لتقديم مشروع فني جديد بالمسارح الهولندية، يجمع بين الأداء الموسيقي الحي والتوثيق السينمائي للتراث الغنائي المغربي، بشراكة مع عازف البيانو والمخرج المسرحي الهولندي ثايس بورستن. ويحمل المشروع عنوان “التقاليد الموسيقية في…",
+      "url": "https://www.hespress.com/%d8%a7%d9%84%d9%85%d8%a7%d8%b9%d9%8a-%d9%8a%d9%88%d8%ab%d9%82-%d9%85%d9%88%d8%b3%d9%8a%d9%82%d9%89-%d8%b4%d9%85%d8%a7%d9%84-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-1864749.html",
+      "source": "Hespress",
+      "lang": "ar",
+      "category": "Culture",
+      "city": "Morocco",
+      "imageUrl": "https://i1.hespress.com/wp-content/uploads/2026/12/Ahmed-Elmaai.jpg",
+      "publishedAt": "2027-01-01T02:20:27.000Z"
+    },
+    {
+      "id": "n-043af3453a6b",
+      "title": "ملاحقة قضائية بلجيكية تضع \"ملك الهروب\" وراء القضبان في المغرب",
+      "summary": "اعتقلت السلطات المغربية أشرف السكاكي (43 عاما)، المواطن البلجيكي ذا الأصول المغربية والملقب في صفوف عوالم الجريمة بـ”ملك الهروب” من السجون؛ وذلك بعد أيام قليلة فقط من إطلاق سراحه بعد قضاء مدة محكوميته، إثر إدانته من لدن محكمة الاستئناف بمدينة أنتويرب…",
+      "url": "https://www.hespress.com/%d9%85%d9%84%d8%a7%d8%ad%d9%82%d8%a9-%d9%82%d8%b6%d8%a7%d8%a6%d9%8a%d8%a9-%d8%a8%d9%84%d8%ac%d9%8a%d9%83%d9%8a%d8%a9-%d8%aa%d8%b6%d8%b9-%d9%85%d9%84%d9%83-%d8%a7%d9%84%d9%87%d8%b1%d9%88%d8%a8-1864576.html",
+      "source": "Hespress",
+      "lang": "ar",
+      "category": "Morocco",
+      "city": "Morocco",
+      "imageUrl": "https://i1.hespress.com/wp-content/uploads/2026/12/Ashraf-Sekkaki.jpeg",
+      "publishedAt": "2027-01-01T02:00:02.000Z"
+    },
+    {
+      "id": "n-865b2d5446e9",
+      "title": "اقتصاد المغرب في 2027.. استثمارات غير مسبوقة أمام اختبار تحويلها إلى وظائف",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiwANBVV95cUxNVy10SnFlSzItMXMtSlpQcGloTnBKTklUa1o5Q3U2WnJjczNrT1I1SEstdXRDZTlvT0d6MVV6QzFiMi1RNDNmWVJMT2JUdHFuenJiZzg0MU5UbzlUOEl5aVlnM0tIaTRDTlZMbjVZVDJvSkIzNGdDR1RZN05qSWNYYkNwNjJhSW95Q1Zoc0R6ZFc2c3Y0dHNhTnFGemt0TkFtODdpazFnWC0ybl9JMzJ6X191UGVPcGtFVEZZemU5NFlPTnBZcXpFZFRZeG81YU05Zk5YVjVfYnBkLTVqRXgxa3VmX1ZRY3AxZEJvWENCLTF0RFZSV19FTXZYaTJkWGFqVG1QQ1dta1pZTXFUOXBQX2h0ODhnMkRiWjd2aE9iM1p3dDJpcmxiUFBNRWtEVGhQejd5dlhNRkg4ZE5nSkNoQk1qSEl6SXk4Wnp5bGNWUjJKeUsxNDlzaHdZT28zRkdCOTZYSEJpWjBkLUhFYWdQWF9Fa1EtZjZKOTBEM0RNN1R3ZXNOZVFRU0RKXy1SdllIUEpRemxWdXF5WWpITzVVY1J6U2Y0QU5ZaDdTRUd0dGVTVXFfN3prLVlUR3hVYnZx?oc=5",
+      "source": "الشرق بلومبرغ",
+      "lang": "ar",
+      "category": "Economy",
+      "city": "Morocco",
+      "imageUrl": "",
+      "publishedAt": "2027-01-01T01:30:17.000Z"
+    },
+    {
+      "id": "n-fa3aa8d560cf",
+      "title": "Nouvel An: le Roi échange des messages de félicitations avec des Chefs d’État et de gouvernement de pays frères et amis",
+      "summary": "A l’occasion de l’avènement du Nouvel An 2027, le Roi Mohammed VI a adressé des cartes de vœux aux Chefs d’État et de gouvernement de pays frères et amis, leur exprimant Ses chaleureuses félicitations et Ses sincères vœux de santé et de bonheur. Par la…",
+      "url": "https://fr.hespress.com/502481-nouvel-an-le-roi-echange-des-messages-de-felicitations-avec-des-chefs-detat-et-de-gouvernement-de-pays-freres-et-amis-3.html",
+      "source": "Hespress FR",
+      "lang": "fr",
+      "category": "Politics",
+      "city": "Morocco",
+      "imageUrl": "https://f2.hespress.com/wp-content/uploads/2026/12/DBP8672.jpg-14122026_191317972756297226.jpg",
+      "publishedAt": "2027-01-01T01:23:35.000Z"
+    },
+    {
+      "id": "n-ddb645bcaaca",
+      "title": "Tourisme : les recettes Voyages dépassent déjà le record annuel de 2025",
+      "summary": "Les recettes Voyages ont atteint 142,97 milliards de dirhams (MMDH) à fin novembre 2026, en hausse de 13% sur un an. Un niveau qui dépasse déjà le montant enregistré sur l’ensemble de l’année 2025, lorsque ces recettes avaient atteint 138,1 MMDH. Cette…",
+      "url": "https://fr.hespress.com/502468-tourisme-les-recettes-voyages-depassent-deja-le-record-annuel-de-2025.html",
+      "source": "Hespress FR",
+      "lang": "fr",
+      "category": "Morocco",
+      "city": "Morocco",
+      "imageUrl": "https://f2.hespress.com/wp-content/uploads/2026/10/tourisme1.jpg",
+      "publishedAt": "2027-01-01T00:00:36.000Z"
+    },
+    {
+      "id": "n-578b5b6c0552",
+      "title": "Foot: L’AS FAR se sépare à l’amiable de son entraîneur Pedro Gonçalves",
+      "summary": "L’AS FAR a annoncé, jeudi, la séparation à l’amiable avec l’entraîneur de son équipe première de football, le Portugais Pedro Gonçalves, indique le club militaire dans un communiqué. Cette décision intervient après la défaite concédée par l’AS FAR face au…",
+      "url": "https://fr.hespress.com/502470-foot-las-far-se-separe-a-lamiable-de-son-entraineur-pedro-goncalves.html",
+      "source": "Hespress FR",
+      "lang": "fr",
+      "category": "Sports",
+      "city": "Morocco",
+      "imageUrl": "https://f2.hespress.com/wp-content/uploads/2026/12/958331576_4630974740475149_5312990087208824652_n-1.jpg",
+      "publishedAt": "2026-12-31T23:58:38.000Z"
+    },
+    {
+      "id": "n-55b02fb46c91",
+      "title": "Morocco secures two years of drinking water reserves but regional disparities persist",
+      "summary": "Morocco’s dam reserves can cover an average of at least two years of drinking water requirements, with reservoirs reaching a national filling rate of 64.5%, according to figures presented by Equipment, Water and Forests Minister Nizar Baraka. The national…",
+      "url": "https://en.hespress.com/152051-morocco-secures-two-years-of-drinking-water-reserves-but-regional-disparities-persist.html",
+      "source": "Hespress EN",
+      "lang": "en",
+      "category": "Politics",
+      "city": "Morocco",
+      "imageUrl": "https://e2.hespress.com/wp-content/uploads/2022/03/dam-e1646222141477.jpg",
+      "publishedAt": "2026-12-31T23:43:24.000Z"
     },
     {
       "id": "n-d8f70b0c2323",
@@ -74,16 +220,16 @@
       "publishedAt": "2026-12-31T22:32:28.000Z"
     },
     {
-      "id": "n-8eb8b7f10486",
-      "title": "زيادة درهم في تذاكر \"حافلات طنجة\"",
-      "summary": "سيكون الطنجاويون ملزمين، ابتداء من يوم غد الجمعة فاتح السنة الجديدة 2027، بدفع درهم إضافي مقابل التنقل بواسطة حافلات النقل العمومي، بعدما أعلنت شركة “إيصال طنجة” رفع أسعار التذاكر عبر الخطوط الحضرية والخطوط الرابطة بين الجماعات، وسط استياء في صفوف…",
-      "url": "https://www.hespress.com/%d8%b2%d9%8a%d8%a7%d8%af%d8%a9-%d8%af%d8%b1%d9%87%d9%85-%d9%81%d9%8a-%d8%aa%d8%b0%d8%a7%d9%83%d8%b1-%d8%ad%d8%a7%d9%81%d9%84%d8%a7%d8%aa-%d8%b7%d9%86%d8%ac%d8%a9-1864609.html",
-      "source": "Hespress",
-      "lang": "ar",
+      "id": "n-47c3c64e7b9c",
+      "title": "Aéronautique : les exportations grimpent de 16,2% à fin novembre",
+      "summary": "Les exportations du secteur de l’Aéronautique se sont élevées à plus de 31,42 milliards de dirhams (MMDH) au terme des onze premiers mois de 2026, en amélioration de 16,2% par rapport à la même période une année auparavant, selon l’Office des Changes.…",
+      "url": "https://fr.hespress.com/502466-aeronautique-les-exportations-grimpent-de-162-a-fin-novembre.html",
+      "source": "Hespress FR",
+      "lang": "fr",
       "category": "Morocco",
-      "city": "Tangier",
-      "imageUrl": "https://i1.hespress.com/wp-content/uploads/2026/12/Issal-Tanger.jpeg",
-      "publishedAt": "2026-12-31T22:06:16.000Z"
+      "city": "Morocco",
+      "imageUrl": "https://f2.hespress.com/wp-content/uploads/2024/08/aeronautique-.jpg",
+      "publishedAt": "2026-12-31T22:10:46.000Z"
     },
     {
       "id": "n-6b4e2cc765b4",
@@ -98,76 +244,16 @@
       "publishedAt": "2026-12-31T22:05:53.000Z"
     },
     {
-      "id": "n-197a6f7e2fad",
-      "title": "رصيف الصحافة: عصابات تربك جهود المحققين بسرقات احترافية للماشية",
-      "summary": "مستهل قراءة مواد بعض الجرائد الخاصة بيوم الجمعة ونهاية الأسبوع من “المساء”، التي أفادت بأن تصاعد سرقات المواشي والأبقار بات يثير مخاوف الفلاحين و”الكسابة” بمختلف القرى المغربية، بعدما تكبد عدد منهم خسائر مادية كبيرة جراء استهداف قطعانهم من طرف مجهولين.…",
-      "url": "https://www.hespress.com/%d8%b1%d8%b5%d9%8a%d9%81-%d8%a7%d9%84%d8%b5%d8%ad%d8%a7%d9%81%d8%a9-%d8%b9%d8%b5%d8%a7%d8%a8%d8%a7%d8%aa-%d8%aa%d8%b1%d8%a8%d9%83-%d8%ac%d9%87%d9%88%d8%af-%d8%a7%d9%84%d9%85%d8%ad%d9%82%d9%82%d9%8a-1864940.html",
-      "source": "Hespress",
-      "lang": "ar",
-      "category": "Morocco",
-      "city": "Morocco",
-      "imageUrl": "https://i1.hespress.com/wp-content/uploads/2024/08/moutons.jpg",
-      "publishedAt": "2026-12-31T22:00:52.000Z"
-    },
-    {
-      "id": "n-4a3e48769d02",
-      "title": "Hespress FR vous souhaite une bonne et heureuse année 2027",
-      "summary": "Avec l’avènement de la nouvelle année 2027, l’équipe de Hespress Français présente à ses lecteurs ses meilleurs voeux de santé, de bonheur et de succès. Que la nouvelle année soit pleine de joie et réussite pour vous tous The post Hespress FR vous souhaite…",
-      "url": "https://fr.hespress.com/502463-hespress-fr-vous-souhaite-une-bonne-et-heureuse-annee-2027.html",
-      "source": "Hespress FR",
+      "id": "n-5603f39e8d79",
+      "title": "Maroc/Aéroports : Marrakech-Ménara franchit le seuil des 11 millions de passagers",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQb2RnZHlWbzhLS3NmR0Nfdy1UaFFZTGxkbWY3SkFCMzRGMjVDcFBrSmF5S250NmJZVjQxY09lN1hPcWRCTGpPX0pONGJod3I0MXhNWlJzb3hEdFN1WUY2dnVTczMwUnl2SnZ3QnlCR1VFU19yeFk3Qzh4eVpVYXlNZ09SUlQtcU5EZGN2aXk3RmJ3NTkwSzR3eGo2eC1SdEdMdlZ0YVlQckNJUWw1ME9vWg?oc=5",
+      "source": "APAnews",
       "lang": "fr",
-      "category": "Society",
-      "city": "Morocco",
-      "imageUrl": "https://f2.hespress.com/wp-content/uploads/2026/12/Fr-2.jpg",
-      "publishedAt": "2026-12-31T22:00:52.000Z"
-    },
-    {
-      "id": "n-86a972573fcb",
-      "title": "نادي ريال مايوركا يتعاقد مع أوحدادي",
-      "summary": "أعلن نادي ريال مايوركا الإسباني لكرة القدم، اليوم الخميس، تعاقده مع اللاعب المغربي عمر أوحدادي، قادما من نادي ألكوركون، بعد تفعيل الشرط الجزائي في عقده مع فريقه السابق. وأوضح النادي، في بلاغ رسمي، أن اللاعب اجتاز بنجاح الفحوصات الطبية، قبل توقيع عقد يمتد…",
-      "url": "https://www.hespress.com/%d9%86%d8%a7%d8%af%d9%8a-%d8%b1%d9%8a%d8%a7%d9%84-%d9%85%d8%a7%d9%8a%d9%88%d8%b1%d9%83%d8%a7-%d9%8a%d8%aa%d8%b9%d8%a7%d9%82%d8%af-%d9%85%d8%b9-%d8%a3%d9%88%d8%ad%d8%af%d8%a7%d8%af%d9%8a-1864934.html",
-      "source": "Hespress",
-      "lang": "ar",
-      "category": "Sports",
-      "city": "Morocco",
-      "imageUrl": "https://i1.hespress.com/wp-content/uploads/2026/12/omar-ouhdadi.jpg",
-      "publishedAt": "2026-12-31T21:41:20.000Z"
-    },
-    {
-      "id": "n-18e074015444",
-      "title": "توقيف شخصين داخل كنيستين في فرنسا بعد إطلاق صيحات \"الله أكبر\"",
-      "summary": "شهدت مدينة ستراسبورغ شرق فرنسا، اليوم الخميس، استنفارا أمنيا عقب توقيف رجلين أطلقا صيحات “الله أكبر” داخل كنيستين، إحداهما كاتدرائية المدينة الشهيرة، في واقعتين أثارتا حالة من الهلع وسط الزوار واستدعتا إخلاء المبنيين ومحيطهما. وأفادت وكالة فرانس برس بأن…",
-      "url": "https://www.hespress.com/%d8%aa%d9%88%d9%82%d9%8a%d9%81-%d8%b4%d8%ae%d8%b5%d9%8a%d9%86-%d8%af%d8%a7%d8%ae%d9%84-%d9%83%d9%86%d9%8a%d8%b3%d8%aa%d9%8a%d9%86-%d9%81%d9%8a-%d9%81%d8%b1%d9%86%d8%b3%d8%a7-%d8%a8%d8%b9%d8%af-%d8%a5-1864959.html",
-      "source": "Hespress",
-      "lang": "ar",
       "category": "Morocco",
-      "city": "Morocco",
-      "imageUrl": "https://i1.hespress.com/wp-content/uploads/2025/05/police-france.jpg",
-      "publishedAt": "2026-12-31T21:33:00.000Z"
-    },
-    {
-      "id": "n-55254fdb389b",
-      "title": "حمد الله ينفرد بعرش هدافي السعودية",
-      "summary": "كتب الدولي المغربي عبد الرزاق حمد الله اسمه منفردا في صدارة الهدافين التاريخيين للدوري السعودي، بعدما سجل هدفا للتعاون في تعادله أمام مضيفه الاتحاد (2-2)، في المباراة التي جمعتهما، اليوم الخميس، لحساب الجولة السابعة عشرة من دوري روشن، والتي عرفت أيضا توقيع…",
-      "url": "https://www.hespress.com/%d8%ad%d9%85%d8%af-%d8%a7%d9%84%d9%84%d9%87-%d9%8a%d9%86%d9%81%d8%b1%d8%af-%d8%a8%d8%b9%d8%b1%d8%b4-%d9%87%d8%af%d8%a7%d9%81%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a%d8%a9-1864933.html",
-      "source": "Hespress",
-      "lang": "ar",
-      "category": "Sports",
-      "city": "Morocco",
-      "imageUrl": "https://i1.hespress.com/wp-content/uploads/2026/12/hamd-allah-Altaawoun.jpg",
-      "publishedAt": "2026-12-31T21:31:01.000Z"
-    },
-    {
-      "id": "n-212e3b4ba017",
-      "title": "Gaza : un ultimatum israélien au Conseil de paix sur le désarmement du Hamas",
-      "summary": "Le nouveau ministre israélien de la Défense a donné jeudi jusqu’à mi-avril au Conseil de paix pour désarmer le Hamas dans le cadre du plan de paix défendu par Donald Trump, affirmant qu’Israël serait autrement « en droit d’agir » militairement pour le…",
-      "url": "https://fr.hespress.com/502448-gaza-un-ultimatum-israelien-au-conseil-de-paix-sur-le-desarmement-du-hamas.html",
-      "source": "Hespress FR",
-      "lang": "fr",
-      "category": "Politics",
-      "city": "Morocco",
-      "imageUrl": "https://f2.hespress.com/wp-content/uploads/2026/09/AFP__20260923__C9788VZ__v1__MidRes__UsPoliticsBoardOfPeace.jpg",
-      "publishedAt": "2026-12-31T20:49:36.000Z"
+      "city": "Marrakech",
+      "imageUrl": "",
+      "publishedAt": "2026-12-31T21:10:06.000Z"
     },
     {
       "id": "n-07d2b9bacec7",
@@ -206,18 +292,6 @@
       "publishedAt": "2026-12-31T20:17:00.000Z"
     },
     {
-      "id": "n-8aeb6cc1cb6e",
-      "title": "زيت الزيتون في المغرب.. محصول وفير وأسواق محدودة",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiywRBVV95cUxPaVF5aFlpWmtWdWhyTnhSbnNqSXk2V09wVmZELWpySVp0MlZ2a1N4N0hOckhBY25LeUF3UnRBaml6VFkwbW82MUREOElYWjlJWXpuVWd2Sm5HUWdxUmVubUJZWVg3NFlaRkxhOUlKMEI0RW9RcWNQZDZKQVFId2ZORl84VkJCdTcyYmN5WXQxSHlXazBaZ0hJZVBfMldnSlF5MThDMC1lbEhPd1pybzhTaHp5RDdLM3RQWXV0MzlFRUhGT2NxUktPdFhQVWxQZjVQSUE0OHp5NnpwSThNckJrOW9jX0pkTDJyMU5wZFhVMEo5cEUybTZxZzB2UGNBb0ljb29ILWJPdVJXSVJwWnlYelJnMExhQU0xVVcwNC1EUGNaYmFkZTJDRzJBY0p4bDV2ZEc5RFVaVzlLRE1TSG55Mkdpd28tbEw0MmhYZ2U3cEVxNzZVRmRYa2VjWlJBVG1laGRzajBhbDFKdGUtN1hMMFFUeWZjTnVKX0F5NjN5TzhzRzhQVVdwZDA1YlBzeUtXdFpPbHVOVkRJVmo2b1QxU2NHSWFWMVFzZnByRjZWTXNleXF5TFE2TDRoUDByWV9NNm02SU5paUZiQ0MwZ2lUWEFqUXp1QVZwbWFTTkduYVJtbkVHZVUtN2gza3padXhYcEtqbkJyTml6RzQ3RHNXM0FMcGtiZFFueDUySlRvek0tY0JFQWQzLVZYNU9JVHg2OWF0SE1adHNYMVk5Q0pjcG4yX0RpaWxoYU42SWRjUjRlamtSTmJIWkJBZw?oc=5",
-      "source": "صحيفة الخليج",
-      "lang": "ar",
-      "category": "Morocco",
-      "city": "Morocco",
-      "imageUrl": "",
-      "publishedAt": "2026-12-31T20:16:06.000Z"
-    },
-    {
       "id": "n-029014caa5ac",
       "title": "Nouvel An 2027 : la NARSA appelle à la vigilance sur les routes",
       "summary": "À Rabat, le 31 décembre 2026, l’Agence nationale de la sécurité routière (NARSA) a appelé les usagers à redoubler de vigilance sur le réseau routier marocain. Cet appel intervient alors que les déplacements augmentent à l’occasion des vacances de fin…",
@@ -240,18 +314,6 @@
       "city": "Morocco",
       "imageUrl": "https://static.yabiladi.com/files/articles/yabiladi.462a793a9137944b8d29972a664d65e7_bfae3addbec5a9104ee820099fbc1d4120260513185219150.webp",
       "publishedAt": "2026-12-31T20:10:00.000Z"
-    },
-    {
-      "id": "n-93117318672d",
-      "title": "MUJAO : l’encombrante mémoire que Tebboune oublie",
-      "summary": "En imputant aux services d’un « État maghrébin » la paternité du MUJAO, Abdelmadjid Tebboune a rouvert un dossier que les archives internationales documentent depuis des années. Elles racontent une scission née au sein d’Al-Qaïda au Maghreb islamique,…",
-      "url": "https://fr.hespress.com/502425-mujao-lencombrante-memoire-que-tebboune-oublie.html",
-      "source": "Hespress FR",
-      "lang": "fr",
-      "category": "Morocco",
-      "city": "Morocco",
-      "imageUrl": "https://f2.hespress.com/wp-content/uploads/2026/02/tebboune-1.jpg",
-      "publishedAt": "2026-12-31T20:06:37.000Z"
     },
     {
       "id": "n-b22c14a3cba9",
@@ -290,18 +352,6 @@
       "publishedAt": "2026-12-31T19:33:53.000Z"
     },
     {
-      "id": "n-37ba1b5669a7",
-      "title": "Industrie : légère hausse des prix à la production",
-      "summary": "L’indice des prix à la production du secteur des « Industries manufacturières hors raffinage de pétrole » a enregistré une hausse de 0,3% au cours du mois de novembre 2026 par rapport au mois d’octobre 2026, selon le Haut-Commissariat au Plan (HCP). Cette…",
-      "url": "https://fr.hespress.com/502443-industrie-legere-hausse-des-prix-a-la-production.html",
-      "source": "Hespress FR",
-      "lang": "fr",
-      "category": "Morocco",
-      "city": "Morocco",
-      "imageUrl": "https://f2.hespress.com/wp-content/uploads/2026/02/INDUSTRIE.jpg",
-      "publishedAt": "2026-12-31T19:32:57.000Z"
-    },
-    {
       "id": "n-4c99e0f958f0",
       "title": "Morocco Steps Up Security Measures Ahead of New Year 2027 Celebrations",
       "summary": "",
@@ -312,6 +362,18 @@
       "city": "Morocco",
       "imageUrl": "",
       "publishedAt": "2026-12-31T19:32:07.000Z"
+    },
+    {
+      "id": "n-c8e63b37bd1a",
+      "title": "Canary Islands Hoteliers Fear Losing Tourists to Morocco Over Rising Airfares",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQUkloT0dPNzZtaXdFM08yNXl6bF92V2JUMVJlQ1VZV3RiU2dGeXByQndaZ0l0eFVaeWhfaUhMRmpzRURuQ3RYSGl0SG1pQUtnNVJkVFk3V0loazRUVEl4MkQ4cFFPTXZFNTEwdlROZVo0UmVKaWl1eG1XbTJKdlpBaWJ5Y1RiTU1wYXVDQ2NSUVNTNU9BdnZwMHBUdk1WOWZYRmxYcFFsaEdKT0poRFJTc3Z0YkxoRFlFUmM0UzhmV29wTEZB?oc=5",
+      "source": "Morocco World News",
+      "lang": "en",
+      "category": "Morocco",
+      "city": "Morocco",
+      "imageUrl": "",
+      "publishedAt": "2026-12-31T19:23:27.000Z"
     },
     {
       "id": "n-479a64ab0b28",
@@ -338,10 +400,10 @@
       "publishedAt": "2026-12-31T19:09:10.000Z"
     },
     {
-      "id": "n-0da85a753c94",
+      "id": "n-4d8b3fea847c",
       "title": "جوهرة المغرب يتصدر مطالب ألونسو في تشيلسي بالميركاتو الشتوي",
       "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMilwRBVV95cUxQZE5BaThwSVVwS2pKd3N5emN1YVRxbTZmN0luWmx6UjRub1JtZGJoTUFXangzRGVXU3E4dklSQUdzWnd5S1hhMjNIcENrT250dnpsSVY3Wjdpa3RsVnpvSzFtUTJrLWhaYVlqbUdNRUNoTEVmSnl3QzZ2d3hEYndwZzEtdV9OeVRZdTMtMjlNN0E2QlE4S1h3cktsYXFPSW4teU5NdE5CSWZHb1dkSUxsSFhVVHhwR2h3Qld3MzBaMzV6aEotQ0kwMkQxNmJyX2lMRnVSOS1lcENmOXdGNzNTZWhWWTFPeEE1SXhWbUhKNDU5RjRjd25pX1ducnBZbERDUFBOdy1MQkVYX0pTS0JOdjlwZ1Nzcm03TDlrOVl2RGVaY0FYM2dKX1ZFZ0VSd3pPYW9nMDc1UmJRUE13cnF5dlVXMU9YTlM4dndCVXYtbUpaaXRUSUVKRVFsOXpRY19DTEszczA4dWpiQXJOUU9uUF9sZ0J3cVVjbEhBNDhLQ1Bhc29NMUFEX0dKSkVKd3ZTcjJacmprMjdJazBPdmRWUGNpdml5T1NyX0xiN2Z0c1BGQW9tdnNQNllTaUx3c1J4d1NGdjJUZXVscnV6T002Qk9Oam04WmllNFhhd21nRzR5SU9TTEF4bFBlb2s0OUZBeXFwR3BpZ0JRUHQyTUZIUV9nWE5sZGxRMW9meDZjdmVnTEpjaUg0?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMi5gNBVV95cUxNWVBtbjAyU2VPTnpkNTFwbnpPY3pGVUYxWVJHUnRRUWVieW1sRU9WeFA1N0N2RFNZN2VtNkd1cUVNbVlfS2xEc0kzMXZDZEtpNlc1c3h5Wk9nNkdzaDFtVEdnQnJkU192TldlS1JmSnlXYVNBQ29NclNxX3VmeVd4eWxxSjJlekFGSHFZQ0FPOU9PdExQa09Ubzk5RGZqM1VaYkRRWWdpcXJZbkZ5UWIzQzNUc2cwMEhYNVYwRlp6T0NTOTBiVjE0SXFNc2tReW9US3ppeVYyWk5YZ2tLQU9fcmxsbl9aX0dQMmhHQi1jbHBsWkpWclF4b1A3Y0ZQYjVzbWEzMUtkbGp3dEQweXRRckZ6UHVfQmw5czh2dERvUG1mQUd0RG9HNW43Wi1qOEc1akZ6eTBTR0l0bFBtQ2JXMHBnLVZramUxY2Y1eFhUeG0yRE83aHE5NG1CZVk5eVdOV0wxM3BqV0FHQ3VRYXRIQUlYRFZ5eXluNXhVd3lTbWhGakRJTHNVQWdGOGR4ZHMwMU1UZmdSQmNwN3JaMDVuc09WTlFWcm13ejVnVExQVDBJWUNoT2lkYTlTX0ZTMGpNbTd3cWZPZHJoZm1KNlN1eWZrME9FcmhzbnF0RHVPWkoyR2EydGc?oc=5",
       "source": "winwin",
       "lang": "ar",
       "category": "Morocco",
@@ -386,18 +448,6 @@
       "publishedAt": "2026-12-31T18:42:00.000Z"
     },
     {
-      "id": "n-73b0f42307e6",
-      "title": "World sees in 2027 with hopes and reflection",
-      "summary": "The world ushered in 2027 as it moved into Friday, leaving behind a year of conflict, energy price shocks and AI threats, as well as climate-linked disasters that brought misery for millions. In Ukraine, a 48-hour pause in fighting that began on Wednesday…",
-      "url": "https://en.hespress.com/152070-world-sees-in-2027-with-hopes-and-reflection.html",
-      "source": "Hespress EN",
-      "lang": "en",
-      "category": "Economy",
-      "city": "Morocco",
-      "imageUrl": "https://e2.hespress.com/wp-content/uploads/2026/12/AFP__20261231__E3QQ8KQ__v1__HighRes__ThailandNewYear2027-scaled-e1798741840112.jpg",
-      "publishedAt": "2026-12-31T18:32:21.000Z"
-    },
-    {
       "id": "n-5ba5c4e5cc91",
       "title": "Morocco to Cut Diesel and Gasoline Prices From January 1, 2027",
       "summary": "",
@@ -410,18 +460,6 @@
       "publishedAt": "2026-12-31T18:19:04.000Z"
     },
     {
-      "id": "n-c8e31d4202e5",
-      "title": "Marrakech : l’aéroport Ménara franchit pour la première fois le cap des 11 millions de passagers",
-      "summary": "L’aéroport international Marrakech-Ménara a enregistré un nouveau record en franchissant pour la première fois de son histoire, le seuil des 11 millions de passagers au cours de l’année 2026, selon l’Office national des aéroports (ONDA). Cette performance…",
-      "url": "https://fr.hespress.com/502456-marrakech-laeroport-menara-franchit-pour-la-premiere-fois-le-cap-des-11-millions-de-passagers.html",
-      "source": "Hespress FR",
-      "lang": "fr",
-      "category": "Morocco",
-      "city": "Marrakech",
-      "imageUrl": "https://f2.hespress.com/wp-content/uploads/2022/04/aeroport-marrakech-maroc.jpg",
-      "publishedAt": "2026-12-31T18:15:28.000Z"
-    },
-    {
       "id": "n-86599f8cc7ed",
       "title": "Transports : nouveaux tarifs du tramway et du busway à Casablanca dès le 1er janvier",
       "summary": "Les usagers du tramway et du busway de Casablanca devront débourser davantage pour leurs déplacements à partir du 1er janvier 2027. Casatramway et Casabusway annoncent l’entrée en vigueur d’une nouvelle grille tarifaire, marquée par une hausse des prix des…",
@@ -432,18 +470,6 @@
       "city": "Casablanca",
       "imageUrl": "https://static.yabiladi.com/files/articles/yabiladi.462a793a9137944b8d29972a664d65e7_bfae3addbec5a9104ee820099fbc1d4120260513185219150.webp",
       "publishedAt": "2026-12-31T18:08:00.000Z"
-    },
-    {
-      "id": "n-ad50e269a18e",
-      "title": "Douanes : ce que la loi de finances 2027 change au Maroc",
-      "summary": "Exonérations sur les importations de viandes, renchérissement de certains produits manufacturés, réaménagement de la fiscalité automobile et nouvelles dispositions en faveur des préparatifs du Mondial 2030. La loi de finances 2027 introduit une série de…",
-      "url": "https://fr.hespress.com/502435-douanes-ce-que-la-loi-de-finances-2027-change-au-maroc.html",
-      "source": "Hespress FR",
-      "lang": "fr",
-      "category": "Morocco",
-      "city": "Morocco",
-      "imageUrl": "https://f2.hespress.com/wp-content/uploads/2024/12/douanes.jpg",
-      "publishedAt": "2026-12-31T18:07:17.000Z"
     },
     {
       "id": "n-addd580f2556",
@@ -467,19 +493,7 @@
       "category": "Morocco",
       "city": "Morocco",
       "imageUrl": "",
-      "publishedAt": "2026-12-31T17:45:21.000Z"
-    },
-    {
-      "id": "n-a78f4416209d",
-      "title": "Rétro 2026/ Mohamed Benchaaboun. Les nouvelles frontières de Maroc Telecom",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxObzNKaEl5Q29tVlg1M1JiNkJLVnhGRktBd2thQVJhQWZQNkR4MDRvMXJxZHRrMWJLbWtmNjVfLTRHcGVNWlY3YlZtcUhNcV9zaWpLQlY2U2dQVHF6TWh0Q2xJODAwWjl1SzM2bjl3OThBZTNETHRzUGJLQ3BJX0ZrQ2ZiX1M5dWRSVGQydXlhMnZaLUQxSEk3WkNlN196Z2JCaE1v?oc=5",
-      "source": "LesEco.ma",
-      "lang": "fr",
-      "category": "Morocco",
-      "city": "Morocco",
-      "imageUrl": "",
-      "publishedAt": "2026-12-31T17:33:43.000Z"
+      "publishedAt": "2026-12-31T17:40:00.000Z"
     },
     {
       "id": "n-12bdb697b2c5",
@@ -518,18 +532,6 @@
       "publishedAt": "2026-12-31T17:08:06.000Z"
     },
     {
-      "id": "n-a2fc1a48e3cf",
-      "title": "بعد وصول إنتاج الزيتون إلى مليوني طن.. المغرب يسعى لتعزيز حضوره في الأسواق العالمية وتطوير صناعة زيت الزيتون وفتح أسواق تصديرية جديدة في آسيا",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMimAhBVV95cUxNNm5JWDFyMklGV1Q5SXlhX2w4aklPendnanhiZEwtZHRsMGExbFJOVHU5Q3FUMjR5OFpoUm5jNExUbGpod0xNZnJnMEFneFJkN3dpWl9SUFpScS1JbHFCeDdkcDVBR3JFbmVZOW55UDh4OEZEV2lsN285YnB1QzFLSUlyNXBZZVUzTG5GeDh0VWJYdWdqY1hMcmViMmhJVGFJdWhUaldnUjYxSGprSGVheWV1bGNRckFyMEdqR01sNUR1Vnk2RHZqdmVncnRvVHJtV1J6MEo5Z2ZLOTQ0TjU2SGtnVDdBVmlwY05fWlpaczVkOEpWMDgxb0ttSGZDeEs4NGtzTzl3U2U2N24yRDlJR0lnX3h4SXpxTGpQa3FMa3RxaS1rcmNQb1ZmSVhWV0xnZzlOcllaMmpkSTVucDhwdlZFbFBMb1BDY3hzZ2xaZ0gtWnJNaHNSSDhYYUJ5Wmc5bXI4Sk5LTjk4alRBNlFmYlJYODJDOVJXMm5KLUVTdlVhUU5hc1p3MHN5MTVZaUV3aEJjTGd5b3oxVTV4Yk4wZkJRWGQzQ0ktOGJQWWRxdVc3dWFhNkZQbm5HUTB0dndlQXRWRnhscG8yMlpuQ2phLTI0LUZtU1VyOHY0RzJwUC02QjRBQjlIdl9wd2lvQWxaYUpUVm1MUGFxczZUWXV1NjdTN1o3VHlvaWNYV0JDTzFnQlVwTU9BVmlseEdfNmozTVdVQVEybFQwZFo4TlpReEViZUZkVDZabGtVWEc5b3FJYnVWYlVYY0tFdzRVRl9wX0txMU9Ka1VUQ0I4TXlWRmowNHZ3Tl9Rdy1ZLVcyZjRJMjBROUd4Q2kyd3NkdVlmQ1lFcmRLTkE2cjlXTFdzbjhiM2dZcTJEMlduODNPTnctOG1xQXItdURWWS1RbXVoNWswcFhXamdwUnRyVDhRYVF4dXVqM0NDSFI2OEIwcE81ekY3QkprQ0JPbmRxTE5LdGxFWC04WjJhV0huMVBhQ08zeGlQV3N3TWdLZy02QVQ1czZ1VWx1WXYyanFadTlodFRUZzRJYVNSNmhpLWZ5aHphM19vOUFTQ1gzZVFYbVdmamNJVHRyRkgtTlZUVTluRGMyRzA2M2lSUVlVV0ZIbUczZk81OWg2NjdwYWk5b3hCb3pSbTlpTmtGZW5NWVBWSF94Q3YzbkJVUDhYdDZnam5KX2dCQlpxazNUSzM0X1NVdTU5LTNnbXJfbzdfUzR0Uk9TM3JCZmhVeEhWUDdReHVXRlowVGM0ejZHUXRaVGdvRS1rbm8xeUhiOHNKVTNEaGp5TTV6SDBySjI4eFB0YzdERk41Mjc0cks1UGxGcEVtOEl2R2Vhd2VyNFU3dU1PbHBqT3hOMjQ0NUlDRk9ra3pCYVU3cHln?oc=5",
-      "source": "اخبارك نت",
-      "lang": "ar",
-      "category": "Morocco",
-      "city": "Morocco",
-      "imageUrl": "",
-      "publishedAt": "2026-12-31T16:51:11.000Z"
-    },
-    {
       "id": "n-e76edd49bc84",
       "title": "2027: The Sporting Dates Morocco Should Circle",
       "summary": "",
@@ -542,18 +544,6 @@
       "publishedAt": "2026-12-31T16:41:10.000Z"
     },
     {
-      "id": "n-5d84bc129d8a",
-      "title": "Survey: 84% of Children in Morocco Experience Violent Discipline",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPYnRQSGNzNElwODEzQlZ6QjhMaXNvTzJwU093eWNmZU5McENfOXNFSDNQQmdPS2VGdkFPVWU2SEs3ZFFkRkZsVTN4NU1SOHlzZlRGaGMtNWZtUHBCdENwamM4M2x6WFhIMjc1dVlqNFBmcFNfVjlocWY4NkJ5dzVfd3ROU3R6ZjZmTm5uZVhPemVPX3FpMFlfc1JvU3NnbmIwNG5kUks5X3J4N3dnaFduMw?oc=5",
-      "source": "Morocco World News",
-      "lang": "en",
-      "category": "Morocco",
-      "city": "Morocco",
-      "imageUrl": "",
-      "publishedAt": "2026-12-31T16:09:38.000Z"
-    },
-    {
       "id": "n-da7f6dca07f4",
       "title": "Maroc : les réserves de change bondissent de 22 % en un an, à 51,4 milliards $",
       "summary": "",
@@ -564,6 +554,18 @@
       "city": "Morocco",
       "imageUrl": "",
       "publishedAt": "2026-12-31T16:05:48.000Z"
+    },
+    {
+      "id": "n-8b55334ae34f",
+      "title": "Lavish residences and extravagant weddings: Gulf royals’ holidays in Morocco",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQU2VnTTFtS2JBOUdKSHFCcUhMTjNSTTduWUE4bnhPV0VqbllxLTZmNUNzNjR5MDMzeGIzbnNGeTNJdjllaVlUVXhFNFV6eEFQSUhEQVFYYmdCeHpjRGdNNl9IdV9fY2NiZnRVNVZNYkY3Qm9TbmMzNlpoSE5JRnU5dXBtMFlQajM3eng5cTllNGdOWnM0bUxyNUZKRVZRSUdraEpuTl94cWZPRnY3NXhvSm9CYi0?oc=5",
+      "source": "The Africa Report",
+      "lang": "en",
+      "category": "Morocco",
+      "city": "Morocco",
+      "imageUrl": "",
+      "publishedAt": "2026-12-31T16:00:00.000Z"
     },
     {
       "id": "n-2a446bde1bc2",
@@ -590,6 +592,18 @@
       "publishedAt": "2026-12-31T15:43:15.000Z"
     },
     {
+      "id": "n-a7f994b57169",
+      "title": "Transport et logistique: Marsa Maroc étend son rayon d’action au-delà des quais",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPN09iX0Z6S1pvZlRDZTRRZ25GX3o3b0RuTlU0MnRveVBuS0VmQzdON0dxZjZNUGdlR1BWU1F4bWFJTUxsTE40eGItdnA3dlJmcGxsYWVqTDhISTU1bkV0Y2U2MXh6cVZiQklUdVVRRVpZbjdoZXhYRDU1b0swTDRjdzhhMVBhdDdLVlBQd09uX28zbzhnX04wYjBMdm1COW9BbXhHMnl1MmdYdlJSNmc?oc=5",
+      "source": "LesEco.ma",
+      "lang": "fr",
+      "category": "Morocco",
+      "city": "Morocco",
+      "imageUrl": "",
+      "publishedAt": "2026-12-31T15:35:43.000Z"
+    },
+    {
       "id": "n-594fdd409515",
       "title": "Le froid persiste et les pluies reprennent samedi dans le Nord",
       "summary": "",
@@ -612,18 +626,6 @@
       "city": "Morocco",
       "imageUrl": "",
       "publishedAt": "2026-12-31T15:17:58.000Z"
-    },
-    {
-      "id": "n-a20c3b062d66",
-      "title": "Rafael van der Vaart renews criticism of players choosing Morocco over the Netherlands",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPWEREb3FrS3lSdHlDa082N0JzWEJDSkJQSUtqU0h2VFFGY3h4UnlJVUFoZjJjZWpTNEtmb1RtRzY3ekRIMkNWblVJOXlSQW9VT1pyNS1UcGI2ZWdvR3V6TFJKbkIzZWVHc3Vwb3ZCVWdnRnRyQVhYVURMQUw1aVBqMTZkaEVoVHdpVmQxUS1PUXVWZlVT?oc=5",
-      "source": "Yabiladi",
-      "lang": "en",
-      "category": "Morocco",
-      "city": "Morocco",
-      "imageUrl": "",
-      "publishedAt": "2026-12-31T15:15:15.000Z"
     },
     {
       "id": "n-b5f968753dfa",
@@ -722,18 +724,6 @@
       "publishedAt": "2026-12-31T13:08:00.000Z"
     },
     {
-      "id": "n-63545373abc6",
-      "title": "Morocco cardinal apologises after five women accuse him of abuse",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPbG5pbXVkSy1YVHAyNUF2VzhCZG9HSWdjVVllcjVra0tIcXJ1eFVHbkdLcVJSQWNOb3VkOW5abzNyMEtud1lveFctaFJQalZoZHpOUUtBQlhacFdXQTZWbllzOUtsWm44dURneXY0UVZYcTBlX1ZTNEoxY0lqS2FqYjk4dnJIOHF4V3lFbDJsTkJEdEdjVzRGMjB0YXYwVzR2Yi1meXhIeFpIeEow0gG_AUFVX3lxTFByYmp5d2lvSF9ESUdjV2N4Z1AyUk1NazR1SmV2N010eWM5N0VFUDZpVDg5Z2tTdW40MjdwdzR3em03dnV4clQ4NEszdmRQY3JwUWtzZFI0MnZVcFNVMm0xLV8yd25IWGRwQnZ0YXJGOEI4cUlWa2RXaUwyTlZuQzlQekI3dTZxendpdmRWWlZrZ2pjQ1NNV0ZPc096ZHZJVmZaZzY0cTVKZU9yVDBDZDAxczgyazJ4dHFZWWItLVN3?oc=5",
-      "source": "Gulf News",
-      "lang": "en",
-      "category": "Morocco",
-      "city": "Morocco",
-      "imageUrl": "",
-      "publishedAt": "2026-12-31T12:36:14.000Z"
-    },
-    {
       "id": "n-a1056027c852",
       "title": "Le prix des cigarettes augmentera au Maroc à partir du 1er janvier",
       "summary": "",
@@ -746,14 +736,14 @@
       "publishedAt": "2026-12-31T12:01:00.000Z"
     },
     {
-      "id": "n-db530f142988",
-      "title": "Le GST Casablanca-Settat annonce le lancement de sa filière territoriale des urgences",
+      "id": "n-3372f994624e",
+      "title": "NARSA: Digitalisation des procédures de demande et de renouvellement des cartes W18 à compter du 1er janvier 2027",
       "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOV2dOUVJjdnFzTV9kSzlWcDRnaUs0UXg2b1MwOUxFc2RVSFFOSmpWNDNBbk4xamFIMnJYNHNYbGpJLVpLdFJUcWNnaTByNzZwYW44ei04c2NQUEFJY0tPeURyeE91QXpXM1IyeElQZ25LMzltTnZKbU9WN29fcExnQjdRVDROU09XMGhzZ0dFM0trbS1JWlpMSTVvLXZndUExd0RmV2E1VHJ3OV9IcGhCY2tuMjlnd1U?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQbTR5V3JPUnU4VFYzVU42SVdqdmo0X3ZSTUQ3bFdnOGxPejNKREY0UWxfVmpsMW9xYTBfcHVHUGxSNlItN05LbW92MVR3dUdIVzFnNjRnaHJwM3BFM2g2ZjlCdVM4UG9mNVhjSElHeHZkaGhJeGRTczdxamJsN0M0M3dUTXhyWkRhRW9tSms5bHJfb1NzcnllNWlYYUxtSUlqMmY2N1FUZWFQX2pUSnI4bGdCbWFHemk4eUNiUUUzdy1Td1h5REVr?oc=5",
       "source": "Maroc.ma",
       "lang": "fr",
       "category": "Morocco",
-      "city": "Casablanca",
+      "city": "Morocco",
       "imageUrl": "",
       "publishedAt": "2026-12-31T12:00:00.000Z"
     },
@@ -770,18 +760,6 @@
       "publishedAt": "2026-12-31T11:32:20.000Z"
     },
     {
-      "id": "n-986d48321677",
-      "title": "Notation : en 2026, le Maroc a conforté son crédit",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQclBpcUtHM2FFblNBV0dIeS1sR0cyR2s1VlZBbW1GQnEwRWR3Rkl2bHB6WUlPS203blh3cjBqVWNTT0VmdjF1U0l2ODAyRjlwUF9MY09DR2t6alY2SHVUNnowUVFoTmlROFhiVVkzeWttWDRvd1o5T0o2NldOR0Y0empTR1EzQ2s5N1pR?oc=5",
-      "source": "Hespress Français",
-      "lang": "fr",
-      "category": "Morocco",
-      "city": "Morocco",
-      "imageUrl": "",
-      "publishedAt": "2026-12-31T11:02:00.000Z"
-    },
-    {
       "id": "n-921d710b6d6a",
       "title": "Yamal LNG Tanker Eyes Morocco Cargo Transfer Ahead of EU Ban",
       "summary": "",
@@ -794,30 +772,6 @@
       "publishedAt": "2026-12-31T10:55:00.000Z"
     },
     {
-      "id": "n-fbe7c10bfabb",
-      "title": "Météo : des pluies attendues jeudi au Maroc avant le retour d’un temps stable",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQS0dpSU5WUmg4ekt5dVY1eDZWMGVRa1d4SXNEOUk5X1VqQ1gtYW55ZWQwNnlmYnctV2lWdlZfd2QxLXlWQTNQOHIxOHVLRWJRN2lTRGFmNU1TY0JrY0pLdXJQd2JtdENHbzZqMXhsZXdERllqbXZsT1JpWmplV0Uwb1dVYnZvT2NKSkpucEpKbDhzX1JfYkU5Q2pnS25qZV90TWFaZmtqTdIBrAFBVV95cUxOc015M2lXOHhESVlGWklkcUVGZUhFN3dOM0tKR0gzdjhHRm9Tc3RhY0EwSEp3UFNkOWs1LTRRLUpxZmdTSWQyRWg2clRuVWZxZW1FLU1va2dtREpHNUhzbkJFYzFMNF91a0tXT180MEpvVWlvYUNGQ2JEOW1Gdl9KTUUxWDF3bkxrMDZyYzhzS0dORUVjRTcxY3RqdHJZQlhPY2k0am9wSWNPZUJi?oc=5",
-      "source": "Le Matin.ma",
-      "lang": "fr",
-      "category": "Society",
-      "city": "Morocco",
-      "imageUrl": "",
-      "publishedAt": "2026-12-31T10:52:00.000Z"
-    },
-    {
-      "id": "n-a374b144e585",
-      "title": "Réveillon du Nouvel An : au Maroc, la fête à plusieurs vitesses",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOSzVTUnhhcWhXRHBsQW5LUHlrbE5UbGdBcjg1eVd2LXRGSVBJcFBsVzNIeEp2RGdVeHNuQTVZU3U2LTlyYmpUdXprb0dmQ1BEYmJBM01EdW5STUQyNEp4NHhGY1ZvRVM5M2lnREhxQnRhUmRUNGx0cmlYX3VvV0NVLS15WWV1M3JCSDFWNQ?oc=5",
-      "source": "Finances News Hebdo",
-      "lang": "fr",
-      "category": "Morocco",
-      "city": "Morocco",
-      "imageUrl": "",
-      "publishedAt": "2026-12-31T10:52:00.000Z"
-    },
-    {
       "id": "n-5fe633b51d9a",
       "title": "المغرب يستعد لاستقبال استثمارات هندية في قطاع الصناعات الدفاعية",
       "summary": "",
@@ -828,18 +782,6 @@
       "city": "Morocco",
       "imageUrl": "",
       "publishedAt": "2026-12-31T10:41:00.000Z"
-    },
-    {
-      "id": "n-876a9b19126c",
-      "title": "Le Maroc, nouvelle cible des industriels italiens",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOYkI1YV9XU2JtdGNrbENocW44cHNXWDFFbm10SzVvS1l2SklNNEQwNE1USHdyT1psdk5MbTZKN3JEMXVxS2R6MFotZzJTQUtBYkVUdVVoaFhNVnhZb0VQT3o5cjJJNVhaS1ZRenpQVUdocFNfWDVUQUstWFZiakxCTGttTGdoY0NiSVFMWDluMDN0U184UE5pMEhmX0l6Y1FZMi1qQ18wTUM?oc=5",
-      "source": "Le360",
-      "lang": "fr",
-      "category": "Morocco",
-      "city": "Morocco",
-      "imageUrl": "",
-      "publishedAt": "2026-12-31T10:18:00.000Z"
     },
     {
       "id": "n-4b604c0d90e6",
@@ -890,6 +832,18 @@
       "publishedAt": "2026-12-31T09:20:00.000Z"
     },
     {
+      "id": "n-a52a623b2240",
+      "title": "Météo au Maroc: temps froid et faibles pluies ce jeudi",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOS2I2V0kxWWlRUHNTZEpWLTd0QjlTdDRRc2JGa3ZTMjFCNTY3ZVFHbV9QNkpMMS11WlZfRkUxUlZpb2RpZXlFTExzWUZmV1kyMXpkZVV1dVNOZW5ySmFOcnBmdkkxZ0xHc0Y2QU5KYnJzMlI1Vk5CWHNzMm1SVW5PeDg5NjhMcTZkc0dQUldRS1BOdlZKa1A5WG9pbFhubE3SAaQBQVVfeXFMTnFfd0xFVWd6WGViRWZ5bHFWbEJtbU56azBJaFp4eEt2QWNlN2tGNE5UcHBzYjBIVktXcnhKeHp6dTZzTXBjM3dTdGRmc0diVEUzaFcwT2ctQ3VtdzdtNjlITzFHdnJ4eXFoTUhXM0NDVDdveFhBanZJRVBUQjYtVXJ0Y0pSTUgyQVBGSWpTSjZ3SDlyeUZPaVRSa0Z3emhQUXFfVEc?oc=5",
+      "source": "LeSiteinfo.com",
+      "lang": "fr",
+      "category": "Society",
+      "city": "Morocco",
+      "imageUrl": "",
+      "publishedAt": "2026-12-31T08:03:00.000Z"
+    },
+    {
       "id": "n-c16ee9f2d49b",
       "title": "Time for an Israel-Morocco mutual defense pact?",
       "summary": "",
@@ -902,16 +856,16 @@
       "publishedAt": "2026-12-31T07:45:31.000Z"
     },
     {
-      "id": "n-865b2d5446e9",
-      "title": "اقتصاد المغرب في 2027.. استثمارات غير مسبوقة أمام اختبار تحويلها إلى وظائف",
+      "id": "n-c986a290a32b",
+      "title": "Le Maroc dans la liste finale européenne des importateurs de ferraille alors que l’écart de prix américain atteint un sommet depuis mai 2023",
       "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiwANBVV95cUxNVy10SnFlSzItMXMtSlpQcGloTnBKTklUa1o5Q3U2WnJjczNrT1I1SEstdXRDZTlvT0d6MVV6QzFiMi1RNDNmWVJMT2JUdHFuenJiZzg0MU5UbzlUOEl5aVlnM0tIaTRDTlZMbjVZVDJvSkIzNGdDR1RZN05qSWNYYkNwNjJhSW95Q1Zoc0R6ZFc2c3Y0dHNhTnFGemt0TkFtODdpazFnWC0ybl9JMzJ6X191UGVPcGtFVEZZemU5NFlPTnBZcXpFZFRZeG81YU05Zk5YVjVfYnBkLTVqRXgxa3VmX1ZRY3AxZEJvWENCLTF0RFZSV19FTXZYaTJkWGFqVG1QQ1dta1pZTXFUOXBQX2h0ODhnMkRiWjd2aE9iM1p3dDJpcmxiUFBNRWtEVGhQejd5dlhNRkg4ZE5nSkNoQk1qSEl6SXk4Wnp5bGNWUjJKeUsxNDlzaHdZT28zRkdCOTZYSEJpWjBkLUhFYWdQWF9Fa1EtZjZKOTBEM0RNN1R3ZXNOZVFRU0RKXy1SdllIUEpRemxWdXF5WWpITzVVY1J6U2Y0QU5ZaDdTRUd0dGVTVXFfN3prLVlUR3hVYnZx?oc=5",
-      "source": "الشرق بلومبرغ",
-      "lang": "ar",
-      "category": "Economy",
+      "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQd3lWTDJYcGg0WjZfUlVtWWRHcmN4Y1Z0S3pkRzR6cDJuZTBXcVg4czNrdGVvaEFnaEVEa2RlUFJyMkROR1BWYTZHY181LUQ2TDJRdlVsb1h5d1B6TUtoNlM1cDNEd0xyR3VOcDhNVmZCdzUwY29OdmprT1NDd2NZSFNKWnZEbzVmVW9qRGZkakhPeVFyR1BDVzl1VXdxdjRxUUpaM2pFUzNlYndNcENpNGVmcGpUc3lBZDg0TThkdGYwbzdpeG1BR3J3c1M2MEduZ1YzNzM5YWJfUEFFWGlPZVczM21neVZyRF9Jc01HeGhwaG9jR1JmTg?oc=5",
+      "source": "برلمان.كوم",
+      "lang": "fr",
+      "category": "Morocco",
       "city": "Morocco",
       "imageUrl": "",
-      "publishedAt": "2026-12-31T06:50:18.000Z"
+      "publishedAt": "2026-12-30T23:01:00.000Z"
     },
     {
       "id": "n-8c1ec81d35da",
@@ -962,6 +916,18 @@
       "publishedAt": "2026-12-30T22:02:12.000Z"
     },
     {
+      "id": "n-955ad43d3696",
+      "title": "De Tanger à Marrakech, comment les dynasties du Golfe ont fait du Maroc leur villégiature",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNbHFhWUxscVhrQU9LZnAyTnltOUExRW92LUFiUmdNSzZxOGFmNFNCRDVJSUFVRUdFemdJS0J2OGJnOUVpUmtldmZlQnJ3aXh1NEhVeDZ0TzRzMGxYbGNNekQ5QkVfbGFRaHdDOGxTZGhzZ1FGbExvS1E0WXhUdFlNcDk0ejFocVdlaE80T3cwRlA0SkRmbFhaNktEYTRlMWFWZDFydGVfOTZWV1J6UkJyMjFMSXJqaWdJcC0wTGpiOHc3TzRoNzEtWWZCLXJ6VGs1NEE?oc=5",
+      "source": "Jeune Afrique",
+      "lang": "fr",
+      "category": "Morocco",
+      "city": "Marrakech",
+      "imageUrl": "",
+      "publishedAt": "2026-12-30T20:03:00.000Z"
+    },
+    {
       "id": "n-a55bd06d0e1d",
       "title": "Tabac au Maroc: voici les nouveaux prix des cigarettes à partir du 1er janvier 2027 (ADII)",
       "summary": "",
@@ -996,6 +962,18 @@
       "city": "Morocco",
       "imageUrl": "",
       "publishedAt": "2026-12-30T16:08:39.000Z"
+    },
+    {
+      "id": "n-ab8c29c005b4",
+      "title": "هل يصبح المغرب أول دولة عربية تضم كنيسا يهوديا داخل أحد مطاراتها؟",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMi5wRBVV95cUxNTEs3OHlMY1VHQWNyUGlKVi1wTHd2SHJPV0d3QUk5Z2t3M3BrS3JBaVhCM2dsWWtLT1RPX3VSWGNPUmd0eTd3bHpyTERMVms4Q0FCV2NZSUxkbWpXdnowMEFaYWIyUlRxT3lpT3VWRTh5REVNLTczOEdlRmZfRnZ2MHowUkxXc1RRTzN5RHJWWmMxemdNNk5oOXZfTUJReXZsUDdRRjhEbFJ0QTVfbE5PLWtpZzEtdDVodWphUER5ZkU4OUk1Tlpib2tDMkdoZWw3OEo3cFVtMW1pUDctX3kzcFdVcFJ0RGt4ZlJoSUd5cU5XRmFyR09GRTZXRkYwYzczN0FZS2ZSZkdxRWhvVmQtNng0eTAzV1FYdTFNbG5JU1pBOHgyTXlYU0NHV1B1SEY1blhKQWh4U1NHblhVMUpWTlNuV1R4SVppMTc0cWQ4RWxwZGViaVQxNngwNjN5WUlQZ2xiVHdwbGxjWmJ5d2RRUVByYWZkYktmWXdzVUUxcndWTHg2VWtaREN3amlNRGdWVDJ5bGFzVVlleHpWUDJKcEZqcldHM05TZkZybndrQ2cwLXZGTDR2ZjdydUtLbm1XblBwUU1BRHVwX1ZpcG9hOHdoOTRoRnRaaFNwU3Yzb1d0dGNNenl6SklTLWNUYnpLd1V5S1o1WXlnd1ZmWjB6eXlsazNXQXR2bXg0dDRXT1hIMHBZZUhDWWthVnp6THRlQkxrdFVwSHg5NTdoNXc2Rkk1QVBTMkt2cFg0d2tlczRSWHdOYW9Nb1Z1cGN1cThzMHF6ZDgyOE9MN1pkX0lmUHRwVXQwdnc?oc=5",
+      "source": "مونت كارلو الدولية",
+      "lang": "ar",
+      "category": "Morocco",
+      "city": "Morocco",
+      "imageUrl": "",
+      "publishedAt": "2026-12-30T15:59:10.000Z"
     },
     {
       "id": "n-e85f3431a09f",
@@ -1058,6 +1036,18 @@
       "publishedAt": "2026-12-30T09:00:00.000Z"
     },
     {
+      "id": "n-aa8a10af7f38",
+      "title": "ساعات قليلة تفصل بين الثلج والشمس.. السياحة الشتوية في المغرب إثارة بلا حدود",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxOOUlxRkJxRy1BWUJVdHM5ckppXy1RMm9DSC14S1FXZG9Cdkp0YlZKdm45M0hzODhvdUUzb1dQZnpLYnhGa3UyY1VFX2lxeHF2MlRtd3lpckd1TmFjam5lQ25lYnFQUmFFb1Nqc21lZ3RCLXQ3VVVfcTdlREN2WUZOZGp5dmRUVUQ0UzRnTjExWjEwMTZVcGpCR2hiVHQwN1EyeXV1c1p4Q3NZeUtaQzFhOXcxbzJ6SFJoVzBiQWYtNXJ1M092WXk1Q0ZRcVRyLXFzX1RhRW5OVzBwQ1Bxb19SbUh4UDBsc0pmT2hRM05Yam5SODFXRzNqT2JYVzMwXzlIVHZLSE45SEIxNC1ybGlNczNoNWQtcmxQQ3N6UzFoREI2TjVzTldTZ2hwczdSeS1IcWVJY1Z4NVFPUjFyVk10RVpR?oc=5",
+      "source": "الجزيرة نت",
+      "lang": "ar",
+      "category": "Morocco",
+      "city": "Morocco",
+      "imageUrl": "",
+      "publishedAt": "2026-12-30T05:12:02.000Z"
+    },
+    {
       "id": "n-80e25f093521",
       "title": "OUAI Is Going to Morocco: The New Saffron-and-Oud Mist, Plus the Holiday Sets Still on Sale",
       "summary": "",
@@ -1116,6 +1106,18 @@
       "city": "Morocco",
       "imageUrl": "",
       "publishedAt": "2026-12-26T05:10:32.000Z"
+    },
+    {
+      "id": "n-656f85c7e733",
+      "title": "Who is Zineb Bentahila, Morocco’s first ambassador to Israel?",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQTWYtYkR5LXlYUW9kS1hZWktfcU9NUUJsa25KSWlrY3dGSlJMQTFfaFJVT0FYcWpKSzZER2NhWE4tTEh3dGNycjVyX0pqRG02eVduSk1xN2pFRmRrcURxQmkyamExRUJTRmNxV0RseEhUOVA3SWlha2hVOUZMQzk5dE9ILXB0YkdtZmlXSmRmLVozcWZFM3dNemxTNEpOdGJVZEHSAacBQVVfeXFMTnBqa1RUaEk2UWJyendWRV9fMHVDOWVCSEtlY2hPbWtUemZ3SXJTY1BsVnNST2w4RWV6N1JKNUFMV05PRTFTQXV2dV95a2ZIVjJqUDB1WFlYRVVmSkprRzhCSHJEbWtuQzVGeHRqWUNlZmhMWUhxbk42TUdfUTI3SUJ2bXU0OXNrc1dLUW5DTXlkWi1pZG9jS2p1YzN1aldLdWVESHB6TUk?oc=5",
+      "source": "Al Jazeera",
+      "lang": "en",
+      "category": "Morocco",
+      "city": "Morocco",
+      "imageUrl": "",
+      "publishedAt": "2026-12-15T08:00:00.000Z"
     }
   ]
 }
