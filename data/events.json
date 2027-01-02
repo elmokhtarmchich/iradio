@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T23:07:53.577Z",
+  "updatedAt": "2027-01-02T04:29:30.274Z",
   "total": 71,
   "cities": [
     "Agadir",
@@ -376,21 +376,6 @@
       }
     },
     {
-      "id": "ev-5a75a4249734",
-      "title": "معرض نواكشوط.. الكتاب المغربي يوسع حضوره في الفضاء الثقافي الموريتاني",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE4yZEh4R0I3ZmUzU01INXZOMUNBSFJ4cmI4elAxZHVRNHFsbWF4OHdmVEVaMi1YWTdTWDczLXlHNGwyenY3UlE?oc=5",
-      "source": "مدار21",
-      "lang": "ar",
-      "city": "Morocco",
-      "venue": "",
-      "category": "Expo & Forum",
-      "startDate": "2027-01-01",
-      "endDate": "2027-01-01",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
       "id": "ev-ab3969da29ac",
       "title": "مهرجان السينما والبحـر يسحب الفيلم الجزائري «الوصية» رداً بالمثل على سحب شركة جزائرية لفيلم فلسطيني من مهرجان مراكش",
       "summary": "",
@@ -400,19 +385,34 @@
       "city": "Marrakech",
       "venue": "",
       "category": "Film",
+      "startDate": "2027-01-02",
+      "endDate": "2027-01-02",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
+      "id": "ev-e82d37f57c91",
+      "title": "صور| رحلة بصرية إلى زمن مضى.. ماذا تكشف صور معرض \"مراكش تمبكتو\" عن الجنوب المغربي؟",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMi7gJBVV95cUxQNmNIQ25rSkU3STBsZjd0enFtYXBRMEtNRjJHeUFJNDBUVTBqTV8zdGdJNmpQSmY2b0VRVW5sVFQ0ZWpXdEhVMTduekZNaGt5Yk43Sk5ybm0xMnZZdVY2YjlIbm84NnpDc0x0SlUzWjNoSllYaTR0SkJUMHAxRmVqR3lPSmFUbWx1NTZqVzV1ZjRjQmZRR0p4dEFseHB1RXpwQnpXb0l2dVNCazB5aFMtUUw2Rm9qOEZ4RmhEYlBuUVk5ZWhycVBBaUlJdGFrZzNmY2NzX0VId0I0OEVfd3d3Vl9mVmJWMC1aZUMxN3BjU2VNeEpMS3hjdmRqUG1YaHA2dnE1UGpPZ1pqS2R3M0o0RDRoYjR0Yk1XcHJvWFBpQUtFcThBUVNqQklQVVNWYUtNeWctM2VTZkFqc3prcHRiVmxTZ1h3T1FRdFdscnBNelYwTHo2U3lJWXVtWEw4dTFqXzhGWW14OGtyVWIwQlE?oc=5",
+      "source": "صوت الإمارات",
+      "lang": "ar",
+      "city": "Marrakech",
+      "venue": "",
+      "category": "Expo & Forum",
       "startDate": "2027-01-01",
       "endDate": "2027-01-01",
       "isFeatured": false,
       "origin": "news"
     },
     {
-      "id": "ev-bc91ab817750",
-      "title": "من اللوحة إلى الطباعة ثلاثية الأبعاد.. معرض بالرباط يعيد رسم حدود الفن المغربي",
+      "id": "ev-5a75a4249734",
+      "title": "معرض نواكشوط.. الكتاب المغربي يوسع حضوره في الفضاء الثقافي الموريتاني",
       "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5oSGdHR0kwTk0wZG5ibDR4ZjFVMG9pM2pxN2dyUTRMYmU5ZEVyalNDMlJKU2ZBTW5BX1ItQUVhbUxVWVRoM2RvdXJaNWdDTG9sdmVINUFRVEpaZk5TZkxPbUxjQ0xnNjA4Q0M3SWo4TEFFaFVidHJ3UHI0WkE?oc=5",
-      "source": "Achtari 24",
+      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE4yZEh4R0I3ZmUzU01INXZOMUNBSFJ4cmI4elAxZHVRNHFsbWF4OHdmVEVaMi1YWTdTWDczLXlHNGwyenY3UlE?oc=5",
+      "source": "مدار21",
       "lang": "ar",
-      "city": "Rabat",
+      "city": "Morocco",
       "venue": "",
       "category": "Expo & Forum",
       "startDate": "2027-01-01",
