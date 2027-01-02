@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T04:29:30.274Z",
+  "updatedAt": "2027-01-02T12:54:10.959Z",
   "total": 71,
   "cities": [
     "Agadir",
@@ -8,6 +8,7 @@
     "Essaouira",
     "Fes",
     "Marrakech",
+    "Meknes",
     "Morocco",
     "Oujda",
     "Rabat",
@@ -391,6 +392,21 @@
       "origin": "news"
     },
     {
+      "id": "ev-c55ae7e3980a",
+      "title": "نسخة 2027 لمعرض الفلاحة بمكناس..هل سينهي الوزير الحاتمي مرحلة التدبير بالنيابة؟",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE5iUmdwYU12TTFPSmFiWU1aRG43MVFnVUNfYjk4MmtBY0tTM3FWNlY2NTlDVlZ3YTBDY2JWcE1TRVhBdjg?oc=5",
+      "source": "inews.ma",
+      "lang": "ar",
+      "city": "Meknes",
+      "venue": "",
+      "category": "Expo & Forum",
+      "startDate": "2027-01-02",
+      "endDate": "2027-01-02",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
       "id": "ev-e82d37f57c91",
       "title": "صور| رحلة بصرية إلى زمن مضى.. ماذا تكشف صور معرض \"مراكش تمبكتو\" عن الجنوب المغربي؟",
       "summary": "",
@@ -466,21 +482,6 @@
       "origin": "news"
     },
     {
-      "id": "ev-b20d119c0db4",
-      "title": "Maroc: la star du rap ElGrandeToto au centre d’une enquête et de critiques après des vidéos d'un concert",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNTGZsNE0tLU00RjJXNllpZ0c1RGFyM2F2elRxNktpZUFYT1JPQmpMYWRyODVHZkE5YWl0REpUQ1BscXlrTHpwUnRINGZ1V082NFg0R0E2UndjWW44R1ZOa29KaG50WDRVZTV3b3pycE1ZQ0RWWTNwZnpxY3BBeHJMOW9hTFBKd1YyeEVPUDJDTExaVXdhSkdmZlJwbzFLOTFHdXdBUlZmTG5LWVZZcGExa1BWYmJxSzNUcHV3SnFHZU82SWF5VUd5UUpKS0FFUTIyLUEzNHNsSVhSODhFY0QtRWJRREtvWExsRGlDMzdR?oc=5",
-      "source": "RFI",
-      "lang": "fr",
-      "city": "Morocco",
-      "venue": "",
-      "category": "Music",
-      "startDate": "2026-12-30",
-      "endDate": "2026-12-30",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
       "id": "ev-84d2b75fa8ce",
       "title": "Clôture à Rabat de la première édition du Festival international universitaire du film et de l'innovation numérique",
       "summary": "",
@@ -490,6 +491,21 @@
       "city": "Rabat",
       "venue": "",
       "category": "Film",
+      "startDate": "2026-12-30",
+      "endDate": "2026-12-30",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
+      "id": "ev-b20d119c0db4",
+      "title": "Maroc: la star du rap ElGrandeToto au centre d’une enquête et de critiques après des vidéos d'un concert",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNTGZsNE0tLU00RjJXNllpZ0c1RGFyM2F2elRxNktpZUFYT1JPQmpMYWRyODVHZkE5YWl0REpUQ1BscXlrTHpwUnRINGZ1V082NFg0R0E2UndjWW44R1ZOa29KaG50WDRVZTV3b3pycE1ZQ0RWWTNwZnpxY3BBeHJMOW9hTFBKd1YyeEVPUDJDTExaVXdhSkdmZlJwbzFLOTFHdXdBUlZmTG5LWVZZcGExa1BWYmJxSzNUcHV3SnFHZU82SWF5VUd5UUpKS0FFUTIyLUEzNHNsSVhSODhFY0QtRWJRREtvWExsRGlDMzdR?oc=5",
+      "source": "RFI",
+      "lang": "fr",
+      "city": "Morocco",
+      "venue": "",
+      "category": "Music",
       "startDate": "2026-12-30",
       "endDate": "2026-12-30",
       "isFeatured": false,
@@ -586,10 +602,10 @@
       "origin": "news"
     },
     {
-      "id": "ev-a92684719727",
+      "id": "ev-b092bcca3070",
       "title": "معرض فني يحتفي بصداقـة المغرب وأمريكا",
       "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMivwJBVV95cUxPdk1GakVvT2hoSkk1eVFZZzZ2TG91bXprSzhfUnd4eEx5SWQ3ejBJQTZfU05PZXRZeUhxM0ZhUmpGT1V6dzU5ZjlBcElmSzR4a1J3bEFpSFpmX3FESGtpUXpWWEFqNTFtZ1F5UFJDRm1qQWg3U3kwRW9MUFhaRHBycGJYVjlHZGUxY3BiZE9NcnRxVGFrMUVuMTBObjRnOGVLUkNyempCVm16Umx5ZmExUWFlODdkRDk0aENVTU5HM2VYM3QzM0Z3X1dYeTU4cXgzek96UHJVUWFUbVNwd1FKcm9Lb200Q2lzSTkwWUtONGNObnBhWFIyVjFFUzAxbWNSVUJvLWh6NHkzM0NnUjFxeEFBbTMzRFloV2ItRHczTGMtcnhFeXlDQnFNVzIwankyMGlRcVEzTE1SZWJpVUFr?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMixAJBVV95cUxPdzNDa3gxZDhXb1lQelJoRDFNSG1WdmJUR3NXdF9KOGZFYkFyaVEzMlo1X3NEN2N2ZkRtVk5BeUNHbEh3U19jUF9FSVNTaTRxRnZvUzJlZUVNV0JZVUNxN0QxdWFSeVl1NFlJNjdyQXpldThZR1AxUDFjRGl0c3VfWFlIQzNlUDB1ekVfZTlYTjFBZk1PTG54VmJUeUpJaUpYcHk5WVBpN3I5YmtOLXhuYll2b3VCd0lSWkdnSW5uRTZyZTM3cnNnYnpVbGJQODlHa2NQYUZTM1ZadThCZllLVjMxN2ZLR1VudG1oVE9TamJyQnN6Z3dJemZ3ZGhtdTFNNEg0WmhmVHJTRTZiaHZWLVNnTURFMjVOUmtYdld6TDk5U1JmNm42RzI2NF9TLXFaMTFzc2VvN3FJTWRGTlQ2ckY0dUw?oc=5",
       "source": "صوت المغرب",
       "lang": "ar",
       "city": "Morocco",
@@ -762,21 +778,6 @@
       "category": "Film",
       "startDate": "2026-12-22",
       "endDate": "2026-12-22",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
-      "id": "ev-968edb9f5dda",
-      "title": "Iraqi, Iranian and Moroccan films honored at the Taza Festival",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQcnBaLXg2TzNhQ3hLamFOT29NRzZBejhMemF5TlIzWldFdzg2TVVGYjJhLVdUemRIMnFkcFR5NDlBNk16TWZWVjFiRUh4SGlvTzZsNlFhMUdNS0l5UDBET0pkdXQ4cUFNcU14RXhoOXo2aUpLZ21FMWxJWENGUUZVVzdOYVJEUGppYVV4TjZhY1Awa0k?oc=5",
-      "source": "Yabiladi",
-      "lang": "en",
-      "city": "Morocco",
-      "venue": "",
-      "category": "Film",
-      "startDate": "2026-12-21",
-      "endDate": "2026-12-21",
       "isFeatured": false,
       "origin": "news"
     },
@@ -1156,21 +1157,6 @@
       "origin": "news"
     },
     {
-      "id": "ev-6943a0e1451d",
-      "title": "المغرب يوقع اتفاقيات لتوطين صناعة الطيران والمسيّرات بمعرض مراكش الدولي للطيران",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMixwJBVV95cUxPRmxvS09KY09Cek9RWXR6MHhLaE5XVWVSSUE2UHlQODJ1NElPN1lrNVZ0cE1hbGNMM1FOWUo5dGNzb0ZONnpLamJHWTBQWDBXQVp3TW4yQUJqa29Ody00dmtJMW1BZUtQR2txMVRjLVJ3Ulh4QlNXQVpSektMdVdkSUFvWG96S0JFSWUyd1Q3bVBtZXNXdWx3YUZQQ3lWQmplN1R3TjBwMVZrVFRQcG9UcFV0czd3WlljNVB2VURCb1d5ZWNpUm9uNmNwc3BhdDVLQUV5bXhOTlBleXM2YTRhOVRqazh6cmM4QWlIM3pkNEZ4NS1ZUVNMWFNrUjlic05ieW9SanZ2cU1KN3VJNjR5aXVRNzBIbGVmSWZhbEVmbW8tbmRoT2xLTzNHb0p5TlhTVGZyMjdUdks4NXgwOTVMUDZFcU9PbkU?oc=5",
-      "source": "الجزيرة نت",
-      "lang": "ar",
-      "city": "Marrakech",
-      "venue": "",
-      "category": "Expo & Forum",
-      "startDate": "2026-10-07",
-      "endDate": "2026-10-07",
-      "isFeatured": false,
-      "origin": "news"
-    },
-    {
       "id": "ev-c0a98da54c5b",
       "title": "Tangier hosts first Morocco Avocado Conference, with focus on yields and market window",
       "summary": "",
@@ -1227,6 +1213,21 @@
       "category": "Expo & Forum",
       "startDate": "2026-09-16",
       "endDate": "2026-09-16",
+      "isFeatured": false,
+      "origin": "news"
+    },
+    {
+      "id": "ev-1dea029dc717",
+      "title": "Clarkson student from Potsdam presents research at International Conference in Morocco",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOMlB4RUs2dkhMd1ZKX3NFN3RLQVExRG5XZi1MWEZiQkZQUHIwVFBSeXFlbWdOcTFPcXZXdkloR1h0anlJYWFTbjFfa0kyYkkyYzRBVXdZeTJSSmlJTGlrbVJuZXJrbnUwQ3I5N0R5ZHctSEh5QTNFZ3hPYU1RdGQxWmdpbmpGQUFPRmgxYUdjSy1YTzRuZHBnMHpxSUdXMHVLd3lpMkt3MTZtdVhoS2FROWV4M0tnc0dfOHZUVFJ6bVBqcGd2MzV6dA?oc=5",
+      "source": "North Country Now",
+      "lang": "en",
+      "city": "Morocco",
+      "venue": "",
+      "category": "Expo & Forum",
+      "startDate": "2026-07-30",
+      "endDate": "2026-07-30",
       "isFeatured": false,
       "origin": "news"
     },
